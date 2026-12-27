@@ -51,14 +51,14 @@
   margin-top: clamp(1.8rem, 5vh, 3.2rem);
 }
 
-.entry .button {
+.entry nav .button {
   min-height: 4rem;
   padding: 0.4rem 2.2rem;
   border-radius: 1.4rem;
   font-size: var(--size-4);
 }
 
-.entry .button.primary {
+.entry nav .primary {
   min-width: 12rem;
 }
 
@@ -70,8 +70,16 @@
   line-height: 1.48;
 }
 
-.entry .text-link {
-  margin: 0.8rem 0 0 -0.3rem;
+.entry .language {
+  position: absolute;
+  z-index: 1;
+  top: 2.4rem;
+  right: 2.4rem;
+  padding: 0.5rem;
+}
+
+.entry .language .button {
+  border-radius: 1.05rem;
 }
 
 @media (max-aspect-ratio: 6 / 5) {

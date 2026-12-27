@@ -14,6 +14,9 @@ export function EntryScreen() {
   return (
     <main class="entry">
       <canvas ref={canvas} class={classNames(world && 'ready')} aria-hidden="true" />
+      <div class="language glass">
+        <LanguageToggle class="button" />
+      </div>
       <div class="welcome">
         <h1>
           <Logo />
@@ -28,7 +31,6 @@ export function EntryScreen() {
           </a>
         </nav>
         <p class="help">{entry.help}</p>
-        <LanguageToggle class="text-link" />
       </div>
     </main>
   );

@@ -38,7 +38,6 @@ export const playerLobby: PlayerLobbyMessages = {
   waitingForHost: (host) => `Waiting for ${host ?? 'someone'} to start the match.`,
   startMatch: 'Start the match',
   yourColor: 'Your color',
-  leaveRoom: 'Leave the room',
   invite: 'Invite someone',
   linkCopied: 'Link copied',
 };

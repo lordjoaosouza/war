@@ -1,4 +1,5 @@
 import { messages } from '../../shared/i18n/i18n.ts';
+import { ButtonBar } from '../bar/button-bar.tsx';
 import { useSession } from '../session/session-context.ts';
 import './tabs.css';
 
@@ -6,7 +7,7 @@ export function Tabs() {
   const session = useSession();
   const { tabs } = messages.value.player;
   return (
-    <nav class="tabs">
+    <ButtonBar class="tabs">
       <button type="button" onClick={() => session.openSheet('objective')}>
         {tabs.objective}
       </button>
@@ -16,6 +17,6 @@ export function Tabs() {
       <button type="button" onClick={() => session.openSheet('players')}>
         {tabs.players}
       </button>
-    </nav>
+    </ButtonBar>
   );
 }

@@ -3,12 +3,12 @@ import type { ArmyColor } from '#domain/army/army-color.ts';
 import { MAXIMUM_PLAYERS, MINIMUM_PLAYERS } from '#domain/match/match-limits.ts';
 import type { WebMessages } from '../../../i18n/messages/web-messages.ts';
 import { messages } from '../../shared/i18n/i18n.ts';
+import { MenuBar } from '../bar/menu-bar.tsx';
 import { FormNotice } from '../notices/form-notice.tsx';
 import { useSession } from '../session/session-context.ts';
 import { ColorPicker } from './color-picker.tsx';
 import { InviteButton } from './invite-button.tsx';
 import { JoinForm } from './join-form.tsx';
-import { PageLinks } from './page-links.tsx';
 import { Page } from './page.tsx';
 import { PeopleList } from './people-list.tsx';
 import { rememberColor } from './remembered-identity.ts';
@@ -48,7 +48,7 @@ function NewcomerLobby({ room }: LobbyPageProps) {
           <PeopleList seats={seats} />
         </section>
       )}
-      <PageLinks />
+      <MenuBar class="glass" />
     </Page>
   );
 }
@@ -85,7 +85,7 @@ function SeatedLobby({ room, own }: SeatedLobbyProps) {
         <ColorPicker seats={room.seats} selected={own.color} selfId={own.id} onChoose={chooseColor} />
         <FormNotice />
       </section>
-      <PageLinks canLeave />
+      <MenuBar class="glass" onLeave={() => connection.send({ type: 'leave' })} />
     </Page>
   );
 }

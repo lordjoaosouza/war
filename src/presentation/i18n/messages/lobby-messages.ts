@@ -29,7 +29,6 @@ export interface PlayerLobbyMessages {
   waitingForHost(host: string | null): string;
   readonly startMatch: string;
   readonly yourColor: string;
-  readonly leaveRoom: string;
   readonly invite: string;
   readonly linkCopied: string;
 }

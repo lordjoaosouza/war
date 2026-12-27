@@ -57,16 +57,3 @@
     background: #ff9c86;
   }
 }
-
-.text-link {
-  display: inline-block;
-  padding: 0.65rem 0.3rem;
-  color: var(--light);
-  font-size: var(--size-2);
-  font-weight: var(--weight-support);
-  text-align: left;
-  text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 0.5);
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.24em;
-}

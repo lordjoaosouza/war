@@ -22,6 +22,7 @@ export const player: PlayerMessages = {
     yourTurn: (phase) => `Sua vez: ${STEP_NAMES[phase]}`,
   },
   tabs: { objective: 'Objetivo', cards: 'Cartas', players: 'Jogadores' },
+  menu: { rules: 'Regras', leave: 'Sair' },
   opening: {
     lookAt: 'Olhe para',
     theBoard: 'o tabuleiro',

@@ -58,11 +58,3 @@
   padding: 1.15rem 1.15rem 1.2rem;
   border-radius: 1.9rem;
 }
-
-.links {
-  display: flex;
-  justify-content: space-around;
-  gap: 1rem;
-  padding: 0.1rem 0.8rem;
-  border-radius: 1.4rem;
-}

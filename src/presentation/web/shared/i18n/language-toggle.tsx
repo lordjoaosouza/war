@@ -3,7 +3,7 @@ import { webMessagesFor } from '../../../i18n/web-messages-for.ts';
 import { chooseLocale, locale } from './i18n.ts';
 
 export interface LanguageToggleProps {
-  readonly class: string;
+  readonly class?: string;
 }
 
 export function LanguageToggle({ class: className }: LanguageToggleProps) {

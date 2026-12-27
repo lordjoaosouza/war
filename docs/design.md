@@ -76,6 +76,7 @@ A long name gets narrower letters before it gets smaller. All the digits have th
 
 - **Token**: an army, as a disc of its color. It fades when the person is offline or off the map. There are no icons for people: the color is the identity.
 - **Button**: a veil on the glass. The main action of the moment is white, and there is only one per screen. What has no way back is the color of `--alert`.
+- **Bar**: a row of equal buttons at the foot of the phone, for what is always at hand and is not the action of the moment. Each button has a single word, so it never breaks into two lines. No action is an underlined link.
 - **Card**: a piece of the real map in the color of its owner, with the symbol in the corner.
 - **Progress**: one segment for each step, in the turn and in the objective. Nobody has to compare lengths to know how much is left.
 - **Dice**: always in the color of who rolls them. They are the same model on the board and on the phone.

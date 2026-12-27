@@ -12,6 +12,11 @@ export interface PlayerTabMessages {
   readonly players: string;
 }
 
+export interface PlayerMenuMessages {
+  readonly rules: string;
+  readonly leave: string;
+}
+
 export interface OpeningMessages {
   readonly lookAt: string;
   readonly theBoard: string;
@@ -73,6 +78,7 @@ export interface PlayerMessages {
   readonly close: string;
   readonly status: PlayerStatusMessages;
   readonly tabs: PlayerTabMessages;
+  readonly menu: PlayerMenuMessages;
   readonly opening: OpeningMessages;
   readonly map: PlayerMapMessages;
   readonly objectiveSheet: ObjectiveSheetMessages;

@@ -1,33 +1,8 @@
 .tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.4rem;
   padding: 0 0.6rem 0.6rem;
-}
-
-.tabs button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-height: 2.95rem;
-  border-radius: 1.3rem;
-  background: rgb(255 255 255 / 0.1);
-  font-size: var(--size-2);
-  font-weight: var(--weight-strong);
-}
-
-.tabs button:active {
-  background: var(--veil-strong);
 }
 
 .tabs b {
   font-size: var(--size-3);
   font-weight: var(--weight-display);
-}
-
-@media (orientation: landscape) and (max-height: 520px) {
-  .tabs button {
-    min-height: 2.6rem;
-  }
 }
