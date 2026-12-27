@@ -1,5 +1,6 @@
 import type { ArmyColor } from '#domain/army/army-color.ts';
 import type { PlayerId } from '#domain/match/match.ts';
+import type { ComputerLevel } from '../computer/computer-level.ts';
 import type { CeremonyView } from './ceremony-view.ts';
 import type { MatchView, SecretView } from './match-view.ts';
 
@@ -9,6 +10,7 @@ export interface SeatView {
   readonly color: ArmyColor;
   readonly connected: boolean;
   readonly isHost: boolean;
+  readonly isComputer: boolean;
 }
 
 export interface AbsenceView {
@@ -23,6 +25,7 @@ interface RoomIdentity {
 
 export interface LobbyRoomView extends RoomIdentity {
   readonly stage: 'lobby';
+  readonly computerLevel: ComputerLevel;
 }
 
 export interface MatchRoomView extends RoomIdentity {

@@ -1,4 +1,5 @@
 import type { BattleFought } from '#domain/match/match-event.ts';
+import type { PacedEvents } from '../contracts/paced-events.ts';
 import type { RoomEvent, RoomEventOf, RoomEventType } from '../contracts/room-event.ts';
 import { SCENE_TIMING, battleTiming } from './scene-timing.ts';
 
@@ -41,7 +42,8 @@ const HOLDING_SCENES: ReadonlySet<RoomEventType> = new Set<RoomEventType>([
 
 export const holdsOrders = ({ type }: RoomEvent): boolean => HOLDING_SCENES.has(type);
 
-export const totalDuration = (events: readonly RoomEvent[]): number =>
-  events.reduce((sum, event) => sum + sceneDuration(event), 0);
+export const totalDuration = ({ events, pace }: PacedEvents): number =>
+  events.reduce((sum, event) => sum + sceneDuration(event), 0) / pace;
 
-export const orderHoldTime = (events: readonly RoomEvent[]): number => totalDuration(events.filter(holdsOrders));
+export const orderHoldTime = ({ events, pace }: PacedEvents): number =>
+  totalDuration({ events: events.filter(holdsOrders), pace });

@@ -30,6 +30,12 @@ export interface WaitingMessages {
   readonly eliminated: string;
 }
 
+export interface ComputersOnlyMessages {
+  readonly title: string;
+  readonly whatNow: string;
+  readonly startAnother: string;
+}
+
 export interface CounterMessages {
   readonly decrease: string;
   readonly increase: string;
@@ -97,6 +103,7 @@ export interface TurnMessages {
   readonly counter: CounterMessages;
   readonly battle: BattleMessages;
   readonly waiting: WaitingMessages;
+  readonly computersOnly: ComputersOnlyMessages;
   readonly reinforcement: ReinforcementMessages;
   readonly attack: AttackMessages;
   readonly occupation: OccupationMessages;

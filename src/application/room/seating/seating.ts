@@ -1,11 +1,14 @@
+import { ARMY_COLORS, type ArmyColor } from '#domain/army/army-color.ts';
+import { MAXIMUM_PLAYERS } from '#domain/match/match-limits.ts';
 import type { PlayerId } from '#domain/match/match.ts';
 import type { SeatView } from '../../contracts/room-view.ts';
+import type { Attendance } from '../../views/match-view.ts';
 import type { Client } from '../client.ts';
-import type { Seat } from './seat.ts';
+import { isComputer, isPerson, type ComputerSeat, type PersonSeat, type Seat } from './seat.ts';
 
-export class Seating {
+export class Seating implements Attendance {
   private seats: Seat[];
-  private readonly seatByClient = new Map<Client, Seat>();
+  private readonly seatByClient = new Map<Client, PersonSeat>();
 
   constructor(seats: readonly Seat[] = []) {
     this.seats = [...seats];
@@ -15,25 +18,44 @@ export class Seating {
     return this.seats;
   }
 
+  get people(): readonly PersonSeat[] {
+    return this.seats.filter(isPerson);
+  }
+
+  get computers(): readonly ComputerSeat[] {
+    return this.seats.filter(isComputer);
+  }
+
+  get isFull(): boolean {
+    return this.seats.length >= MAXIMUM_PLAYERS;
+  }
+
+  get freeColor(): ArmyColor {
+    return ARMY_COLORS.find((color) => this.seats.every((seat) => seat.color !== color))!;
+  }
+
   get hasSomeoneConnected(): boolean {
     return this.seatByClient.size > 0;
   }
 
-  find(id: PlayerId | null): Seat | undefined {
-    return this.seats.find((seat) => seat.id === id);
+  findPerson(id: PlayerId | null): PersonSeat | undefined {
+    return this.people.find((seat) => seat.id === id);
   }
 
-  seatOf(client: Client): Seat | null {
+  seatOf(client: Client): PersonSeat | null {
     return this.seatByClient.get(client) ?? null;
   }
 
   isConnected(seat: Seat): boolean {
-    return [...this.seatByClient.values()].includes(seat);
+    return isComputer(seat) || [...this.seatByClient.values()].includes(seat);
   }
 
   isPresent(player: PlayerId): boolean {
-    const seat = this.find(player);
-    return seat !== undefined && this.isConnected(seat);
+    return this.seats.some((seat) => seat.id === player && this.isConnected(seat));
+  }
+
+  isComputer(player: PlayerId): boolean {
+    return this.computers.some(({ id }) => id === player);
   }
 
   add(seat: Seat): void {
@@ -49,7 +71,7 @@ export class Seating {
     for (const [client, occupied] of this.seatByClient) if (occupied === seat) this.seatByClient.delete(client);
   }
 
-  connect(client: Client, seat: Seat): void {
+  connect(client: Client, seat: PersonSeat): void {
     this.seatByClient.set(client, seat);
     seat.disconnectedAt = null;
     seat.missedLastTurn = false;
@@ -64,7 +86,7 @@ export class Seating {
   }
 
   recognize(client: Client, token: string): { readonly isKnown: boolean; readonly hasReturned: boolean } {
-    const seat = this.seats.find(({ tokens }) => tokens.includes(token));
+    const seat = this.people.find(({ tokens }) => tokens.includes(token));
     if (!seat) return { isKnown: false, hasReturned: false };
     const hasReturned = !this.isConnected(seat);
     this.connect(client, seat);
@@ -72,12 +94,13 @@ export class Seating {
   }
 
   view(host: PlayerId | null): SeatView[] {
-    return this.seats.map((seat) => ({
+    return [...this.people, ...this.computers].map((seat) => ({
       id: seat.id,
       name: seat.name,
       color: seat.color,
       connected: this.isConnected(seat),
       isHost: seat.id === host,
+      isComputer: isComputer(seat),
     }));
   }
 }

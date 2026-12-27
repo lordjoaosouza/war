@@ -8,18 +8,19 @@ export interface DepartureProps {
 }
 
 export function Departure({ onStay }: DepartureProps) {
-  const { connection } = useSession();
+  const { connection, table } = useSession();
   const question = useRef<HTMLDivElement>(null);
-  const { leaveWarning, keepPlaying, leaveMatch } = messages.value.player.playersSheet;
+  const { leaveWarning, endWarning, keepPlaying, leaveMatch, endMatch } = messages.value.player.playersSheet;
+  const isLastPerson = table.peopleInPlay.length === 1;
   useLayoutEffect(() => question.current!.scrollIntoView({ block: 'nearest' }), []);
   return (
     <div ref={question} class="departure">
-      <p>{leaveWarning}</p>
+      <p>{isLastPerson ? endWarning : leaveWarning}</p>
       <button type="button" class="button" onClick={onStay}>
         {keepPlaying}
       </button>
       <button type="button" class="button danger" onClick={() => connection.send({ type: 'leave' })}>
-        {leaveMatch}
+        {isLastPerson ? endMatch : leaveMatch}
       </button>
     </div>
   );

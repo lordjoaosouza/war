@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { COMPUTER_LEVELS } from '#application/computer/computer-level.ts';
 import type { ViolationCode, ViolationOf } from '#application/contracts/violation.ts';
 import { CONTINENT_IDS } from '#domain/board/continents.ts';
 import { TERRITORY_IDS } from '#domain/board/territories.ts';
@@ -52,7 +53,7 @@ const VIOLATIONS: { readonly [Code in ViolationCode]: ViolationOf<Code> } = {
   colorTaken: { code: 'colorTaken' },
   seatUnavailable: { code: 'seatUnavailable' },
   playerAlreadyBack: { code: 'playerAlreadyBack', player: 'andre' },
-  onlyHostStarts: { code: 'onlyHostStarts' },
+  onlyHostDecides: { code: 'onlyHostDecides' },
   notEnoughPlayers: { code: 'notEnoughPlayers', minimum: 3 },
   noMatchRunning: { code: 'noMatchRunning' },
   waitForBoard: { code: 'waitForBoard' },
@@ -109,6 +110,13 @@ for (const locale of LOCALES) {
       assertSentence(objectiveDescription(messages.objectives, id, null));
       assertSentence(objectiveDescription(messages.objectives, id, 'Beto'));
     }
+  });
+
+  test(`${locale}: every level of the computer has a name and a description of its own`, () => {
+    const { levelName, describeLevel, playsAt } = messages.computer;
+    for (const text of [levelName, describeLevel, playsAt])
+      assert.equal(new Set(COMPUTER_LEVELS.map(text)).size, COMPUTER_LEVELS.length);
+    for (const text of [describeLevel, playsAt]) COMPUTER_LEVELS.map(text).forEach(assertSentence);
   });
 
   test(`${locale}: a replaced objective says why`, () => {

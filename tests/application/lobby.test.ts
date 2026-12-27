@@ -7,7 +7,7 @@ test('the first to join is the host, and only the host starts', () => {
   const { board, players } = new RoomFixture(3);
   assert.deepEqual(players.map(({ self }) => self!.isHost), [true, false, false]);
   players[1].send({ type: 'start' });
-  assert.deepEqual(players[1].violation, { code: 'onlyHostStarts' });
+  assert.deepEqual(players[1].violation, { code: 'onlyHostDecides' });
   assert.equal(board.view.stage, 'lobby');
   players[0].send({ type: 'start' });
   assert.equal(board.view.stage, 'match');

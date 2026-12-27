@@ -6,18 +6,18 @@ import { Token } from '../../shared/ui/token.tsx';
 import './color-picker.css';
 
 export interface ColorPickerProps {
-  readonly seats: readonly SeatView[];
+  readonly people: readonly SeatView[];
   readonly selected: ArmyColor | null;
   readonly selfId?: PlayerId | null;
   readonly onChoose: (color: ArmyColor) => void;
 }
 
-export function ColorPicker({ seats, selected, selfId = null, onChoose }: ColorPickerProps) {
+export function ColorPicker({ people, selected, selfId = null, onChoose }: ColorPickerProps) {
   const { joinForm, world } = messages.value;
   return (
     <div class="color-picker" role="radiogroup" aria-label={joinForm.armyColor}>
       {ARMY_COLORS.map((color) => {
-        const owner = seats.find((seat) => seat.color === color && seat.id !== selfId);
+        const owner = people.find((person) => person.color === color && person.id !== selfId);
         const colorName = world.color(color);
         const caption = owner?.name ?? colorName;
         return (

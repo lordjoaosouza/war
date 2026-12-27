@@ -1,12 +1,14 @@
 import type { Match, PlayerId } from '#domain/match/match.ts';
+import type { ComputerLevel } from '../computer/computer-level.ts';
 import type { Seat } from './seating/seat.ts';
 
-export const SNAPSHOT_VERSION = 3;
+export const SNAPSHOT_VERSION = 4;
 
 export interface LobbySnapshot {
   readonly id: string;
   readonly host: PlayerId | null;
   readonly seats: readonly Seat[];
+  readonly computerLevel: ComputerLevel;
 }
 
 export interface StageSnapshot {

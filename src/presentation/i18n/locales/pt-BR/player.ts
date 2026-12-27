@@ -75,5 +75,7 @@ export const player: PlayerMessages = {
       'Sair de vez? Seus exércitos ficam no mapa, só na defesa, e não dá para voltar nesta partida.',
     keepPlaying: 'Continuar jogando',
     leaveMatch: 'Sair da partida',
+    endWarning: 'Encerrar a partida? Sem você só restam computadores, e a sala reabre com eles.',
+    endMatch: 'Encerrar a partida',
   },
 };

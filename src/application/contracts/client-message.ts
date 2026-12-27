@@ -1,6 +1,7 @@
 import type { ArmyColor } from '#domain/army/army-color.ts';
 import type { PlayerId } from '#domain/match/match.ts';
 import type { Order } from '#domain/match/orders/order.ts';
+import type { ComputerLevel } from '../computer/computer-level.ts';
 
 export type ClientRole = 'board' | 'player';
 
@@ -9,6 +10,9 @@ export type PlayerCommand =
   | { readonly type: 'changeColor'; readonly color: ArmyColor }
   | { readonly type: 'leave' }
   | { readonly type: 'reclaimSeat'; readonly player: PlayerId }
+  | { readonly type: 'addComputer' }
+  | { readonly type: 'removeComputer' }
+  | { readonly type: 'changeLevel'; readonly level: ComputerLevel }
   | { readonly type: 'start' }
   | { readonly type: 'order'; readonly number: number; readonly order: Order };
 

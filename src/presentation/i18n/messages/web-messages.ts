@@ -1,5 +1,6 @@
 import type { BoardMessages } from './board-messages.ts';
 import type { CeremonyMessages } from './ceremony-messages.ts';
+import type { ComputerMessages } from './computer-messages.ts';
 import type {
   BoardLobbyMessages,
   JoinFormMessages,
@@ -27,6 +28,7 @@ export interface WebMessages {
   readonly boardLobby: BoardLobbyMessages;
   readonly playerLobby: PlayerLobbyMessages;
   readonly joinForm: JoinFormMessages;
+  readonly computer: ComputerMessages;
   readonly lateArrival: LateArrivalMessages;
   readonly board: BoardMessages;
   readonly player: PlayerMessages;

@@ -52,6 +52,9 @@ const MESSAGE_PARSERS: MessageParsers = {
   changeColor: (fields) => ({ type: 'changeColor', color: fields.color('color') }),
   leave: () => ({ type: 'leave' }),
   reclaimSeat: (fields) => ({ type: 'reclaimSeat', player: fields.text('player') }),
+  addComputer: () => ({ type: 'addComputer' }),
+  removeComputer: () => ({ type: 'removeComputer' }),
+  changeLevel: (fields) => ({ type: 'changeLevel', level: fields.level('level') }),
   start: () => ({ type: 'start' }),
   order: (fields) => ({ type: 'order', number: fields.number('number'), order: parseOrder(fields.nested('order')) }),
 };

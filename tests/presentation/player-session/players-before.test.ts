@@ -3,9 +3,8 @@ import { test } from 'node:test';
 import { matchView } from '#application/views/match-view.ts';
 import type { Match } from '#domain/match/match.ts';
 import { playersBefore } from '#presentation/web/player/match/panel/players-before.ts';
+import { everyoneIsHere } from '../../support/attendance.ts';
 import { andre, andresSecondTurn, beto, davi, playerOf } from '../../support/match-scenario.ts';
-
-const everyoneIsHere = { isPresent: () => true };
 
 const viewOf = (match: Match) => matchView(match, everyoneIsHere);
 

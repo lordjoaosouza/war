@@ -49,6 +49,7 @@ export class EventPlayback {
 
   private async play(message: StateMessage): Promise<void> {
     const next = snapshotOf(message);
+    this.clock.pace = message.pace;
     for (const event of message.events) await this.playEvent(event, next);
     if (next.room.stage === 'ceremony' && !this.output.isCeremonyOnScreen()) {
       await this.clock.wait(PAUSE_BEFORE_CEREMONY_MS);

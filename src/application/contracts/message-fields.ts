@@ -1,6 +1,7 @@
 import { isArmyColor, type ArmyColor } from '#domain/army/army-color.ts';
 import { isTerritoryId, type TerritoryId } from '#domain/board/territories.ts';
 import { isCardId, type CardId } from '#domain/cards/card.ts';
+import { isComputerLevel, type ComputerLevel } from '../computer/computer-level.ts';
 
 export class MalformedMessageError extends Error {}
 
@@ -56,6 +57,10 @@ export class MessageFields {
 
   optionalColor(name: string): ArmyColor | null {
     return this.readOptional(name, isArmyColor);
+  }
+
+  level(name: string): ComputerLevel {
+    return this.read(name, isComputerLevel);
   }
 
   nested(name: string): MessageFields {

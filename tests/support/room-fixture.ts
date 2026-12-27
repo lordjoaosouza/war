@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { chooseOrder } from '#application/bots/bot.ts';
+import { ComputerPlayer } from '#application/computer/computer-player.ts';
+import { TEMPERAMENTS } from '#application/computer/temperament.ts';
 import type { RoomSnapshot } from '#application/room/room-snapshot.ts';
 import { Room } from '#application/room/room.ts';
 import { currentPlayer } from '#domain/match/match-queries.ts';
@@ -22,6 +23,7 @@ export class RoomFixture {
   readonly room: Room;
   readonly board: Device;
   readonly players: Device[];
+  private readonly strategy = new ComputerPlayer(TEMPERAMENTS.hard, seededChance(99));
 
   constructor(playerCount: number, seed = 5, snapshot: RoomSnapshot | null = null) {
     this.repository = new MemoryRoomRepository(snapshot);
@@ -43,6 +45,15 @@ export class RoomFixture {
     return fixture;
   }
 
+  static againstComputers(playerCount: number, computerCount: number, seed?: number): RoomFixture {
+    const fixture = new RoomFixture(playerCount, seed);
+    const [host] = fixture.players;
+    for (let added = 0; added < computerCount; added++) host.send({ type: 'addComputer' });
+    host.send({ type: 'start' });
+    fixture.wait(OPENING_SCENES_MS);
+    return fixture;
+  }
+
   get match(): Match {
     const { match } = this.room.snapshot();
     assert.ok(match, 'no match running');
@@ -51,6 +62,10 @@ export class RoomFixture {
 
   get currentPlayerId(): string {
     return currentPlayer(this.match).id;
+  }
+
+  get isPersonInTurn(): boolean {
+    return this.players.some(({ self }) => self?.player === this.currentPlayerId);
   }
 
   get playerInTurn(): Device {
@@ -74,14 +89,17 @@ export class RoomFixture {
     }
   }
 
+  playAsPerson(): void {
+    const device = this.playerInTurn;
+    const { player, secrets } = device.self!;
+    device.give(this.strategy.chooseOrder(device.match, player!, secrets!));
+    assert.equal(device.violation, null);
+  }
+
   playUntilSomeoneWins(): void {
-    const chance = seededChance(99);
     for (let orders = 0; this.board.view.stage === 'match'; orders++) {
       assert.ok(orders < MAXIMUM_ORDERS, 'the match does not end');
-      const device = this.playerInTurn;
-      const { player, secrets } = device.self!;
-      device.give(chooseOrder(device.match, player!, secrets!, chance));
-      assert.equal(device.violation, null);
+      if (this.isPersonInTurn) this.playAsPerson();
       this.time.advance(LONGEST_SCENE_MS);
     }
   }

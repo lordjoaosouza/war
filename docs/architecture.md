@@ -9,7 +9,7 @@ The code has no comments. What a name cannot say is in this document.
 | Layer | What it knows | What it may import |
 | --- | --- | --- |
 | `src/domain` | The rules of War, as data and pure functions | Nothing |
-| `src/application` | The room and its stages, the messages, the pace of the scenes, the bots | `domain` |
+| `src/application` | The room and its stages, the messages, the pace of the scenes, the computer player | `domain` |
 | `src/infrastructure` | HTTP, WebSocket, files, Tailscale, clock and randomness | `application`, `domain` |
 | `src/presentation` | The texts in both languages, the terminal and the screens | `application`, `domain` |
 | `src/main` | How the pieces fit together | Everything |
@@ -49,6 +49,8 @@ Instead of a growing `switch`, each family has a registry with one entry per kin
 - Each device keeps a random token, which takes it back to its seat. When a seat is reclaimed on another device, the old and the new tokens are both valid, and everyone at the table is told.
 - If the person whose turn it is loses the connection, the table waits 75 seconds, or 12 if they missed their last turn too. Then `playPassiveTurn` trades if it must, reinforces the most threatened territory and never attacks. With nobody connected, the match just waits.
 - Whoever leaves for good keeps armies that only defend.
+- People come before computers. Whoever joins a full room takes the seat of the last computer, and a computer gives up its name or its color to whoever asks for it. Only a person can host.
+- When only computers are left in a match, whoever leaves takes the room back to the lobby, with the same computers and the same level.
 - The state goes to a file, readable only by its owner, a quarter of a second after each change. It is good for 12 hours.
 
 Some choices in the rules are easy to miss:
@@ -57,11 +59,37 @@ Some choices in the rules are easy to miss:
 - If a match ends while someone chooses how many armies move in, the maximum moves in, so no territory is left empty.
 - When an objective asks for one more continent, the closest one counts.
 
+## The computer
+
+`src/application/computer` plays a seat. `ComputerPlayer` receives what a phone receives, which is the public view and the secrets of its own seat, and answers with one order. It has no other way to look at the match, so it cannot cheat.
+
+For each move, it imagines the position that would come next and gives it a value. `appraisal.ts` adds up:
+
+- **Strength**: territories and armies. An army is worth more on the way to the objective, and less when it has no enemy around.
+- **Continents**: the bonus of each whole one.
+- **Objective**: the less there is in the way, the stronger it pulls.
+- **Exposure**: what a neighbor could take, times the odds of taking it.
+
+The odds are not guessed. `battle-forecast.ts` computes how a battle fought to the end may go, exactly for up to 45 armies on each side and in proportion beyond that.
+
+A level is a set of five numbers in `temperament.ts`: how strongly the objective pulls, how much the exposure matters, how much the conquests that could come next count, how large its whims are, and how many battles it fights in a turn. From the seventh round on, every level gets bolder, so that equals do not face each other forever.
+
+The levels were chosen by playing, 60 matches for each table of three. Among equals, each one would win 33%.
+
+| At the table | Victories of the first |
+| --- | --- |
+| Hard against two medium | 53% |
+| Hard against two easy | 85% |
+| Medium against two easy | 77% |
+
+On the server, `ComputerTurns` waits for the scenes to end and for a short pause, and then plays. It stops while nobody is connected. The bots of `npm run simulate` are the same player behind a real WebSocket, which exercises the whole path of an order.
+
 ## Time
 
 `src/application/pacing` has one table with the duration of every scene. The server uses it to know when the next order may come, the board to play the scenes, and the phones to know when to reveal.
 
 - An attack holds the next orders until its scene ends. Placing, moving and ending the turn do not: the player goes on and the board catches up.
+- What happens only among computers plays 1.5 times faster, so a person's turn comes sooner. The room sends the pace with the events, and every screen follows it.
 - An order that arrives up to 450 ms early waits instead of being refused, because clocks and networks are never exact.
 - The board speeds up to 3 times to catch up. If it is more than 9 seconds late, it cuts straight to the present.
 - Every state carries the time of the server, so the countdowns agree on every screen.
@@ -148,7 +176,7 @@ npm test
 ```
 
 - **Domain**: each rule, on small matches with loaded dice.
-- **Application**: the room, with time moved by hand, and whole matches between bots. After every order they check that no card was lost or repeated, that every territory has an owner and an army, and that the turn belongs to someone still in the match. The bots receive the same view as a phone, so they have no advantage.
+- **Application**: the room, with time moved by hand, and whole matches between computers of every level. After every order they check that no card was lost or repeated, that every territory has an owner and an army, and that the turn belongs to someone still in the match. Another test makes sure that each level still beats the one below.
 - **Infrastructure and main**: the real server, with real sockets and files.
 - **Presentation**: the texts in both languages and the phone session, without a browser.
 - **Architecture**: the rules in this document.
@@ -162,5 +190,6 @@ npm test
 | Add an order | `src/domain/match/orders`, and its shape in `parse-client-message.ts` |
 | Add an event | `src/domain/match/match-event.ts`, its scene on the board and, if it takes time, its duration |
 | Change a border | `src/domain/board/connections.ts`, and then `npm run world` |
-| Change the pace | `src/application/pacing/scene-timing.ts` |
+| Change the pace | `src/application/pacing/scene-timing.ts` and, among computers, `scene-pace.ts` |
+| Change how the computer plays | `src/application/computer/temperament.ts` for the levels, `appraisal.ts` for what it values |
 | Use another tunnel | A class that implements `Tunnel`, chosen in `src/main/play.ts` |

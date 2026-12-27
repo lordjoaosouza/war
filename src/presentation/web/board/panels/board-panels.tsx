@@ -17,9 +17,10 @@ export interface BoardPanelsProps {
 
 export function BoardPanels({ view, connection, sounds }: BoardPanelsProps) {
   const stage = view.stage.value;
+  const room = view.room.value;
   return (
     <>
-      {stage === 'lobby' && <LobbyPanel view={view} />}
+      {stage === 'lobby' && room?.stage === 'lobby' && <LobbyPanel room={room} invite={view.invite.value} />}
       {stage === 'match' && <MatchPanels view={view} />}
       {stage === 'ceremony' && <CeremonyPanel view={view} clock={connection.clock} />}
       <AnnouncementPanel view={view} />

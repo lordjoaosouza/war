@@ -7,7 +7,12 @@ import type { BoardView, MatchView, PlayerView } from '../contracts/match-view.t
 const boardView = ({ board }: Match): BoardView =>
   Object.fromEntries(TERRITORY_IDS.map((territory) => [territory, { ...board[territory] }])) as BoardView;
 
-const playerView = (match: Match, player: Player, connected: boolean): PlayerView => ({
+export interface Attendance {
+  isPresent(player: PlayerId): boolean;
+  isComputer(player: PlayerId): boolean;
+}
+
+const playerView = (match: Match, player: Player, attendance: Attendance): PlayerView => ({
   id: player.id,
   name: player.name,
   color: player.color,
@@ -16,18 +21,15 @@ const playerView = (match: Match, player: Player, connected: boolean): PlayerVie
   cards: player.hand.length,
   eliminated: player.eliminated,
   deserted: player.deserted,
-  connected,
+  connected: attendance.isPresent(player.id),
+  isComputer: attendance.isComputer(player.id),
 });
-
-export interface Attendance {
-  isPresent(player: PlayerId): boolean;
-}
 
 export const matchView = (match: Match, attendance: Attendance): MatchView => ({
   round: match.round,
   currentPlayer: currentPlayer(match).id,
   phase: match.phase,
-  players: match.players.map((player) => playerView(match, player, attendance.isPresent(player.id))),
+  players: match.players.map((player) => playerView(match, player, attendance)),
   board: boardView(match),
   pool: { free: match.pool.free, byContinent: { ...match.pool.byContinent } },
   occupation: match.occupation && { ...match.occupation },

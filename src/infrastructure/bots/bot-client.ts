@@ -1,5 +1,7 @@
 import { WebSocket } from 'ws';
-import { chooseOrder } from '#application/bots/bot.ts';
+import type { ComputerLevel } from '#application/computer/computer-level.ts';
+import { ComputerPlayer } from '#application/computer/computer-player.ts';
+import { TEMPERAMENTS } from '#application/computer/temperament.ts';
 import type { ClientMessage } from '#application/contracts/client-message.ts';
 import type { MatchRoomView, RoomStageName, RoomView, SelfView } from '#application/contracts/room-view.ts';
 import type { ServerMessage, StateMessage } from '#application/contracts/server-message.ts';
@@ -29,8 +31,9 @@ export const FAST_TEMPO: BotTempo = {
 export interface BotClientOptions {
   readonly address: string;
   readonly name: string;
+  readonly level: ComputerLevel;
   readonly tempo: BotTempo;
-  readonly playersToStart: number | null;
+  readonly playersToStart: number;
   onDisconnected(): void;
   onUnreachable(reason: string): void;
 }
@@ -43,6 +46,7 @@ const between = ([minimum, maximum]: readonly [number, number]): number =>
 export class BotClient {
   private readonly options: BotClientOptions;
   private readonly socket: WebSocket;
+  private readonly strategy: ComputerPlayer;
   private readonly reactions: Readonly<Record<RoomStageName, StageReaction>> = {
     lobby: ({ room }, self) => this.startWhenFull(room, self),
     match: (message, self) => this.play(message, self),
@@ -54,6 +58,7 @@ export class BotClient {
 
   constructor(options: BotClientOptions) {
     this.options = options;
+    this.strategy = new ComputerPlayer(TEMPERAMENTS[options.level], Math.random);
     this.socket = new WebSocket(options.address);
     this.socket.on('open', () => this.send({ type: 'hello', role: 'player', token: null }));
     this.socket.on('message', (data) => this.receive(JSON.parse(String(data)) as ServerMessage));
@@ -86,8 +91,7 @@ export class BotClient {
 
   private startWhenFull({ seats }: RoomView, { isHost }: SelfView): void {
     const { playersToStart, tempo } = this.options;
-    if (isHost && playersToStart !== null && seats.length >= playersToStart)
-      this.actAfter(tempo.startDelayMs, { type: 'start' });
+    if (isHost && seats.length >= playersToStart) this.actAfter(tempo.startDelayMs, { type: 'start' });
   }
 
   private joinNextRoom({ hasNextSeat }: SelfView): void {
@@ -95,12 +99,12 @@ export class BotClient {
     if (!hasNextSeat) this.actAfter(between(tempo.rejoinMs), { type: 'join', name, color: null });
   }
 
-  private play({ room, events }: StateMessage, { player, secrets }: SelfView): void {
-    const { match } = room as MatchRoomView;
+  private play(message: StateMessage, { player, secrets }: SelfView): void {
+    const { match } = message.room as MatchRoomView;
     if (!player || !secrets || match.currentPlayer !== player) return;
     const { tempo } = this.options;
-    const sceneMs = tempo.watchesScenes ? totalDuration(events) : orderHoldTime(events);
-    const order = chooseOrder(match, player, secrets, Math.random);
+    const sceneMs = tempo.watchesScenes ? totalDuration(message) : orderHoldTime(message);
+    const order = this.strategy.chooseOrder(match, player, secrets);
     this.actAfter(sceneMs + between(tempo.thinkingMs), { type: 'order', number: this.nextOrderNumber++, order });
   }
 }

@@ -2,7 +2,7 @@
 
 # War
 
-The board game War, by Grow, in the browser, for 3 to 6 friends. The board goes on a big screen or on a live stream and is only for watching. Everyone commands their own armies from a phone, on the same 3D map.
+The board game War, by Grow, in the browser, for 3 to 6 players: friends, the computer or both. The board goes on a big screen or on a live stream and is only for watching. Everyone commands their own armies from a phone, on the same 3D map.
 
 The name, the rules and the division of the territories are War's. The drawing of the map, the logo, the sounds and all the art were made for this project. The game speaks English and Portuguese.
 
@@ -41,7 +41,7 @@ In an attack, the camera flies to the border, both territories rise and the dice
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/lobby.webp" alt="The lobby, with the QR code and five players already there" width="100%"></td>
+    <td width="50%"><img src="docs/images/lobby.webp" alt="The lobby, with the QR code, three friends and two computers" width="100%"></td>
     <td width="50%"><img src="docs/images/card-trade.webp" alt="André trades the cards of Congo, India and Omsk for ten armies" width="100%"></td>
   </tr>
   <tr>
@@ -87,6 +87,23 @@ One finger drags the map, two fingers zoom and a tap chooses. What can be tapped
 
 A phone that cannot open 3D plays just the same: instead of the map, it lists the territories.
 
+## Against the computer
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/phone-computer.webp" alt="The host's phone: André, two computers, the button to start the match and the choice between easy, medium and hard" width="100%"></td>
+    <td>
+      <p>Alone, or short of friends? The host adds computers with a tap, up to 6 players in all, and chooses how well they play. The level holds for every computer in the room.</p>
+      <ul>
+        <li><strong>Easy</strong> attacks little and neglects its borders.</li>
+        <li><strong>Medium</strong> guards its borders and picks its battles. It wins 77% of the matches against two easy ones.</li>
+        <li><strong>Hard</strong> weighs the odds and chases its objective. It wins 53% of the matches against two medium ones, and 85% against two easy ones.</li>
+      </ul>
+      <p>The computer follows the same rules, rolls the same dice and never sees anyone's cards or objective. Battles between computers play faster, so your turn comes sooner. If the room is full, a friend who arrives takes the seat of a computer.</p>
+    </td>
+  </tr>
+</table>
+
 ## A turn
 
 | Step | What to do |
@@ -100,11 +117,12 @@ The first to accomplish their own secret objective wins. The full rules, their s
 
 ## The room
 
-- **The host** is the first person to join. Their only extra power is to start the match, with 3 people or more. If they lose the connection before that, they lose the post after 20 seconds.
-- **At the end**, the ceremony lasts 1 minute. The first to join the next match, from the phone, hosts the new room.
+- **The host** is the first person to join. They start the match, with 3 players or more, and decide about the computers. If they lose the connection before that, they lose the post after 20 seconds.
+- **At the end**, the ceremony lasts 1 minute. The first person to join the next match, from the phone, hosts the new room. The computers stay, at the same level.
 - **Lost the connection?** You go back to your own seat automatically. On another device, open the link and tap "Come back as".
 - **Was it their turn?** The table waits 75 seconds and moves on.
-- **Everybody left?** If the game stays open, three hours with nobody connected end the match.
+- **Only computers left?** When the last person leaves, the room opens again for another match. Whoever was eliminated can also stop watching and do the same.
+- **Nobody connected?** The match waits, computers included. After three hours it ends.
 
 A screen that crashes, or that was left open while the game was updated, reloads by itself and goes on from the same point.
 
@@ -139,15 +157,14 @@ Anyone with the link can join the room. If someone you don't know shows up, clos
 | `npm run play` | Opens the game with a public link |
 | `npm run play -- --new` | Discards the saved match and opens an empty room |
 | `npm run play -- --local` | Only on this computer, without a public link |
-| `npm run simulate -- 2 --wait` | Two bots fill the room, and the host starts the match |
-| `npm run simulate -- 4` | Four bots play by themselves, to see the board working |
-| `npm test` | Checks the rules, the room, the server and whole matches between bots |
+| `npm run simulate -- 4 hard` | Four bots play by themselves, to see the board working. The level can also be `easy` or `medium` |
+| `npm test` | Checks the rules, the room, the server and whole matches between computers |
 | `npm run typecheck` | Checks the types |
 | `npm run guide` | Opens the colors and the pieces of the interface in the browser |
 | `npm run world` | Redraws the map: coastline, territories, relief and sea floor |
 | `npm run logo` | Redraws the logo and the icons |
 
-The bots need the game open in another terminal window.
+The bots join as phones do, and need the game open in another terminal window.
 
 | Variable | What it changes |
 | --- | --- |
@@ -161,7 +178,7 @@ The bots need the game open in another terminal window.
 | Folder | What is in it |
 | --- | --- |
 | `src/domain` | The rules of War: map, cards, objectives and turns. It depends on nothing |
-| `src/application` | The room, the messages, the pace of the scenes and the bots |
+| `src/application` | The room, the messages, the pace of the scenes and the computer player |
 | `src/infrastructure` | HTTP, WebSocket, files and Tailscale |
 | `src/presentation` | The texts in both languages, the terminal and the screens |
 | `src/main` | Puts the pieces together and starts the game |

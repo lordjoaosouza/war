@@ -76,6 +76,8 @@ A long name gets narrower letters before it gets smaller. All the digits have th
 
 - **Token**: an army, as a disc of its color. It fades when the person is offline or off the map. There are no icons for people: the color is the identity.
 - **Button**: a veil on the glass. The main action of the moment is white, and there is only one per screen. What has no way back is the color of `--alert`.
+- **Choice**: segments side by side on a veil, to pick one among a few, such as the dice or the level of the computer. The chosen one is lit.
+- **Counter**: a number between a minus and a plus. The one that has nothing left to do goes dark.
 - **Bar**: a row of equal buttons at the foot of the phone, for what is always at hand and is not the action of the moment. Each button has a single word, so it never breaks into two lines. No action is an underlined link.
 - **Card**: a piece of the real map in the color of its owner, with the symbol in the corner.
 - **Progress**: one segment for each step, in the turn and in the objective. Nobody has to compare lengths to know how much is left.
@@ -121,4 +123,4 @@ Three letters in white, and the A is a fighter jet seen from above, with its nos
 
 Plain words, short sentences and a verb on the button: "Start the match", "Go to the attack", "Trade for 10 armies". The button says what happens, and the same action has the same name in the whole game.
 
-Every text exists in English and in Portuguese, in `src/presentation/i18n/locales`. In examples and tests, the players are André, Beto, Caio, Davi, Edu and Fábio.
+Every text exists in English and in Portuguese, in `src/presentation/i18n/locales`. In examples and tests, the players are André, Beto, Caio, Davi, Edu and Fábio. The computers are Ares, Zeus, Thor, Odin, Atlas and Hades.

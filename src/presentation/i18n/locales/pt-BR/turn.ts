@@ -44,6 +44,11 @@ export const turn: TurnMessages = {
     youAreNext: 'Você joga em seguida',
     eliminated: 'Seu exército saiu do mapa. Dá para acompanhar até o fim, e na próxima partida você volta.',
   },
+  computersOnly: {
+    title: 'Só restam computadores',
+    whatNow: 'Seu exército saiu do mapa. Assista até o fim ou comece outra partida agora.',
+    startAnother: 'Começar outra partida',
+  },
   reinforcement: {
     tradeFirst: 'Primeiro, troque três cartas',
     tradeIsMandatory: (value) => `Com ${HAND_LIMIT} cartas na mão, a troca é obrigatória. Ela vale ${armies(value)}.`,

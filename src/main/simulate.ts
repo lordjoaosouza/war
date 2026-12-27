@@ -1,3 +1,4 @@
+import { DEFAULT_COMPUTER_LEVEL, isComputerLevel } from '#application/computer/computer-level.ts';
 import { MAXIMUM_PLAYERS, MINIMUM_PLAYERS } from '#domain/match/match-limits.ts';
 import { BotClient, FAST_TEMPO, HUMAN_TEMPO } from '#infrastructure/bots/bot-client.ts';
 import { systemLocale } from '#presentation/cli/system-locale.ts';
@@ -13,7 +14,7 @@ const messages = cliMessagesFor(systemLocale(process.env));
 const commandLine = process.argv.slice(2);
 const requestedBots = Number(commandLine.find((argument) => /^\d+$/.test(argument))) || DEFAULT_BOTS;
 const botCount = Math.min(MAXIMUM_PLAYERS, requestedBots);
-const waitsForHost = commandLine.includes('--wait');
+const level = commandLine.find(isComputerLevel) ?? DEFAULT_COMPUTER_LEVEL;
 const isFast = commandLine.includes('--fast');
 const urlOption = commandLine.indexOf('--url');
 const address = urlOption === -1 ? `ws://127.0.0.1:${process.env.PORT ?? DEFAULT_PORT}/ws` : commandLine[urlOption + 1];
@@ -22,8 +23,9 @@ function addBot(name: string): void {
   new BotClient({
     address,
     name,
+    level,
     tempo: isFast ? FAST_TEMPO : HUMAN_TEMPO,
-    playersToStart: waitsForHost ? null : Math.max(MINIMUM_PLAYERS, botCount),
+    playersToStart: Math.max(MINIMUM_PLAYERS, botCount),
     onDisconnected() {
       console.log(messages.botDisconnected(name));
       process.exit(0);

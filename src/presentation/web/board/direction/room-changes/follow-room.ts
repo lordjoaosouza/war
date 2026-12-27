@@ -4,10 +4,12 @@ import { followMatch } from './follow-match.ts';
 import { openCeremony } from './open-ceremony.ts';
 import { openLobby } from './open-lobby.ts';
 
+const hasNewcomer = (lobby: LobbyRoomView, previous: RoomView | null): boolean =>
+  previous?.id === lobby.id && lobby.seats.some(({ id }) => previous.seats.every((seat) => seat.id !== id));
+
 function followLobby(stage: Stage, lobby: LobbyRoomView, previous: RoomView | null, isInstant: boolean): void {
   if (stage.view.stage.value !== 'lobby') return openLobby(stage, isInstant || !previous);
-  const hasNewcomer = previous?.id === lobby.id && lobby.seats.length > previous.seats.length;
-  if (hasNewcomer) stage.sounds.playerJoined();
+  if (hasNewcomer(lobby, previous)) stage.sounds.playerJoined();
 }
 
 export function followRoom(stage: Stage, room: RoomView, isInstant = false): void {

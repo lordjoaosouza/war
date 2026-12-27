@@ -23,8 +23,10 @@ export interface JoinFormMessages {
 export interface PlayerLobbyMessages {
   readonly joinRoom: string;
   readonly firstToArrive: string;
-  hostAndSeats(host: string, taken: number, total: number): string;
+  hostIs(host: string): string;
+  roomFor(people: number): string;
   readonly youAreHost: string;
+  completeTheTable(missing: number): string;
   readonly startWhenReady: string;
   waitingForHost(host: string | null): string;
   readonly startMatch: string;

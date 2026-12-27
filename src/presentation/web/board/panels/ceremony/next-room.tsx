@@ -1,6 +1,7 @@
 import type { SeatView } from '#application/contracts/room-view.ts';
 import { messages } from '../../../shared/i18n/i18n.ts';
 import type { ServerClock } from '../../../shared/network/server-clock.ts';
+import { hostOf } from '../../../shared/room/seats.ts';
 import { Countdown } from '../../../shared/ui/countdown.tsx';
 import { Token } from '../../../shared/ui/token.tsx';
 import { InviteCode } from '../lobby/invite-code.tsx';
@@ -26,7 +27,7 @@ export function NextRoom({ seats, invite, opensAt, clock }: NextRoomProps) {
             <Countdown until={opensAt} clock={clock} />
           </b>
         </p>
-        <p>{seats.length ? nextRoom.alreadyIn : nextRoom.firstIsHost}</p>
+        <p>{hostOf(seats) ? nextRoom.alreadyIn : nextRoom.firstIsHost}</p>
         <ol>
           {seats.map(({ id, name, color, isHost }) => (
             <li key={id}>

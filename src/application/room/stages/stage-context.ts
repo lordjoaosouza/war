@@ -1,7 +1,7 @@
 import type { Match } from '#domain/match/match.ts';
 import type { RandomSource } from '#domain/random/random-source.ts';
 import type { PlayerCommand } from '../../contracts/client-message.ts';
-import type { RoomEvent } from '../../contracts/room-event.ts';
+import type { PacedEvents } from '../../contracts/paced-events.ts';
 import type { Clock } from '../../ports/clock.ts';
 import type { Identities } from '../../ports/identities.ts';
 import type { Scheduler } from '../../ports/scheduler.ts';
@@ -24,7 +24,7 @@ export interface StageTransitions {
 export interface StageContext extends StageTransitions {
   readonly services: RoomServices;
   readonly emptySince: number | null;
-  broadcast(events?: readonly RoomEvent[]): void;
+  broadcast(scenes?: PacedEvents): void;
   deliver(client: Client, command: PlayerCommand): void;
   review(): void;
 }

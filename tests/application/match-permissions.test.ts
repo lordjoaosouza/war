@@ -38,7 +38,7 @@ test('an order that arrives just before the scene ends waits for it', () => {
   const device = fixture.playerInTurn;
   const [territory] = territoriesOwnedBy(fixture.match, fixture.currentPlayerId);
   const rejections = (): number => device.received.filter(({ type }) => type === 'rejected').length;
-  fixture.time.advance(orderHoldTime(device.state.events) - 400);
+  fixture.time.advance(orderHoldTime(device.state) - 400);
   device.give({ type: 'placeArmies', territory, armies: 1 });
   assert.deepEqual([device.match.pool.free, rejections()], [7, 0]);
   fixture.time.advance(400);

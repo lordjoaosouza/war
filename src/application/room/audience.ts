@@ -1,4 +1,4 @@
-import type { RoomEvent } from '../contracts/room-event.ts';
+import { NO_EVENTS, type PacedEvents } from '../contracts/paced-events.ts';
 import type { SelfView } from '../contracts/room-view.ts';
 import type { StateMessage } from '../contracts/server-message.ts';
 import type { Clock } from '../ports/clock.ts';
@@ -36,11 +36,11 @@ export class Audience {
   }
 
   inform(client: Client, stage: RoomStage): void {
-    client.send(this.composer(stage, [])(stage.selfView(client)));
+    client.send(this.composer(stage, NO_EVENTS)(stage.selfView(client)));
   }
 
-  informAll(stage: RoomStage, events: readonly RoomEvent[]): void {
-    const compose = this.composer(stage, events);
+  informAll(stage: RoomStage, scenes: PacedEvents): void {
+    const compose = this.composer(stage, scenes);
     const spectatorMessage = compose(null);
     for (const client of this.clients) {
       if (!client.role) continue;
@@ -49,8 +49,9 @@ export class Audience {
     }
   }
 
-  private composer(stage: RoomStage, events: readonly RoomEvent[]): (self: SelfView | null) => StateMessage {
-    const shared = { type: 'state', now: this.clock.now(), room: stage.view(), events, invite: this.invite } as const;
+  private composer(stage: RoomStage, scenes: PacedEvents): (self: SelfView | null) => StateMessage {
+    const { clock, invite } = this;
+    const shared = { type: 'state', now: clock.now(), room: stage.view(), invite, ...scenes } as const;
     return (self) => ({ ...shared, self });
   }
 }

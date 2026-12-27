@@ -74,5 +74,7 @@ export const player: PlayerMessages = {
       'Leave for good? Your armies stay on the map, only defending, and you cannot come back to this match.',
     keepPlaying: 'Keep playing',
     leaveMatch: 'Leave the match',
+    endWarning: 'End the match? Without you only computers are left, and the room reopens with them.',
+    endMatch: 'End the match',
   },
 };

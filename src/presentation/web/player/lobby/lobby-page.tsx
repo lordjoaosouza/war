@@ -3,10 +3,12 @@ import type { ArmyColor } from '#domain/army/army-color.ts';
 import { MAXIMUM_PLAYERS, MINIMUM_PLAYERS } from '#domain/match/match-limits.ts';
 import type { WebMessages } from '../../../i18n/messages/web-messages.ts';
 import { messages } from '../../shared/i18n/i18n.ts';
+import { computersIn, hostOf, peopleIn } from '../../shared/room/seats.ts';
 import { MenuBar } from '../bar/menu-bar.tsx';
 import { FormNotice } from '../notices/form-notice.tsx';
 import { useSession } from '../session/session-context.ts';
 import { ColorPicker } from './color-picker.tsx';
+import { ComputerOpponents } from './computer-opponents.tsx';
 import { InviteButton } from './invite-button.tsx';
 import { JoinForm } from './join-form.tsx';
 import { Page } from './page.tsx';
@@ -21,19 +23,22 @@ interface SeatedLobbyProps extends LobbyPageProps {
   readonly own: SeatView;
 }
 
-const hostOf = ({ seats }: LobbyRoomView): SeatView | undefined => seats.find(({ isHost }) => isHost);
-
-function welcome(room: LobbyRoomView, { playerLobby }: WebMessages): string {
-  const host = hostOf(room);
-  return host
-    ? playerLobby.hostAndSeats(host.name, room.seats.length, MAXIMUM_PLAYERS)
-    : playerLobby.firstToArrive;
+function welcome({ seats }: LobbyRoomView, { playerLobby }: WebMessages): string {
+  const host = hostOf(seats);
+  if (!host) return playerLobby.firstToArrive;
+  const vacancies = MAXIMUM_PLAYERS - peopleIn(seats).length;
+  return [playerLobby.hostIs(host.name), vacancies > 0 && playerLobby.roomFor(vacancies)].filter(Boolean).join(' ');
 }
 
-function whatHappensNext(room: LobbyRoomView, own: SeatView, { playerLobby, lobby }: WebMessages): string {
-  if (!own.isHost) return playerLobby.waitingForHost(hostOf(room)?.name ?? null);
-  const missing = MINIMUM_PLAYERS - room.seats.length;
-  return `${playerLobby.youAreHost} ${missing > 0 ? lobby.waitingForPlayers(missing) : playerLobby.startWhenReady}`;
+function whatHostDoesNext({ seats }: LobbyRoomView, { playerLobby }: WebMessages): string {
+  const missing = MINIMUM_PLAYERS - seats.length;
+  const next = missing > 0 ? playerLobby.completeTheTable(missing) : playerLobby.startWhenReady;
+  return `${playerLobby.youAreHost} ${next}`;
+}
+
+function whatOthersWaitFor({ seats, computerLevel }: LobbyRoomView, { playerLobby, computer }: WebMessages): string {
+  const waiting = playerLobby.waitingForHost(hostOf(seats)?.name ?? null);
+  return computersIn(seats).length ? `${waiting} ${computer.playsAt(computerLevel)}` : waiting;
 }
 
 function NewcomerLobby({ room }: LobbyPageProps) {
@@ -73,16 +78,18 @@ function SeatedLobby({ room, own }: SeatedLobbyProps) {
     rememberColor(color);
     connection.send({ type: 'changeColor', color });
   };
+  const whatHappensNext = own.isHost ? whatHostDoesNext : whatOthersWaitFor;
   return (
-    <Page color={own.color} lead={whatHappensNext(room, own, messages.value)}>
+    <Page color={own.color} lead={whatHappensNext(room, messages.value)}>
       <section class="glass block">
         <PeopleList seats={room.seats} selfId={own.id} />
         {own.isHost && <StartButton {...room} />}
         <InviteButton address={snapshot.value?.invite ?? null} />
       </section>
+      {own.isHost && <ComputerOpponents room={room} />}
       <section class="glass block">
         <h2>{messages.value.playerLobby.yourColor}</h2>
-        <ColorPicker seats={room.seats} selected={own.color} selfId={own.id} onChoose={chooseColor} />
+        <ColorPicker people={peopleIn(room.seats)} selected={own.color} selfId={own.id} onChoose={chooseColor} />
         <FormNotice />
       </section>
       <MenuBar class="glass" onLeave={() => connection.send({ type: 'leave' })} />

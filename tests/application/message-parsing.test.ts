@@ -11,7 +11,9 @@ test('reads every kind of message', () => {
   assert.deepEqual(parse({ type: 'changeColor', color: 'pink' }), { type: 'changeColor', color: 'pink' });
   assert.deepEqual(parse({ type: 'reclaimSeat', player: 'abc' }), { type: 'reclaimSeat', player: 'abc' });
   assert.deepEqual(parse({ type: 'ping', sentAt: 5 }), { type: 'ping', sentAt: 5 });
-  for (const type of ['leave', 'start']) assert.deepEqual(parse({ type }), { type });
+  assert.deepEqual(parse({ type: 'changeLevel', level: 'hard' }), { type: 'changeLevel', level: 'hard' });
+  for (const type of ['leave', 'start', 'addComputer', 'removeComputer'])
+    assert.deepEqual(parse({ type }), { type });
 });
 
 test('keeps only the known fields of an order', () => {
@@ -34,6 +36,8 @@ test('refuses anything malformed', () => {
     { type: 'hello', role: 'admin' },
     { type: 'join', name: 42 },
     { type: 'changeColor', color: 'purple' },
+    { type: 'changeLevel', level: 'impossible' },
+    { type: 'changeLevel' },
     { type: 'order', number: 1 },
     { type: 'order', number: 1, order: { type: 'placeArmies' } },
     { type: 'order', number: 1, order: { type: 'placeArmies', territory: '__proto__', armies: 1 } },

@@ -1,12 +1,11 @@
-import type { RoomEvent } from './room-event.ts';
+import type { PacedEvents } from './paced-events.ts';
 import type { RoomView, SelfView } from './room-view.ts';
 import type { Violation } from './violation.ts';
 
-export interface StateMessage {
+export interface StateMessage extends PacedEvents {
   readonly type: 'state';
   readonly now: number;
   readonly room: RoomView;
-  readonly events: readonly RoomEvent[];
   readonly self: SelfView | null;
   readonly invite: string | null;
 }

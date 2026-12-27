@@ -1,5 +1,5 @@
 import { ARMIES_PER_OWNED_CARD, HAND_LIMIT } from '#domain/cards/trade-value.ts';
-import { MAXIMUM_DICE } from '#domain/match/match-limits.ts';
+import { MAXIMUM_DICE, MAXIMUM_PLAYERS, MINIMUM_PLAYERS } from '#domain/match/match-limits.ts';
 import { EMPIRE } from '#domain/objectives/objective-catalog.ts';
 import type { Rulebook } from '../../messages/rulebook.ts';
 
@@ -37,6 +37,12 @@ export const rulebook: Rulebook = {
       heading: 'Objetivos',
       paragraphs: [
         `Se o seu é eliminar uma cor e outra pessoa faz isso antes, ele passa a ser dominar ${EMPIRE.territories} territórios. Na primeira rodada ninguém ataca.`,
+      ],
+    },
+    {
+      heading: 'Com o computador',
+      paragraphs: [
+        `A partida tem de ${MINIMUM_PLAYERS} a ${MAXIMUM_PLAYERS} exércitos. Quem manda na sala pode completar a mesa com o computador e escolher o nível: fácil, médio ou difícil. Ele segue as mesmas regras, joga os mesmos dados e não vê as cartas nem o objetivo de ninguém.`,
       ],
     },
   ],

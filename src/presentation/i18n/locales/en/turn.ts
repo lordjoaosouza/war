@@ -47,6 +47,11 @@ export const turn: TurnMessages = {
     youAreNext: 'You play next',
     eliminated: 'Your army is off the map. You can watch until the end, and play again in the next match.',
   },
+  computersOnly: {
+    title: 'Only computers are left',
+    whatNow: 'Your army is off the map. Watch until the end or start another match now.',
+    startAnother: 'Start another match',
+  },
   reinforcement: {
     tradeFirst: 'First, trade three cards',
     tradeIsMandatory: (value) => `With ${HAND_LIMIT} cards in hand, you must trade. It is worth ${armies(value)}.`,

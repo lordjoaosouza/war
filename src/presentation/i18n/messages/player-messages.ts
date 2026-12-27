@@ -68,6 +68,8 @@ export interface PlayersSheetMessages {
   readonly leaveWarning: string;
   readonly keepPlaying: string;
   readonly leaveMatch: string;
+  readonly endWarning: string;
+  readonly endMatch: string;
 }
 
 export interface PlayerMessages {

@@ -82,7 +82,7 @@ export class PlayerSession {
 
   private receive(message: StateMessage, isResumption: boolean): void {
     if (isResumption) return this.resume(message);
-    this.lock.holdFor(orderHoldTime(message.events));
+    this.lock.holdFor(orderHoldTime(message));
     this.playback.enqueue(message);
   }
 

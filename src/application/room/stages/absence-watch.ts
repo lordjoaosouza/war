@@ -1,6 +1,6 @@
 import type { PlayerId } from '#domain/match/match.ts';
 import type { AbsenceView } from '../../contracts/room-view.ts';
-import type { Seat } from '../seating/seat.ts';
+import type { PersonSeat } from '../seating/seat.ts';
 
 export const ABSENCE_LIMIT_MS = 75_000;
 export const REPEATED_ABSENCE_LIMIT_MS = 12_000;
@@ -20,7 +20,7 @@ export class AbsenceWatch {
     return this.current !== null && now >= this.current.passesAt;
   }
 
-  start(seat: Seat, now: number): void {
+  start(seat: PersonSeat, now: number): void {
     const limitMs = seat.missedLastTurn ? REPEATED_ABSENCE_LIMIT_MS : ABSENCE_LIMIT_MS;
     this.current = { player: seat.id, passesAt: now + limitMs };
   }

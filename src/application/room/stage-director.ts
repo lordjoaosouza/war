@@ -1,7 +1,7 @@
 import type { Match } from '#domain/match/match.ts';
 import { createMatch } from '#domain/match/setup/create-match.ts';
 import type { PlayerCommand } from '../contracts/client-message.ts';
-import type { RoomEvent } from '../contracts/room-event.ts';
+import { NO_EVENTS, type PacedEvents } from '../contracts/paced-events.ts';
 import type { RoomRepository } from '../ports/room-repository.ts';
 import type { Audience } from './audience.ts';
 import type { Client } from './client.ts';
@@ -41,8 +41,8 @@ export class StageDirector implements StageContext {
     return { version: SNAPSHOT_VERSION, savedAt: this.services.clock.now(), ...this.current.snapshot() };
   }
 
-  broadcast(events: readonly RoomEvent[] = []): void {
-    this.audience.informAll(this.current, events);
+  broadcast(scenes: PacedEvents = NO_EVENTS): void {
+    this.audience.informAll(this.current, scenes);
     this.repository.save(this.snapshot());
   }
 
@@ -71,7 +71,7 @@ export class StageDirector implements StageContext {
   }
 
   private newLobby(): Lobby {
-    return new Lobby(this.services.identities.newRoomId());
+    return Lobby.open(this.services.identities.newRoomId());
   }
 
   private resumeSavedStage(): RoomStage | null {

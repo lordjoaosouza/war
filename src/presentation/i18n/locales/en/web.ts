@@ -1,6 +1,7 @@
 import type { WebMessages } from '../../messages/web-messages.ts';
 import { board } from './board.ts';
 import { ceremony } from './ceremony.ts';
+import { computer } from './computer.ts';
 import { boardLobby, joinForm, lateArrival, lobby, playerLobby } from './lobby.ts';
 import { narration } from './narration.ts';
 import { objectives } from './objectives.ts';
@@ -22,6 +23,7 @@ export const web: WebMessages = {
   boardLobby,
   playerLobby,
   joinForm,
+  computer,
   lateArrival,
   board,
   player,

@@ -10,9 +10,11 @@ export interface PeopleListProps {
 }
 
 export function PeopleList({ seats, selfId }: PeopleListProps) {
-  const { you, offline, host } = messages.value.lobby;
-  const remarksOn = ({ id, connected, isHost }: SeatView): string =>
-    [id === selfId && you, !connected && offline, isHost && host].filter(Boolean).join(', ');
+  const { lobby, computer } = messages.value;
+  const remarksOn = ({ id, connected, isHost, isComputer }: SeatView): string =>
+    [id === selfId && lobby.you, !connected && lobby.offline, isHost && lobby.host, isComputer && computer.remark]
+      .filter(Boolean)
+      .join(', ');
   return (
     <ol class="people">
       {seats.map((seat) => (

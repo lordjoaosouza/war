@@ -4,10 +4,9 @@ import { matchView } from '#application/views/match-view.ts';
 import { secretView } from '#application/views/secret-view.ts';
 import { armiesOwnedBy } from '#domain/match/match-queries.ts';
 import { createMatch } from '#domain/match/setup/create-match.ts';
+import { everyoneIsHere } from '../support/attendance.ts';
 import { andre, andresSecondTurn, beto, orderFrom, playerOf, seatPlayers } from '../support/match-scenario.ts';
 import { seededRandom } from '../support/seeded-random.ts';
-
-const everyoneIsHere = { isPresent: () => true };
 
 test('the public view hides hands and objectives', () => {
   const { match } = createMatch(seatPlayers(6), seededRandom(9));
@@ -24,7 +23,7 @@ test('the public view hides hands and objectives', () => {
 
 test('the public view counts territories and armies and knows who is present', () => {
   const match = andresSecondTurn({ algeria: [andre, 5] });
-  const [first, second] = matchView(match, { isPresent: (id) => id !== beto }).players;
+  const [first, second] = matchView(match, { ...everyoneIsHere, isPresent: (id) => id !== beto }).players;
   assert.deepEqual([first.territories, first.armies, first.connected], [1, armiesOwnedBy(match, andre), true]);
   assert.deepEqual([second.territories, second.connected], [41, false]);
 });

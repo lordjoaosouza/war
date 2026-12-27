@@ -2,7 +2,7 @@
   "name": "war",
   "version": "1.0.0",
   "private": true,
-  "description": "War in the browser, to play with friends: the board goes on the stream and everybody plays from their own phone.",
+  "description": "War in the browser, with friends or against the computer: the board goes on the stream and everybody plays from their own phone.",
   "type": "module",
   "engines": {
     "node": ">=22.18"

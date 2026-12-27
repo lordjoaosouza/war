@@ -32,9 +32,12 @@ export const joinForm: JoinFormMessages = {
 export const playerLobby: PlayerLobbyMessages = {
   joinRoom: 'Join the room',
   firstToArrive: 'You are the first one here: whoever joins first is the host and starts the match.',
-  hostAndSeats: (host, taken, total) => `${host} is the host. ${taken} of ${total} seats taken.`,
+  hostIs: (host) => `${host} is the host.`,
+  roomFor: (people) => `There is room for ${plural(people, 'more person', 'more people')}.`,
   youAreHost: 'You are the host.',
-  startWhenReady: 'Start when everyone is here.',
+  completeTheTable: (missing) =>
+    `${plural(missing, 'more player is', 'more players are')} needed: invite someone or add the computer.`,
+  startWhenReady: 'Start whenever you like.',
   waitingForHost: (host) => `Waiting for ${host ?? 'someone'} to start the match.`,
   startMatch: 'Start the match',
   yourColor: 'Your color',

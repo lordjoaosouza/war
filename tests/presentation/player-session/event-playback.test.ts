@@ -19,9 +19,9 @@ async function advance(durationMs: number): Promise<void> {
 beforeEach(() => mock.timers.enable({ apis: ['setTimeout'] }));
 afterEach(() => mock.timers.reset());
 
-function messageAt(match: Match, round: number, events: readonly RoomEvent[]): StateMessage {
+function messageAt(match: Match, round: number, events: readonly RoomEvent[], pace = 1): StateMessage {
   const { room, self } = snapshotFor({ ...match, round });
-  return { type: 'state', now: 0, room, self, events, invite: null };
+  return { type: 'state', now: 0, room, self, events, pace, invite: null };
 }
 
 function playbackFixture(report: (event: RoomEvent) => void = () => {}) {
@@ -52,6 +52,20 @@ test('the result of a battle appears only when the dice stop', async () => {
   assert.equal(scene.rollingBattle.value, null);
   assert.equal(scene.lastBattle.value, battle);
   assert.deepEqual(shownRounds, [2]);
+});
+
+test('a message plays at the pace the room gives it', async () => {
+  const { shownRounds, playback } = playbackFixture();
+  const { match, events, battle } = fightBattle();
+  playback.enqueue(messageAt(match, 2, events, 2));
+  playback.enqueue(messageAt(match, 3, events));
+  await advance(battleRevealDelay(battle) / 2);
+  assert.deepEqual(shownRounds, [2]);
+  await advance((sceneDuration(battle) - battleRevealDelay(battle)) / 2);
+  await advance(battleRevealDelay(battle) - 1);
+  assert.deepEqual(shownRounds, [2, 2]);
+  await advance(1);
+  assert.deepEqual(shownRounds, [2, 2, 3]);
 });
 
 test('messages wait for the scene before them', async () => {

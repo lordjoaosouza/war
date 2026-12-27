@@ -66,7 +66,7 @@ export class Director {
   }
 
   private enqueue(message: StateMessage): void {
-    const holdMs = orderHoldTime(message.events);
+    const holdMs = orderHoldTime(message);
     this.freeAt = Math.max(this.freeAt, performance.now()) + holdMs;
     this.queue.push({ message, isCut: false, dueAt: this.freeAt, remainingHoldMs: holdMs });
     if (message.events.length) this.tempo.hurry();
@@ -118,15 +118,16 @@ export class Director {
   }
 
   private keepPace(act: Act, event: RoomEvent): void {
+    const { pace } = act.message;
     if (!holdsOrders(event)) {
       this.tempo.allowHaste(HASTE_THAT_STILL_READS[event.type]);
-      this.tempo.run();
+      this.tempo.run(pace);
       if (this.queue.length) this.tempo.hurry();
       return;
     }
     this.tempo.forbidHaste();
-    this.tempo.run(this.catchUpSpeed(act));
-    act.remainingHoldMs -= sceneDuration(event);
+    this.tempo.run(pace * this.catchUpSpeed(act));
+    act.remainingHoldMs -= sceneDuration(event) / pace;
   }
 
   private catchUpSpeed({ dueAt, remainingHoldMs }: Act): number {

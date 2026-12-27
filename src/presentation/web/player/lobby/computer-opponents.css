@@ -1,0 +1,15 @@
+.computer-opponents header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.computer-opponents h2 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.computer-opponents .segmented-choice button {
+  min-height: 2.95rem;
+}

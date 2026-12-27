@@ -2,16 +2,16 @@ import assert from 'node:assert/strict';
 import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import type { RoomSnapshot } from '#application/room/room-snapshot.ts';
+import { SNAPSHOT_VERSION, type RoomSnapshot } from '#application/room/room-snapshot.ts';
 import { FileRoomRepository } from '#infrastructure/persistence/file-room-repository.ts';
 import { temporaryDirectory } from '../support/temporary-directory.ts';
 
 const PERMISSION_BITS = 0o777;
 
 const snapshotAt = (savedAt: number): RoomSnapshot => ({
-  version: 3,
+  version: SNAPSHOT_VERSION,
   savedAt,
-  lobby: { id: 'room', host: null, seats: [] },
+  lobby: { id: 'room', host: null, seats: [], computerLevel: 'medium' },
   match: null,
 });
 
@@ -33,6 +33,6 @@ test('starts empty when the file is missing, damaged or from another version', (
   assert.equal(load(), null);
   writeFileSync(file, '{"version":');
   assert.equal(load(), null);
-  writeFileSync(file, JSON.stringify({ ...snapshotAt(1), version: 2 }));
+  writeFileSync(file, JSON.stringify({ ...snapshotAt(1), version: SNAPSHOT_VERSION - 1 }));
   assert.equal(load(), null);
 });

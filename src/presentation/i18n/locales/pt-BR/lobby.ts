@@ -11,7 +11,7 @@ export const lobby: LobbyMessages = {
   you: 'você',
   offline: 'caiu',
   waitingForPlayers: (missing) =>
-    missing === 1 ? 'Falta 1 pessoa para começar.' : `Faltam ${missing} pessoas para começar.`,
+    missing === 1 ? 'Falta 1 jogador para começar.' : `Faltam ${missing} jogadores para começar.`,
 };
 
 export const boardLobby: BoardLobbyMessages = {
@@ -32,9 +32,12 @@ export const joinForm: JoinFormMessages = {
 export const playerLobby: PlayerLobbyMessages = {
   joinRoom: 'Entrar na sala',
   firstToArrive: 'Você é a primeira pessoa aqui: quem entra primeiro manda na sala e inicia a partida.',
-  hostAndSeats: (host, taken, total) => `${host} manda na sala. ${taken} de ${total} lugares ocupados.`,
+  hostIs: (host) => `${host} manda na sala.`,
+  roomFor: (people) => (people === 1 ? 'Cabe mais 1 pessoa.' : `Cabem mais ${people} pessoas.`),
   youAreHost: 'Você manda na sala.',
-  startWhenReady: 'Comece quando todo mundo estiver aqui.',
+  completeTheTable: (missing) =>
+    `${missing === 1 ? 'Falta 1 jogador' : `Faltam ${missing} jogadores`}: convide alguém ou complete com o computador.`,
+  startWhenReady: 'Comece quando quiser.',
   waitingForHost: (host) => `Esperando ${host ?? 'alguém'} iniciar a partida.`,
   startMatch: 'Iniciar partida',
   yourColor: 'Sua cor',

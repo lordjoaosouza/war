@@ -25,6 +25,10 @@ export class LobbyStage implements RoomStage {
       this.lobby.leave(client);
       this.context.broadcast();
     },
+    addComputer: (client) =>
+      this.changeRoom(client, () => this.lobby.addComputer(this.context.services.identities.newPlayerId())),
+    removeComputer: (client) => this.changeRoom(client, () => this.lobby.computers.dismissLast()),
+    changeLevel: (client, { level }) => this.changeRoom(client, () => this.lobby.computers.changeLevel(level)),
     start: (client) => this.start(client),
   };
   private readonly context: StageContext;
@@ -37,7 +41,8 @@ export class LobbyStage implements RoomStage {
   }
 
   view(): LobbyRoomView {
-    return { stage: 'lobby', id: this.lobby.id, seats: this.lobby.seatViews() };
+    const { id, computers } = this.lobby;
+    return { stage: 'lobby', id, seats: this.lobby.seatViews(), computerLevel: computers.level };
   }
 
   selfView(client: Client): SelfView | null {
@@ -53,11 +58,19 @@ export class LobbyStage implements RoomStage {
     return { lobby: this.lobby.snapshot(), match: null };
   }
 
+  private requireHost(client: Client): void {
+    if (!this.lobby.isHost(client)) throw new RoomViolationError({ code: 'onlyHostDecides' });
+  }
+
+  private changeRoom(client: Client, change: () => void): void {
+    this.requireHost(client);
+    change();
+    this.context.broadcast();
+  }
+
   private start(client: Client): void {
-    const { seating } = this.lobby;
-    if (!seating.seatOf(client)) return;
-    if (!this.lobby.isHost(client)) throw new RoomViolationError({ code: 'onlyHostStarts' });
-    if (seating.all.length < MINIMUM_PLAYERS)
+    this.requireHost(client);
+    if (this.lobby.seating.all.length < MINIMUM_PLAYERS)
       throw new RoomViolationError({ code: 'notEnoughPlayers', minimum: MINIMUM_PLAYERS });
     this.context.startMatch(this.lobby);
   }

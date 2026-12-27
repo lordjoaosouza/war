@@ -1,5 +1,5 @@
 import { ARMIES_PER_OWNED_CARD, HAND_LIMIT } from '#domain/cards/trade-value.ts';
-import { MAXIMUM_DICE } from '#domain/match/match-limits.ts';
+import { MAXIMUM_DICE, MAXIMUM_PLAYERS, MINIMUM_PLAYERS } from '#domain/match/match-limits.ts';
 import { EMPIRE } from '#domain/objectives/objective-catalog.ts';
 import type { Rulebook } from '../../messages/rulebook.ts';
 
@@ -37,6 +37,12 @@ export const rulebook: Rulebook = {
       heading: 'Objectives',
       paragraphs: [
         `If yours is to eliminate a color and someone else does it first, it changes to conquering ${EMPIRE.territories} territories. Nobody attacks in the first round.`,
+      ],
+    },
+    {
+      heading: 'Against the computer',
+      paragraphs: [
+        `A match takes ${MINIMUM_PLAYERS} to ${MAXIMUM_PLAYERS} armies. The host can fill the table with the computer and choose its level: easy, medium or hard. It follows the same rules, rolls the same dice and never sees anyone's cards or objective.`,
       ],
     },
   ],

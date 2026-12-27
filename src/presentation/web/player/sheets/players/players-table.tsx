@@ -22,12 +22,13 @@ interface PlayerRowProps {
 }
 
 function situationOf({ player, isCurrent, selfId }: PlayerRowProps): string {
-  const { player: texts, world } = messages.value;
+  const { player: texts, computer, world } = messages.value;
   const { deserted, absent, playing, you } = texts.playersSheet;
   if (player.eliminated) return world.offMap;
   if (player.deserted) return deserted;
   if (!player.connected) return absent;
   if (isCurrent) return playing;
+  if (player.isComputer) return computer.remark;
   return player.id === selfId ? you : '';
 }
 

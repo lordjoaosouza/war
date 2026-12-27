@@ -6,7 +6,7 @@ import { ceremonyView } from '../../views/ceremony-view.ts';
 import { matchView } from '../../views/match-view.ts';
 import type { Client } from '../client.ts';
 import type { StageSnapshot } from '../room-snapshot.ts';
-import { Lobby } from '../seating/lobby.ts';
+import type { Lobby } from '../seating/lobby.ts';
 import type { Seating } from '../seating/seating.ts';
 import type { CommandHandlers, RoomStage } from './room-stage.ts';
 import type { StageContext } from './stage-context.ts';
@@ -33,7 +33,7 @@ export class CeremonyStage implements RoomStage {
   constructor(context: StageContext, finishedLobby: Lobby, match: Match, startsAt: number) {
     this.context = context;
     this.finishedLobby = finishedLobby;
-    this.nextLobby = new Lobby(context.services.identities.newRoomId());
+    this.nextLobby = finishedLobby.successor(context.services.identities);
     this.match = match;
     this.ceremony = ceremonyView(match, startsAt);
     this.seatings = [finishedLobby.seating, this.nextLobby.seating];

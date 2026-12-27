@@ -4,7 +4,7 @@ These are the rules of traditional War, with the same division of territories, w
 
 ## Setup
 
-- 3 to 6 people. Each one chooses an army among six colors.
+- 3 to 6 players. Each one has an army, among six colors.
 - Everyone rolls a die. The highest deals the territories, and a tie rolls again. The 42 territories are dealt around the table, with one army in each. The first turn belongs to the person after the one who received the last territory.
 - Everyone receives a secret objective. The objective of eliminating a color only enters the draw if that color is at the table.
 - Nobody attacks in the first round: everyone only places armies.
@@ -68,6 +68,7 @@ Whoever conquers the whole map also wins. If everyone else leaves the match, the
 - If it is the turn of someone who lost the connection, the table waits 75 seconds. The armies left to place go to that person's most threatened territory, and the turn passes without attacks. If they are still away, the wait in their next turns is 12 seconds.
 - The defense always rolls as many dice as it can, by itself, so the match does not stop.
 - When the deck runs out, the discard pile is shuffled again.
+- The computer can take any number of seats, as long as a person hosts the room. It follows every rule on this page, with the same dice, and only knows what a person in its seat would know.
 
 ## Sources and choices
 

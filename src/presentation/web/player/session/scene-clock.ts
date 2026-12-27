@@ -1,6 +1,7 @@
 export class SceneCut extends Error {}
 
 export class SceneClock {
+  pace = 1;
   private readonly pending = new Set<() => void>();
 
   wait(durationMs: number): Promise<void> {
@@ -12,7 +13,7 @@ export class SceneClock {
       const timer = setTimeout(() => {
         this.pending.delete(cut);
         resolve();
-      }, durationMs);
+      }, durationMs / this.pace);
       this.pending.add(cut);
     });
   }

@@ -16,6 +16,7 @@ export interface PlayerView {
   readonly eliminated: boolean;
   readonly deserted: boolean;
   readonly connected: boolean;
+  readonly isComputer: boolean;
 }
 
 export type BoardView = Readonly<Record<TerritoryId, Readonly<Holding>>>;

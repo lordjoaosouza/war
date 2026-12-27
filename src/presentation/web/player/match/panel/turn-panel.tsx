@@ -3,6 +3,7 @@ import type { MatchView } from '#application/contracts/match-view.ts';
 import type { Phase } from '#domain/match/match.ts';
 import { useSession } from '../../session/session-context.ts';
 import { AttackPanel } from './attack-panel.tsx';
+import { ComputersOnlyPanel } from './computers-only-panel.tsx';
 import { FortificationPanel } from './fortification-panel.tsx';
 import { OccupationPanel } from './occupation-panel.tsx';
 import { ReinforcementPanel } from './reinforcement-panel.tsx';
@@ -32,11 +33,16 @@ function OwnTurn({ match }: TurnPanelProps) {
   );
 }
 
+function OthersTurn({ match }: TurnPanelProps) {
+  const isLeftToComputers = match.phase !== 'finished' && !useSession().table.peopleInPlay.length;
+  return isLeftToComputers ? <ComputersOnlyPanel /> : <WaitingPanel match={match} />;
+}
+
 export function TurnPanel({ match }: TurnPanelProps) {
   const { table } = useSession();
   return (
     <section class="panel" aria-live="polite">
-      {table.isOwnTurn ? <OwnTurn match={match} /> : <WaitingPanel match={match} />}
+      {table.isOwnTurn ? <OwnTurn match={match} /> : <OthersTurn match={match} />}
     </section>
   );
 }

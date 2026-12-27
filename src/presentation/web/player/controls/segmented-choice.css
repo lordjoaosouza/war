@@ -1,24 +1,25 @@
-.dice-choice {
+.segmented-choice {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   padding: 0.24rem;
   border-radius: 1.1rem;
   background: var(--veil);
 }
 
-.dice-choice button {
+.segmented-choice button {
   min-height: 2.45rem;
   border-radius: 0.86rem;
   font-size: var(--size-2);
   font-weight: var(--weight-support);
 }
 
-.dice-choice button[aria-checked='true'] {
+.segmented-choice button[aria-checked='true'] {
   background: var(--veil-strong);
   font-weight: var(--weight-title);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.34);
 }
 
-.dice-choice button:disabled {
+.segmented-choice button:disabled {
   color: rgb(255 255 255 / 0.5);
 }

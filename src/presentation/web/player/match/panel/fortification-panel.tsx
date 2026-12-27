@@ -1,9 +1,9 @@
 import type { TerritoryId } from '#domain/board/territories.ts';
 import type { Route } from '#domain/match/match.ts';
 import { messages } from '../../../shared/i18n/i18n.ts';
+import { Counter } from '../../controls/counter.tsx';
 import { useSession } from '../../session/session-context.ts';
 import { Actions, type Action } from './actions.tsx';
-import { Counter } from './counter.tsx';
 import './placement.css';
 import { TargetList } from './target-list.tsx';
 import { useEndTurn } from './use-end-turn.ts';

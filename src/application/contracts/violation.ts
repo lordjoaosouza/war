@@ -9,7 +9,7 @@ export type RoomViolation =
   | { readonly code: 'colorTaken' }
   | { readonly code: 'seatUnavailable' }
   | { readonly code: 'playerAlreadyBack'; readonly player: PlayerId }
-  | { readonly code: 'onlyHostStarts' }
+  | { readonly code: 'onlyHostDecides' }
   | { readonly code: 'notEnoughPlayers'; readonly minimum: number }
   | { readonly code: 'noMatchRunning' }
   | { readonly code: 'waitForBoard' };

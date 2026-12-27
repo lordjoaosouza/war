@@ -42,6 +42,11 @@ export class MatchTable {
     return this.findPlayer(this.selfId);
   }
 
+  get peopleInPlay(): PlayerView[] {
+    const players = this.match?.players ?? [];
+    return players.filter(({ isComputer, eliminated, deserted }) => !isComputer && !eliminated && !deserted);
+  }
+
   get isOwnTurn(): boolean {
     const { match, secrets } = this;
     if (!match || !secrets || this.sources.scene.opening.value) return false;

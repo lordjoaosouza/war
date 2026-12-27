@@ -3,9 +3,9 @@ import type { ContinentId } from '#domain/board/continents.ts';
 import type { TerritoryId } from '#domain/board/territories.ts';
 import { bestTradableSet } from '#domain/cards/card-set.ts';
 import { messages } from '../../../shared/i18n/i18n.ts';
+import { Counter } from '../../controls/counter.tsx';
 import { useSession } from '../../session/session-context.ts';
 import { Actions } from './actions.tsx';
-import { Counter } from './counter.tsx';
 import './placement.css';
 
 export interface ReinforcementPanelProps {

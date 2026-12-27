@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals';
 import type { SelfView } from '#application/contracts/room-view.ts';
-import { matchView } from '#application/views/match-view.ts';
+import { matchView, type Attendance } from '#application/views/match-view.ts';
 import { secretView } from '#application/views/secret-view.ts';
 import type { Match, PlayerId } from '#domain/match/match.ts';
 import type { Order } from '#domain/match/orders/order.ts';
@@ -10,11 +10,14 @@ import { MoveSelection } from '#presentation/web/player/session/move-selection.t
 import { PlacementDraft } from '#presentation/web/player/session/placement-draft.ts';
 import type { PlayerSnapshot } from '#presentation/web/player/session/player-snapshot.ts';
 import { TurnControls } from '#presentation/web/player/session/turn-controls.ts';
+import { everyoneIsHere } from './attendance.ts';
 import { andre, playerOf } from './match-scenario.ts';
 
-const everyoneIsHere = { isPresent: () => true };
-
-export function snapshotFor(match: Match, player: PlayerId = andre): PlayerSnapshot {
+export function snapshotFor(
+  match: Match,
+  player: PlayerId = andre,
+  attendance: Attendance = everyoneIsHere,
+): PlayerSnapshot {
   const self: SelfView = {
     player,
     isHost: false,
@@ -22,7 +25,7 @@ export function snapshotFor(match: Match, player: PlayerId = andre): PlayerSnaps
     secrets: secretView(match, playerOf(match, player)),
   };
   return {
-    room: { stage: 'match', id: 'room', seats: [], match: matchView(match, everyoneIsHere), absence: null },
+    room: { stage: 'match', id: 'room', seats: [], match: matchView(match, attendance), absence: null },
     self,
     invite: null,
   };
@@ -38,9 +41,11 @@ export class PhoneFixture {
   readonly table: MatchTable;
   readonly selection: MoveSelection;
   readonly controls: TurnControls;
+  private readonly attendance: Attendance;
   private readonly snapshot = signal<PlayerSnapshot | null>(null);
 
-  constructor(match: Match) {
+  constructor(match: Match, attendance: Attendance = everyoneIsHere) {
+    this.attendance = attendance;
     const { snapshot, scene, draft } = this;
     this.table = new MatchTable({ snapshot, scene, draft });
     this.selection = new MoveSelection(this.table, scene);
@@ -50,7 +55,7 @@ export class PhoneFixture {
 
   show(match: Match): void {
     const previous = this.table.match;
-    this.snapshot.value = snapshotFor(match);
+    this.snapshot.value = snapshotFor(match, andre, this.attendance);
     this.draft.settle();
     this.controls.reconcile(previous);
   }
