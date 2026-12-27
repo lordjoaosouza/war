@@ -1,0 +1,53 @@
+import type {
+  BoardLobbyMessages,
+  JoinFormMessages,
+  LateArrivalMessages,
+  LobbyMessages,
+  PlayerLobbyMessages,
+} from '../../messages/lobby-messages.ts';
+import { plural } from './grammar.ts';
+
+export const lobby: LobbyMessages = {
+  host: 'host',
+  you: 'you',
+  offline: 'offline',
+  waitingForPlayers: (missing) => `Waiting for ${plural(missing, 'more player', 'more players')}.`,
+};
+
+export const boardLobby: BoardLobbyMessages = {
+  firstIsHost: 'Whoever joins first is the host.',
+  hostCanStart: (host) => `${host} can start the match from the phone now.`,
+  howToJoin: 'Point your camera and join from your phone',
+  codeFor: (address) => `QR code to ${address}`,
+  publicLinkOff: 'The public link is off: for now, only this computer can open the game.',
+};
+
+export const joinForm: JoinFormMessages = {
+  yourName: 'Your name',
+  armyColor: 'Color of your army',
+  takenColor: (color, owner) => `${color}, already taken by ${owner}`,
+  roomFull: (maximum) => `The room is full: ${maximum} people at most. If someone leaves, the form comes back.`,
+};
+
+export const playerLobby: PlayerLobbyMessages = {
+  joinRoom: 'Join the room',
+  firstToArrive: 'You are the first one here: whoever joins first is the host and starts the match.',
+  hostAndSeats: (host, taken, total) => `${host} is the host. ${taken} of ${total} seats taken.`,
+  youAreHost: 'You are the host.',
+  startWhenReady: 'Start when everyone is here.',
+  waitingForHost: (host) => `Waiting for ${host ?? 'someone'} to start the match.`,
+  startMatch: 'Start the match',
+  yourColor: 'Your color',
+  leaveRoom: 'Leave the room',
+  invite: 'Invite someone',
+  linkCopied: 'Link copied',
+};
+
+export const lateArrival: LateArrivalMessages = {
+  matchRunning: (round) =>
+    `The match has already started and is in round ${round}. When it ends, you can join the next one from here.`,
+  isItYou: 'Did you lose your connection?',
+  returnAs: (name) => `Come back as ${name}`,
+  everyoneIsTold: 'Everyone at the table is told when someone takes a seat back.',
+  atTheTable: 'At the table',
+};

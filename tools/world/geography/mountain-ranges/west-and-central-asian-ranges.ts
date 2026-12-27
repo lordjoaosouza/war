@@ -1,0 +1,46 @@
+import type { MountainRange } from './mountain-range.ts';
+
+export const WEST_AND_CENTRAL_ASIAN_RANGES: Readonly<Record<string, MountainRange>> = {
+  armenianHighlands: { height: 3900, width: 0.9, path: [[41.4, 40.8], [44, 40], [46.2, 39.4]] },
+  ponticMountains: { height: 3300, width: 0.6, path: [[31.8, 41], [35, 41], [38.5, 40.5], [41.2, 40.8]] },
+  taurus: { height: 3500, width: 0.8, path: [[29.4, 36.9], [32.4, 36.9], [35.4, 37.6], [38.4, 38], [41.6, 38.4]] },
+  lebanon: { height: 2800, width: 0.4, path: [[35.9, 34], [35.6, 32.6]] },
+  zagros: {
+    height: 4300,
+    width: 1.3,
+    path: [[44.6, 37], [46.8, 35.2], [49.4, 33], [51.8, 30.8], [54.4, 28.8], [57, 27.4]],
+  },
+  alborz: { height: 5200, width: 0.6, path: [[48.8, 37.2], [51.4, 36.1], [54.4, 36.6]] },
+  kopetDag: { height: 3000, width: 0.7, path: [[56.4, 38], [59, 37], [61, 35.8]] },
+  kerman: { height: 4100, width: 0.8, path: [[56.4, 30.4], [58, 28.8]] },
+  hejaz: { height: 2400, width: 0.9, path: [[35.4, 28.4], [37.6, 25.4], [39.6, 22]] },
+  asir: { height: 3500, width: 0.9, path: [[41, 20], [42.8, 18], [44.2, 15.4], [44.8, 13.8]] },
+  hadramaut: { height: 1800, width: 0.9, path: [[47, 14.8], [52, 16.6]] },
+  omanMountains: { height: 3000, width: 0.5, path: [[56.3, 25], [57.6, 23.4], [59, 22.8]] },
+  hinduKush: { height: 6600, width: 1.2, path: [[64.5, 34.4], [67.6, 34.8], [70, 35.8], [72.6, 36.6]] },
+  pamirs: { height: 6900, width: 1.4, path: [[72.5, 38.6], [74.6, 38.2]] },
+  karakoram: { height: 8200, width: 1.1, path: [[74.4, 36.2], [76.6, 35.6], [78.6, 34.4]] },
+  himalayas: {
+    height: 8600,
+    width: 1.3,
+    path: [[73.8, 34.6], [76.6, 32.8], [79.2, 30.9], [82, 29.2], [85, 28.2], [88, 27.8], [91.5, 28], [95, 29.2]],
+  },
+  transhimalaya: { height: 6300, width: 1.3, path: [[80, 32.2], [84, 30.8], [88, 30], [92, 30], [95.5, 30.6]] },
+  kunlun: {
+    height: 6700,
+    width: 1.3,
+    path: [[76.2, 37.6], [79.4, 36.2], [83.4, 36], [88, 36.6], [92, 36], [96, 35.6], [99.6, 34.6]],
+  },
+  altynAndQilian: { height: 5300, width: 1, path: [[87, 38.6], [91.6, 39.2], [95.6, 39.4], [99, 38.8], [102.2, 37.6]] },
+  hengduan: { height: 6000, width: 1.3, path: [[97.6, 31.4], [98.8, 29], [99.6, 27], [100.4, 25.2]] },
+  minyaKonka: { height: 6300, width: 1, path: [[101.6, 31.6], [101.8, 29.4], [102.4, 27.6]] },
+  tianShan: {
+    height: 6400,
+    width: 1.3,
+    path: [[69.8, 41.6], [73.4, 42], [77, 42], [80.4, 42.4], [84.4, 43.3], [88.4, 43.6], [93.6, 43.2]],
+  },
+  alay: { height: 5500, width: 0.8, path: [[68.6, 39.4], [71.4, 39.6], [73.8, 39.8]] },
+  altai: { height: 4300, width: 1.3, path: [[84.6, 50.6], [87.6, 49.4], [90.4, 47.8], [93.6, 46.4], [97.4, 45]] },
+  sayan: { height: 3300, width: 1.3, path: [[88.6, 53.4], [92.4, 53.2], [96.4, 52.8], [100, 52], [103, 51.6]] },
+  khangai: { height: 3700, width: 1.8, path: [[97, 48.2], [100.6, 47]] },
+};

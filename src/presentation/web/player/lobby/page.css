@@ -1,0 +1,68 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 27rem);
+  align-content: start;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 100%;
+  padding: calc(1.6rem + env(safe-area-inset-top)) calc(0.7rem + env(safe-area-inset-right)) calc(0.7rem + env(safe-area-inset-bottom)) calc(0.7rem + env(safe-area-inset-left));
+}
+
+.page::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 100lvh;
+  background:
+    linear-gradient(rgb(3 18 34 / 0.42), rgb(3 18 34 / 0.06) 38%),
+    url('../../shared/theme/world-portrait.webp') 50% 30% / cover no-repeat,
+    var(--sea);
+}
+
+@media (min-aspect-ratio: 1 / 1) {
+  .page::before {
+    background-image: linear-gradient(rgb(3 18 34 / 0.3), rgb(3 18 34 / 0.1)), url('../../shared/theme/world-landscape.webp');
+  }
+}
+
+.page h1 {
+  width: 13.4rem;
+  margin: 0.4rem auto 0.3rem;
+}
+
+.page h2 {
+  font-size: var(--size-3);
+  font-weight: var(--weight-title);
+}
+
+.page .lead {
+  padding: 0 1.2rem;
+  font-size: var(--size-2);
+  font-weight: var(--weight-support);
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 0 1rem rgb(3 18 34 / 0.9);
+  text-wrap: balance;
+}
+
+.page .lead + * {
+  margin-top: clamp(0.4rem, 14svh - 3rem, 5.4rem);
+}
+
+.block {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem 1.15rem 1.2rem;
+  border-radius: 1.9rem;
+}
+
+.links {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+  padding: 0.1rem 0.8rem;
+  border-radius: 1.4rem;
+}

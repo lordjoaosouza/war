@@ -1,0 +1,29 @@
+.your-turn {
+  position: relative;
+  z-index: 1;
+  grid-area: 2 / 1;
+  display: grid;
+  align-items: center;
+  padding: 0 1.4rem;
+  pointer-events: none;
+}
+
+.your-turn .announcement {
+  animation:
+    phone-appear 0.3s var(--arrive) backwards,
+    phone-disappear 0.26s 1.2s ease-in forwards;
+}
+
+@keyframes phone-disappear {
+  to {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.96);
+  }
+}
+
+@media (min-width: 860px), (orientation: landscape) and (max-height: 520px) {
+  .your-turn {
+    grid-area: 1 / 1 / -1;
+    padding: 0 14%;
+  }
+}

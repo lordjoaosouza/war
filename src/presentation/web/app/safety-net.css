@@ -1,0 +1,10 @@
+.crashed {
+  display: grid;
+  gap: 1.2rem;
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+  padding: 2rem;
+  font-size: 1.25rem;
+  text-align: center;
+}

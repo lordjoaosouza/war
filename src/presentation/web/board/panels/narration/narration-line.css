@@ -1,0 +1,24 @@
+.narration {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: max-content;
+  max-width: 78rem;
+  padding: 0.9rem 2rem 1rem 1.5rem;
+  border-radius: var(--round);
+  font-size: var(--size-5);
+  font-weight: var(--weight-support);
+  animation: board-appear 0.28s var(--arrive) backwards;
+}
+
+.narration .token {
+  --side: 1.5rem;
+}
+
+.narration.leaving {
+  animation: board-disappear 0.22s ease-in both;
+}

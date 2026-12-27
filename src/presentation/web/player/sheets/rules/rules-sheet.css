@@ -1,0 +1,10 @@
+.rules,
+.rules section {
+  display: grid;
+  gap: 0.55rem;
+  line-height: 1.5;
+}
+
+.rules h3 {
+  margin-top: 0.7rem;
+}

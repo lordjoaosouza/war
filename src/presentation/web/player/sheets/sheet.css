@@ -1,0 +1,83 @@
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: calc(0.6rem + env(safe-area-inset-top)) calc(0.6rem + env(safe-area-inset-right)) calc(0.6rem + env(safe-area-inset-bottom)) calc(0.6rem + env(safe-area-inset-left));
+  background: rgb(3 14 26 / 0.45);
+}
+
+.sheet {
+  --glass: rgb(8 30 50 / 0.66);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  width: 100%;
+  max-width: 34rem;
+  max-height: 88dvh;
+  overflow: hidden;
+  border-radius: 1.9rem;
+  outline: none;
+  animation: rise 0.28s var(--arrive);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(35%);
+  }
+}
+
+.sheet header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.9rem 0.7rem 1.3rem;
+}
+
+.sheet h2 {
+  font-size: 1.42rem;
+  font-weight: var(--weight-title);
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+.sheet h3 {
+  font-size: var(--size-2);
+  font-weight: var(--weight-title);
+}
+
+.sheet header .button {
+  min-height: 2.75rem;
+  border-radius: 1rem;
+  font-size: var(--size-1);
+}
+
+.sheet-body {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 0.4rem 1.3rem 1.3rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet > .notice {
+  grid-row: 2;
+  overflow: hidden;
+}
+
+.sheet > .sheet-body {
+  grid-row: 3;
+}
+
+.sheet > .notice:not(:empty) + .sheet-body {
+  padding-top: 1.1rem;
+}
+
+@media (min-width: 860px) {
+  .sheet-backdrop {
+    align-items: center;
+  }
+}

@@ -1,0 +1,47 @@
+.color-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.color-picker button {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.75rem 0.2rem 0.6rem;
+  border-radius: var(--corner-1);
+  background: var(--veil);
+  transition: scale 0.12s;
+}
+
+.color-picker button:active:not(:disabled) {
+  scale: 0.965;
+}
+
+.color-picker .token {
+  --side: 2.3rem;
+}
+
+.color-picker button > span:last-child {
+  max-width: 100%;
+  font-size: var(--size-1);
+  font-stretch: clamp(62%, 960% / var(--letters), 100%);
+  font-weight: var(--weight-support);
+  white-space: nowrap;
+}
+
+.color-picker [aria-checked='true'] {
+  background: var(--veil-strong);
+  box-shadow: inset 0 0 0 0.14rem var(--light);
+}
+
+.color-picker [aria-checked='true'] > span:last-child {
+  font-weight: var(--weight-title);
+}
+
+.color-picker button:disabled {
+  background: rgb(255 255 255 / 0.05);
+  color: var(--light-soft);
+  cursor: default;
+}

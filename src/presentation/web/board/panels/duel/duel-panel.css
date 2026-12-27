@@ -1,0 +1,104 @@
+.duel {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.8rem;
+  left: 50%;
+  width: 78rem;
+  height: 17rem;
+  translate: -50% 0;
+}
+
+.duel .field {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  border-radius: 2.4rem;
+  animation: board-appear 0.4s var(--arrive) backwards;
+}
+
+.duel .side {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0 14rem 0 2.4rem;
+  border-radius: 2.4rem 0 0 2.4rem;
+  background: linear-gradient(90deg, var(--paint) 62%, transparent 98%);
+  color: var(--ink);
+}
+
+.duel .defense {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 0 2.4rem 0 14rem;
+  border-radius: 0 2.4rem 2.4rem 0;
+  background: linear-gradient(270deg, var(--paint) 62%, transparent 98%);
+}
+
+.duel .side > .animated-number {
+  min-width: 4.6rem;
+  font-size: min(8rem, 13rem / var(--letters));
+  font-weight: 720;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-align: center;
+}
+
+.duel .defense > .animated-number {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.duel .fitted-line {
+  font-weight: var(--weight-title);
+  text-align: left;
+}
+
+.duel .who p {
+  margin-top: 0.45rem;
+  font-size: 1.5rem;
+  font-weight: var(--weight-support);
+  line-height: 1.15;
+}
+
+.duel .defense .fitted-line,
+.duel .defense .who p {
+  text-align: right;
+}
+
+.duel .loss {
+  position: absolute;
+  top: -1.4rem;
+  left: 2.2rem;
+  padding: 0.3rem 1.1rem 0.4rem;
+  border-radius: var(--round);
+  background: var(--light);
+  color: var(--night);
+  font-size: 2.3rem;
+  font-weight: var(--weight-display);
+  line-height: 1;
+  box-shadow: var(--shadow);
+  animation: board-appear 0.26s var(--arrive) backwards;
+}
+
+.duel .defense .loss {
+  left: auto;
+  right: 2.2rem;
+}
+
+.duel .outcome {
+  position: absolute;
+  bottom: calc(100% + 1rem);
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.75rem 1.9rem 0.85rem;
+  border-radius: var(--round);
+  font-size: var(--size-5);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+  animation: board-appear 0.26s var(--arrive) backwards;
+}
+
+.duel.leaving > * {
+  animation: board-disappear 0.22s ease-in both;
+}

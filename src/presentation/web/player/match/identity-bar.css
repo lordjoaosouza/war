@@ -1,0 +1,67 @@
+.identity {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.identity > * {
+  grid-area: 1 / 1;
+}
+
+.self-bar,
+.identity .notice p {
+  padding: 0.62rem 1.15rem 0.7rem;
+}
+
+.identity .notice {
+  z-index: 1;
+}
+
+.self-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.self-bar > div {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.16;
+}
+
+.self-bar strong {
+  display: block;
+  overflow: hidden;
+  font-size: 1.36rem;
+  font-stretch: clamp(62%, 1200% / var(--letters), 100%);
+  font-weight: var(--weight-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.self-bar span {
+  font-size: var(--size-1);
+  font-weight: var(--weight-support);
+}
+
+.self-bar b {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1.3rem;
+  font-weight: var(--weight-title);
+}
+
+.self-bar svg {
+  width: 1.05rem;
+  opacity: 0.8;
+}
+
+@media (min-width: 860px), (orientation: landscape) and (max-height: 520px) {
+  .identity {
+    grid-area: 1 / 2;
+  }
+}

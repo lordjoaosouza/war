@@ -1,0 +1,10 @@
+.departure {
+  display: grid;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.departure .text-link {
+  justify-self: start;
+  margin-left: -0.3rem;
+}

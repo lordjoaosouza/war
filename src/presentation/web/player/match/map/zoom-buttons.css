@@ -1,0 +1,27 @@
+.zoom {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  overflow: hidden;
+  border-radius: 1.2rem;
+}
+
+.zoom button {
+  width: 2.9rem;
+  height: 2.9rem;
+  font-size: var(--size-5);
+  line-height: 1;
+}
+
+.zoom button + button {
+  border-top: 1px solid var(--rule);
+}
+
+.zoom button:active {
+  background: var(--veil-strong);
+}
+
+.zoom button:focus-visible {
+  outline-offset: -4px;
+}

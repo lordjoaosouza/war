@@ -1,0 +1,22 @@
+.buttons {
+  grid-column: 1 / -1;
+}
+
+.buttons ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.buttons li {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  color: var(--light-soft);
+  text-align: center;
+}
+
+.buttons .chosen {
+  background: var(--veil-strong);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.34);
+}

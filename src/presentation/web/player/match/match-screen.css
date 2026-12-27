@@ -1,0 +1,43 @@
+.game {
+  --gap: 0.6rem;
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: var(--gap);
+  height: 100dvh;
+  padding: calc(var(--gap) + env(safe-area-inset-top)) calc(var(--gap) + env(safe-area-inset-right)) calc(var(--gap) + env(safe-area-inset-bottom)) calc(var(--gap) + env(safe-area-inset-left));
+  overflow: hidden;
+}
+
+.bottom {
+  position: relative;
+  grid-area: 3 / 1;
+  display: grid;
+  border-radius: 1.9rem;
+}
+
+@media (min-width: 860px), (orientation: landscape) and (max-height: 520px) {
+  .game {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(19rem, 24rem);
+  }
+
+  .bottom {
+    grid-area: 2 / 2;
+    align-self: start;
+  }
+}
+
+@media (min-width: 860px) {
+  .game {
+    --gap: 1rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .bottom {
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-self: stretch;
+    min-height: 0;
+  }
+}

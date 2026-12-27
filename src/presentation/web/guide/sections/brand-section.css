@@ -1,0 +1,17 @@
+.guide > .brand {
+  grid-column: 6 / -1;
+  grid-template-columns: 1fr 22rem auto;
+  align-items: center;
+  align-content: center;
+  gap: 2.4rem;
+}
+
+.brand h2 {
+  max-width: 8rem;
+}
+
+.brand div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}

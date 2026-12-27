@@ -1,0 +1,47 @@
+.seats ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-top: 1.2rem;
+  padding: 0.7rem;
+  border-radius: 2.2rem;
+}
+
+.seats li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  height: 6rem;
+  padding: 0 0.6rem 0 1rem;
+  animation: board-appear 0.45s var(--arrive) backwards;
+}
+
+.seats .token {
+  --side: 2.6rem;
+}
+
+.seats li div {
+  min-width: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.seats strong {
+  display: block;
+  font-size: clamp(var(--size-3), 14.5rem / var(--letters), 1.6rem);
+  font-weight: var(--weight-strong);
+  font-stretch: clamp(62%, 900% / var(--letters), 100%);
+}
+
+.seats li span {
+  color: var(--light-soft);
+  font-size: var(--size-3);
+  font-stretch: 94%;
+}
+
+.seats .vacant i {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0.14rem dashed rgb(255 255 255 / 0.42);
+  border-radius: 50%;
+}

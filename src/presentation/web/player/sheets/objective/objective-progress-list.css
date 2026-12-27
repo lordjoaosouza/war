@@ -1,0 +1,19 @@
+.progress {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.progress li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.45rem 1rem;
+  font-size: var(--size-2);
+}
+
+.progress b {
+  font-weight: var(--weight-title);
+}
+
+.progress .progress-scale {
+  grid-column: 1 / -1;
+}

@@ -1,0 +1,61 @@
+.trade {
+  position: absolute;
+  z-index: 4;
+  top: 47%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.8rem 2.2rem 2.2rem;
+  border-radius: 2.8rem;
+  animation: board-appear 0.36s var(--arrive) backwards;
+}
+
+.trade h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-size: var(--size-7);
+  font-weight: var(--weight-title);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.trade .cards {
+  display: flex;
+  gap: 1rem;
+}
+
+.trade .cards > div {
+  animation: board-appear 0.38s var(--arrive) backwards;
+  animation-delay: calc(0.24s + var(--order) * 0.26s);
+}
+
+.trade .card,
+.trade .value {
+  width: 14rem;
+  height: 19rem;
+  border-radius: 1.4rem;
+  font-size: var(--size-4);
+}
+
+.trade .value {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.4rem;
+  font-size: var(--size-5);
+  font-weight: var(--weight-support);
+}
+
+.trade .value b {
+  font-size: min(6.6rem, 15rem / var(--letters));
+  font-weight: var(--weight-display);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.trade.leaving {
+  animation: board-disappear 0.22s ease-in both;
+}

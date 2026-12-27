@@ -1,0 +1,61 @@
+.notice {
+  display: grid;
+  width: 100%;
+}
+
+.notice:empty {
+  position: absolute;
+}
+
+.notice p {
+  display: grid;
+  align-items: center;
+  padding: 0.6rem 1.3rem 0.7rem;
+  background: #fff;
+  color: var(--night);
+  font-size: var(--size-2);
+  font-weight: var(--weight-strong);
+  line-height: 1.24;
+  text-wrap: pretty;
+  animation: cover 0.18s var(--arrive) backwards;
+}
+
+.notice .leaving {
+  animation: uncover 0.16s ease-in backwards;
+}
+
+.block .notice p {
+  padding: 0;
+  background: none;
+  color: var(--alert);
+  font-size: var(--size-2);
+  animation: none;
+}
+
+:root:has(.offline p) {
+  overflow-anchor: none;
+}
+
+.offline {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+}
+
+.offline p {
+  justify-items: center;
+  padding-top: calc(0.6rem + env(safe-area-inset-top));
+  text-align: center;
+}
+
+@keyframes cover {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+@keyframes uncover {
+  to {
+    translate: 0 -100%;
+  }
+}

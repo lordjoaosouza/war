@@ -1,0 +1,20 @@
+.small-print {
+  color: var(--light-soft);
+  font-size: var(--size-1);
+  line-height: 1.42;
+}
+
+.joining {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 2rem;
+  font-size: var(--size-3);
+  text-align: center;
+}
+
+@media (max-width: 350px) {
+  :root {
+    font-size: 14px;
+  }
+}

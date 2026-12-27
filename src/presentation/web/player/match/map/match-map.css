@@ -1,0 +1,38 @@
+.map {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.free-area {
+  position: relative;
+  grid-area: 2 / 1;
+  pointer-events: none;
+}
+
+.free-area > * {
+  pointer-events: auto;
+}
+
+.free-area .map-opening {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--light-soft);
+}
+
+@media (min-width: 860px), (orientation: landscape) and (max-height: 520px) {
+  .free-area {
+    grid-area: 1 / 1 / -1;
+  }
+}

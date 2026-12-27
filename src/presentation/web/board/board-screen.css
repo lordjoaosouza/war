@@ -1,0 +1,68 @@
+.board-screen {
+  font-size: min(calc(100vw / 120), calc(100vh / 67.5));
+}
+
+.board-screen body {
+  overflow: hidden;
+}
+
+.board {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.board .map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.center-notice {
+  position: absolute;
+  inset: auto 0;
+  top: 40%;
+  width: 48rem;
+  margin: auto;
+  padding: 2rem 2.4rem;
+  font-size: var(--size-5);
+  text-align: center;
+}
+
+.dice-tray {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dice-tray canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dice-tray.stowed,
+.dice-tray.in-duel {
+  bottom: 1.8rem;
+  left: 50%;
+  width: 27rem;
+  height: 17rem;
+  translate: -50% 0;
+}
+
+.dice-tray.stowed {
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.dice-tray.in-roll-off {
+  top: 22.5rem;
+  left: 50%;
+  width: 84rem;
+  height: 16rem;
+  translate: -50% 0;
+}

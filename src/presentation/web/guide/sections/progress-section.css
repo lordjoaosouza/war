@@ -1,0 +1,13 @@
+.measures {
+  grid-column: 1 / span 5;
+}
+
+.measures > div {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.measures p {
+  display: flex;
+  justify-content: space-between;
+}

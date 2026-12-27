@@ -1,0 +1,48 @@
+{
+  "name": "war",
+  "version": "1.0.0",
+  "private": true,
+  "description": "War in the browser, to play with friends: the board goes on the stream and everybody plays from their own phone.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "imports": {
+    "#domain/*": "./src/domain/*",
+    "#application/*": "./src/application/*",
+    "#infrastructure/*": "./src/infrastructure/*",
+    "#presentation/*": "./src/presentation/*",
+    "#main/*": "./src/main/*"
+  },
+  "scripts": {
+    "play": "node src/main/play.ts",
+    "build": "vite build",
+    "server": "node src/main/server.ts",
+    "simulate": "node src/main/simulate.ts",
+    "test": "node --test 'tests/**/*.test.ts'",
+    "typecheck": "tsc -p .",
+    "guide": "vite --open /guide.html",
+    "world": "node tools/world/generate.ts",
+    "logo": "node tools/logo/generate.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@preact/signals": "^2.12.0",
+    "cannon-es": "^0.20.0",
+    "preact": "^11.3.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/three": "^0.188.0",
+    "@types/topojson-client": "^3.1.5",
+    "@types/ws": "^8.18.2",
+    "topojson-client": "^3.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "world-atlas": "^2.0.2"
+  }
+}

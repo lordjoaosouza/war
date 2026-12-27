@@ -1,0 +1,9 @@
+.turn-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.turn-title .token {
+  --side: 1.35rem;
+}

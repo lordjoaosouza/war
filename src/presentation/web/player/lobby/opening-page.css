@@ -1,0 +1,9 @@
+.page.opening {
+  align-content: center;
+}
+
+.opening .caption {
+  padding: 1rem 1.3rem 1.15rem;
+  font-size: var(--size-3);
+  line-height: 1.42;
+}

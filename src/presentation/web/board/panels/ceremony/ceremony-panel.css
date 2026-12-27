@@ -1,0 +1,23 @@
+.ceremony {
+  position: absolute;
+  inset: 0;
+}
+
+.results {
+  position: absolute;
+  top: 2.4rem;
+  right: 2.4rem;
+  display: grid;
+  gap: 1.2rem;
+  width: 43rem;
+}
+
+.results > * {
+  border-radius: 2.2rem;
+  animation: board-appear 0.4s var(--arrive) backwards;
+}
+
+.results li {
+  animation: board-appear 0.35s var(--arrive) backwards;
+  animation-delay: calc(0.12s + var(--order) * 0.13s);
+}

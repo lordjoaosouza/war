@@ -1,0 +1,34 @@
+.people li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 2.9rem;
+  padding: 0.3rem 0;
+}
+
+.people li:first-child {
+  margin-top: -0.3rem;
+}
+
+.people li:last-child {
+  margin-bottom: -0.3rem;
+}
+
+.people li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.people .token {
+  --side: 1.4rem;
+}
+
+.people strong {
+  flex: 1;
+  font-size: var(--size-3);
+  font-weight: var(--weight-strong);
+}
+
+.people li > span:last-child {
+  color: var(--light-soft);
+  font-size: var(--size-1);
+}

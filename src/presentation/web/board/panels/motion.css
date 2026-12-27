@@ -1,0 +1,13 @@
+@keyframes board-appear {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem) scale(0.97);
+  }
+}
+
+@keyframes board-disappear {
+  to {
+    opacity: 0;
+    transform: translateY(1.2rem) scale(0.97);
+  }
+}

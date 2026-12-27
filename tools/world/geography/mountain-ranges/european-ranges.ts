@@ -1,0 +1,53 @@
+import type { MountainRange } from './mountain-range.ts';
+
+export const EUROPEAN_RANGES: Readonly<Record<string, MountainRange>> = {
+  iceland: { height: 1900, width: 1, path: [[-20, 64.6], [-17.2, 64.6], [-16.6, 65.4]] },
+  scandinavia: {
+    height: 2400,
+    width: 1.3,
+    path: [[6.8, 59.6], [7.8, 61.3], [10, 62.4], [13.2, 65], [16.6, 67.6], [20, 69], [24, 69.8]],
+  },
+  scottishHighlands: { height: 1300, width: 0.8, path: [[-5.4, 57.8], [-4.4, 56.8]] },
+  pennines: { height: 900, width: 0.5, path: [[-3, 54.6], [-2.1, 53.6]] },
+  wales: { height: 1100, width: 0.5, path: [[-3.7, 52.7]] },
+  ireland: { height: 900, width: 0.6, path: [[-9.6, 52]] },
+  pyrenees: { height: 3300, width: 0.5, path: [[-1.8, 43.1], [0.4, 42.7], [2.4, 42.4]] },
+  cantabrians: { height: 2500, width: 0.5, path: [[-7.2, 42.8], [-4.6, 43.1], [-2.8, 43]] },
+  iberianCentralSystem: { height: 2400, width: 0.4, path: [[-7.4, 40.3], [-5.2, 40.3], [-3.6, 41]] },
+  iberianSystem: { height: 2000, width: 0.5, path: [[-2.8, 42], [-1.4, 40.3]] },
+  spanishSierraNevada: { height: 3300, width: 0.5, path: [[-4.8, 36.9], [-3.2, 37.1], [-2, 37.6]] },
+  massifCentral: { height: 1800, width: 0.9, path: [[3, 45.2], [3.4, 44.4]] },
+  vosgesAndJura: { height: 1500, width: 0.4, path: [[6.1, 46.5], [7, 48.2]] },
+  alps: {
+    height: 4600,
+    width: 0.9,
+    path: [[7, 44.2], [6.9, 45.6], [8.2, 46.3], [10.2, 46.7], [12.4, 47], [14.6, 47.3]],
+  },
+  apennines: { height: 2600, width: 0.6, path: [[8.6, 44.5], [11, 44.1], [13.2, 42.6], [14.8, 41.2], [16.2, 39.6]] },
+  dinaricAlps: {
+    height: 2500,
+    width: 0.8,
+    path: [[14.4, 45.6], [16.6, 44.2], [18.8, 43], [20.3, 41.8], [21, 40.2], [21.8, 38.8], [22.3, 37.4]],
+  },
+  carpathians: {
+    height: 2600,
+    width: 0.7,
+    path: [[17.6, 49], [20, 49.2], [22.8, 48.8], [24.8, 47.7], [25.8, 46.4], [25.6, 45.5], [23, 45.4]],
+  },
+  balkanMountains: { height: 2400, width: 0.5, path: [[22.8, 43.4], [25, 42.8], [27, 42.8]] },
+  rhodopes: { height: 2800, width: 0.6, path: [[23, 41.8], [25, 41.6]] },
+  bohemia: { height: 1500, width: 0.5, path: [[12.6, 49.2], [13.2, 50.4], [16, 50.4]] },
+  blackForest: { height: 1300, width: 0.4, path: [[8.2, 48.2]] },
+  harz: { height: 1000, width: 0.4, path: [[10.6, 51.6]] },
+  sicily: { height: 3000, width: 0.4, path: [[13.8, 37.8], [15, 37.8]] },
+  corsicaAndSardinia: { height: 2500, width: 0.4, path: [[9.1, 42.2], [9.3, 40.1]] },
+  crete: { height: 2200, width: 0.3, path: [[24, 35.3], [25.2, 35.2]] },
+  crimea: { height: 1400, width: 0.3, path: [[34.4, 44.7]] },
+  urals: {
+    height: 1800,
+    width: 1.1,
+    path: [[58.6, 51.6], [58.6, 54.6], [59.2, 58.6], [59.8, 62.4], [62, 65], [66, 67.6]],
+  },
+  novayaZemlya: { height: 1400, width: 0.9, path: [[55.5, 71.6], [57.5, 73.8], [62.5, 75.6]] },
+  caucasus: { height: 5400, width: 0.7, path: [[39, 43.9], [42.4, 43.2], [45, 42.6], [48.2, 41.2]] },
+};

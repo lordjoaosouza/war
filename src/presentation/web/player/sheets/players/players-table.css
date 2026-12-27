@@ -1,0 +1,65 @@
+.players-table .head,
+.players-table .row {
+  display: grid;
+  align-items: center;
+}
+
+.players-table .head {
+  grid-template-columns: repeat(3, 2.7rem);
+  justify-content: end;
+  justify-items: center;
+  padding: 0 0.8rem 0.4rem;
+  color: var(--light-soft);
+}
+
+.players-table .head svg {
+  width: 1.2rem;
+}
+
+.players-table .row {
+  grid-template-columns: auto minmax(0, 1fr) repeat(3, 2.7rem);
+  min-height: 3.3rem;
+  padding: 0.3rem 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.players-table .current {
+  border-color: transparent;
+  border-radius: 1.1rem;
+  background: var(--paint);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
+}
+
+.players-table .current + .row {
+  border-color: transparent;
+}
+
+.players-table .out {
+  color: var(--light-soft);
+}
+
+.players-table .token {
+  --side: 1.35rem;
+}
+
+.players-table .row > div {
+  padding-left: 0.75rem;
+  line-height: 1.18;
+}
+
+.players-table strong {
+  display: block;
+  font-size: var(--size-3);
+  font-weight: var(--weight-strong);
+}
+
+.players-table div > span {
+  font-size: var(--size-1);
+}
+
+.players-table b {
+  font-size: var(--size-3);
+  font-weight: var(--weight-title);
+  text-align: center;
+}

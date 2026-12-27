@@ -1,0 +1,58 @@
+.standings {
+  padding: 0.6rem 0;
+}
+
+.standings li {
+  display: grid;
+  grid-template-columns: 2.4rem 1.7rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.8rem;
+  min-height: 4.1rem;
+  margin: 0 1.8rem;
+  padding: 0.4rem 0 0.5rem;
+}
+
+.standings li:lang(en) {
+  grid-template-columns: 3.2rem 1.7rem minmax(0, 1fr) auto;
+}
+
+.standings li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.standings b {
+  color: var(--light-soft);
+  font-size: var(--size-5);
+  font-weight: var(--weight-title);
+}
+
+.standings li:first-child b {
+  color: var(--light);
+}
+
+.standings .token {
+  --side: 1.6rem;
+}
+
+.standings .who {
+  padding-right: 0.7rem;
+  line-height: 1.2;
+}
+
+.standings strong {
+  display: block;
+  font-size: var(--size-5);
+  font-weight: var(--weight-strong);
+}
+
+.standings .who span {
+  display: block;
+  color: var(--light-soft);
+  font-size: var(--size-3);
+  text-wrap: balance;
+}
+
+.standings .balance {
+  font-size: var(--size-4);
+  font-weight: var(--weight-strong);
+}

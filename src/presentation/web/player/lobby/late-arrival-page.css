@@ -1,0 +1,16 @@
+.reclaim {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.reclaim .button {
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 0.8rem;
+  min-height: 3.4rem;
+  font-size: var(--size-3);
+}
+
+.reclaim .token {
+  --side: 1.5rem;
+}

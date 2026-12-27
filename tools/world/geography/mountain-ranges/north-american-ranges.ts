@@ -1,0 +1,65 @@
+import type { MountainRange } from './mountain-range.ts';
+
+export const NORTH_AMERICAN_RANGES: Readonly<Record<string, MountainRange>> = {
+  brooksRange: { height: 2500, width: 1.5, path: [[-163, 68.4], [-155, 68.2], [-147, 68.6], [-141, 69]] },
+  alaskaRange: {
+    height: 5400,
+    width: 1.5,
+    path: [[-156, 59.8], [-153, 61.8], [-150.5, 63], [-146, 63.4], [-142.5, 62]],
+  },
+  saintElias: { height: 5000, width: 1.3, path: [[-145, 61], [-140.5, 60.4], [-137.5, 59.4]] },
+  aleutianRange: { height: 2000, width: 0.7, path: [[-164, 54.6], [-160, 55.6], [-156.5, 57.6]] },
+  coastMountains: {
+    height: 3600,
+    width: 1.5,
+    path: [[-136, 59], [-132, 56.5], [-128, 53.2], [-124.6, 51], [-121.5, 49.3]],
+  },
+  mackenzieMountains: { height: 2700, width: 1.7, path: [[-137, 66], [-131.5, 64.3], [-128, 62.3], [-126, 60.3]] },
+  canadianRockies: {
+    height: 3700,
+    width: 1.7,
+    path: [[-127, 58.6], [-122.5, 55.4], [-118.5, 52.8], [-115.5, 50.6], [-114, 48.6]],
+  },
+  americanRockies: {
+    height: 4000,
+    width: 2,
+    path: [[-114, 48.6], [-112.6, 46], [-110.5, 44], [-108.5, 42.6], [-106.6, 40.4], [-105.8, 38], [-105.4, 35.8]],
+  },
+  wasatch: { height: 3400, width: 1, path: [[-112, 43], [-111.5, 40.5], [-112.2, 37.8]] },
+  cascades: { height: 3300, width: 0.8, path: [[-121.4, 49], [-121.8, 46], [-122, 43.6], [-122, 41.4]] },
+  sierraNevada: { height: 3900, width: 0.8, path: [[-121, 40], [-119.5, 38], [-118.2, 36.2]] },
+  californiaCoastRanges: { height: 1300, width: 0.5, path: [[-123.8, 41], [-122.2, 38], [-120, 35], [-117, 33.6]] },
+  mogollon: { height: 3000, width: 1.3, path: [[-111.5, 35.2], [-108.5, 33.4]] },
+  sierraMadreOccidental: { height: 2900, width: 1.3, path: [[-109.2, 30.4], [-107.4, 27], [-105.4, 24], [-104, 21.8]] },
+  sierraMadreOriental: { height: 2900, width: 1, path: [[-102.5, 26.6], [-100.4, 24.8], [-99.2, 22], [-97.8, 19.8]] },
+  transMexicanVolcanicBelt: { height: 4400, width: 0.8, path: [[-104, 19.6], [-101, 19.4], [-98.6, 19.1], [-97, 19]] },
+  sierraMadreDelSur: { height: 3000, width: 0.8, path: [[-102.5, 18.4], [-99, 17.2], [-96.2, 16.4]] },
+  bajaCalifornia: { height: 1900, width: 0.5, path: [[-115.6, 31.4], [-113.4, 28.4], [-111.4, 25.8]] },
+  centralAmerica: {
+    height: 3000,
+    width: 0.8,
+    path: [[-93, 16], [-90.6, 14.8], [-87.5, 14], [-85.2, 12.6], [-83.8, 9.8], [-81.5, 8.6]],
+  },
+  appalachians: {
+    height: 1700,
+    width: 1.7,
+    path: [
+      [-86.6, 33.6], [-83.6, 35.6], [-81, 37.6], [-78.6, 39.8], [-76, 41.6], [-73.6, 43.6], [-71, 44.8], [-68.5, 46],
+    ],
+  },
+  laurentians: { height: 900, width: 1.6, path: [[-76, 46.6], [-71.5, 48.2], [-66.5, 50.4]] },
+  torngat: { height: 1600, width: 0.9, path: [[-64.4, 59.6], [-63.6, 57.4], [-62, 55.4]] },
+  baffinIsland: { height: 2100, width: 1.3, path: [[-80, 73.4], [-72.5, 70.8], [-67, 68], [-64.5, 65.8]] },
+  ellesmereIsland: { height: 2600, width: 2.6, path: [[-92, 79], [-82, 80.6], [-70, 82]] },
+  newfoundland: { height: 800, width: 0.9, path: [[-57.6, 50], [-58, 48.4]] },
+  blackHills: { height: 1900, width: 0.8, path: [[-103.8, 44]] },
+  ozarks: { height: 700, width: 1.4, path: [[-93, 36]] },
+  cuba: { height: 1700, width: 0.4, path: [[-77, 20], [-75.4, 20.2]] },
+  hispaniola: { height: 3000, width: 0.5, path: [[-72.6, 18.8], [-70.4, 19]] },
+  eastGreenland: {
+    height: 3600,
+    width: 1.8,
+    path: [[-24.5, 76], [-25, 72], [-29, 69], [-35, 66.4], [-41.5, 62.4], [-44.3, 60.4]],
+  },
+  westGreenland: { height: 2000, width: 1.4, path: [[-58, 76], [-53.5, 71.5], [-51.6, 67.5], [-49.5, 63]] },
+};

@@ -1,0 +1,11 @@
+@keyframes pop {
+  from {
+    transform: scale(1.5);
+  }
+}
+
+.animated-number {
+  display: inline-block;
+  font-weight: inherit;
+  animation: pop 0.32s var(--arrive);
+}

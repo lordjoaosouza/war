@@ -1,0 +1,26 @@
+.territory-button {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.9rem;
+  padding: 0.3rem 0.35rem 0.3rem 1rem;
+  border-radius: 1.05rem;
+  background: var(--paint);
+  color: var(--ink);
+  font-size: var(--size-2);
+  font-weight: var(--weight-strong);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
+}
+
+.territory-button b {
+  display: grid;
+  place-items: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  padding: 0 0.4rem;
+  border-radius: 0.72rem;
+  background: var(--light);
+  color: var(--night);
+  font-size: var(--size-3);
+  font-weight: var(--weight-display);
+}

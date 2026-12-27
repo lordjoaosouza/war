@@ -1,0 +1,21 @@
+.glass {
+  border-radius: var(--corner-2);
+  background: var(--glass);
+  box-shadow: var(--edge), var(--shadow);
+  -webkit-backdrop-filter: blur(1.6rem) saturate(1.7) brightness(0.8);
+  backdrop-filter: blur(1.6rem) saturate(1.7) brightness(0.8);
+}
+
+.plate {
+  border-radius: var(--corner-3);
+  background: linear-gradient(color-mix(in srgb, var(--paint) 90%, #fff), var(--paint));
+  color: var(--ink);
+  box-shadow: var(--edge), var(--shadow);
+}
+
+.paper {
+  border-radius: var(--corner-2);
+  background: var(--paper);
+  color: var(--night);
+  box-shadow: var(--shadow);
+}

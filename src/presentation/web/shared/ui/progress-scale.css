@@ -1,0 +1,17 @@
+.progress-scale {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.22rem;
+  width: 100%;
+  height: 0.38rem;
+}
+
+.progress-scale > * {
+  border-radius: var(--round);
+  background: var(--veil-strong);
+}
+
+.progress-scale .done {
+  background: var(--light);
+}

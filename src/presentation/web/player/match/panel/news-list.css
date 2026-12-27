@@ -1,0 +1,27 @@
+.news {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.news li {
+  position: relative;
+  padding-left: 0.85rem;
+  font-size: var(--size-1);
+  line-height: 1.32;
+}
+
+.news li::before {
+  content: '';
+  position: absolute;
+  top: 0.1rem;
+  bottom: 0.1rem;
+  left: 0;
+  width: 0.3rem;
+  border-radius: 1rem;
+  background: var(--paint);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4);
+}
+
+.news li + li {
+  color: var(--light-soft);
+}

@@ -1,0 +1,56 @@
+.lobby {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgb(3 20 36 / 0.5), transparent 46%);
+}
+
+.lobby header {
+  position: absolute;
+  top: 3rem;
+  left: 4.4rem;
+}
+
+.lobby h1 {
+  width: 35rem;
+}
+
+.lobby header p {
+  margin: 1.5rem 0 0 0.2rem;
+  font-size: 1.9rem;
+  font-weight: var(--weight-support);
+}
+
+.seats {
+  position: absolute;
+  bottom: 2.4rem;
+  left: 2.4rem;
+  right: 37rem;
+}
+
+.seats .hint {
+  margin-left: 2rem;
+  font-size: var(--size-5);
+  font-weight: var(--weight-support);
+  text-shadow: 0 0 1.2rem rgb(3 20 36 / 0.9);
+}
+
+.lobby aside {
+  position: absolute;
+  right: 2.4rem;
+  bottom: 2.4rem;
+  width: 31rem;
+  padding: 2.1rem;
+  border-radius: 2.6rem;
+}
+
+.lobby h2 {
+  font-size: 2rem;
+  font-weight: var(--weight-title);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.lobby .invite {
+  margin-top: 1.4rem;
+}

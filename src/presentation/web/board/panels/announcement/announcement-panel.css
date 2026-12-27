@@ -1,0 +1,43 @@
+.announcement {
+  position: absolute;
+  z-index: 5;
+  top: 45%;
+  left: 50%;
+  width: 50rem;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+}
+
+.announcement > :first-child {
+  width: 100%;
+  padding: 2.1rem 3.6rem 2.6rem;
+  border-radius: 3rem;
+  animation: board-appear 0.42s var(--arrive) backwards;
+}
+
+.announcement .fitted-line + .fitted-line {
+  margin-top: 0.4rem;
+}
+
+.announcement.loss > :first-child {
+  box-shadow:
+    inset 0 0 0 0.5rem var(--paint),
+    var(--shadow);
+}
+
+.announcement .detail {
+  max-width: 46rem;
+  padding: 0.85rem 2rem 1rem;
+  font-size: var(--size-5);
+  font-weight: var(--weight-support);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  animation: board-appear 0.42s 0.16s var(--arrive) backwards;
+}
+
+.announcement.leaving > * {
+  animation: board-disappear 0.22s ease-in both;
+}

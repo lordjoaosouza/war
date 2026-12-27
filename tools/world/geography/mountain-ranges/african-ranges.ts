@@ -1,0 +1,28 @@
+import type { MountainRange } from './mountain-range.ts';
+
+export const AFRICAN_RANGES: Readonly<Record<string, MountainRange>> = {
+  atlas: { height: 4200, width: 0.8, path: [[-9.4, 30.6], [-7.4, 31.4], [-5, 32.6], [-2, 33.6]] },
+  saharanAtlas: { height: 2300, width: 0.8, path: [[-1, 33.6], [3, 34.8], [7, 35.4], [9.4, 36.2]] },
+  rifAndTell: { height: 2400, width: 0.5, path: [[-5, 35], [-1, 35.2], [4, 36.4], [7.6, 36.6]] },
+  ahaggar: { height: 3000, width: 1.4, path: [[5.7, 23.4]] },
+  tassili: { height: 2100, width: 1, path: [[7, 25.6], [9.8, 24.6]] },
+  airMountains: { height: 2000, width: 0.9, path: [[8.6, 18.4]] },
+  tibesti: { height: 3500, width: 1.3, path: [[17.6, 21], [19, 20.4]] },
+  ennedi: { height: 1500, width: 1, path: [[23, 17]] },
+  marra: { height: 3100, width: 0.8, path: [[24.2, 13]] },
+  westernEthiopia: { height: 4600, width: 1.6, path: [[38.6, 14], [38, 11.6], [37.4, 9.4], [37, 7]] },
+  easternEthiopia: { height: 4000, width: 1, path: [[42, 9.2], [40.2, 7.8], [38.8, 6.4]] },
+  redSeaHills: { height: 2300, width: 0.8, path: [[33.4, 27.4], [35, 24], [36.6, 20.4], [38, 16.6]] },
+  kenya: { height: 5000, width: 0.8, path: [[35.2, 1.6], [36.8, -0.4], [37, -2.8]] },
+  albertineRift: { height: 4800, width: 0.7, path: [[30.6, 1.6], [29.6, -0.6], [29, -3], [29, -5.4]] },
+  southernRift: { height: 2900, width: 0.8, path: [[31.6, -8.4], [34, -9.6], [34.6, -12.6], [35.4, -15.4]] },
+  cameroonLine: { height: 3900, width: 0.8, path: [[9.2, 4.4], [10.6, 6.4], [12.6, 7.8]] },
+  josPlateau: { height: 1700, width: 0.8, path: [[9, 9.8]] },
+  guineaHighlands: { height: 1800, width: 1.1, path: [[-12.4, 11], [-10, 9], [-8, 7.8]] },
+  angola: { height: 2600, width: 1.6, path: [[14.6, -9.6], [15.4, -12.6], [15, -15]] },
+  namibia: { height: 2300, width: 1.1, path: [[14.6, -18.6], [15.8, -22.2], [16.8, -25.8]] },
+  drakensberg: { height: 3400, width: 1, path: [[27.4, -31.6], [29.2, -29.6], [30, -27.2], [30.6, -24.6]] },
+  zimbabwe: { height: 2500, width: 0.8, path: [[32.8, -20], [32.8, -17.6]] },
+  capeFoldBelt: { height: 2300, width: 0.6, path: [[19.2, -32.6], [20.6, -33.6], [24, -33.7]] },
+  madagascar: { height: 2800, width: 0.7, path: [[46.6, -23], [47, -20], [47.8, -17], [49, -14.4]] },
+};

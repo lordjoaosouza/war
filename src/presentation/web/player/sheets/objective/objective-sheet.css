@@ -1,0 +1,29 @@
+.secret-order {
+  display: grid;
+  align-content: center;
+  gap: 0.45rem;
+  min-height: 10.5rem;
+  padding: 1.5rem 1.4rem 1.6rem;
+  border-radius: 1.4rem;
+  line-height: 1.38;
+  text-align: left;
+}
+
+.secret-order:not(.paper) {
+  background: var(--veil);
+}
+
+.secret-order strong {
+  font-size: var(--size-5);
+  font-weight: var(--weight-title);
+  line-height: 1.12;
+}
+
+.secret-order span {
+  font-size: var(--size-3);
+}
+
+.secret-order em {
+  font-style: normal;
+  font-weight: var(--weight-strong);
+}

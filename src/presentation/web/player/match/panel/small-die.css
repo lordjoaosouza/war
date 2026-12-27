@@ -1,0 +1,95 @@
+.small-die {
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: 0.6rem;
+  background: var(--paint);
+  color: var(--ink);
+}
+
+.small-die.lost {
+  opacity: 0.42;
+  scale: 0.86;
+}
+
+.small-die.rolling {
+  animation: die-tumble 0.42s linear infinite;
+}
+
+.small-die.rolling:nth-child(2) {
+  animation-delay: -0.14s;
+}
+
+.small-die.rolling:nth-child(3) {
+  animation-delay: -0.28s;
+}
+
+.small-die.portrait {
+  position: relative;
+  background: none;
+}
+
+.small-die.portrait::before {
+  content: '';
+  position: absolute;
+  inset: -27%;
+  background: var(--portraits) calc(var(--column) / 18 * 100%) calc(var(--row) / 5 * 100%) / 1900% 600%;
+}
+
+.small-die.portrait.rolling {
+  animation: die-hop 0.56s infinite;
+}
+
+.small-die.portrait.rolling::before {
+  animation: die-spin 0.44s steps(12) infinite;
+}
+
+.small-die.portrait:nth-child(2),
+.small-die.portrait:nth-child(2)::before {
+  animation-delay: -0.17s;
+}
+
+.small-die.portrait:nth-child(3),
+.small-die.portrait:nth-child(3)::before {
+  animation-delay: -0.31s;
+}
+
+.small-die.portrait.landed {
+  animation: die-land 0.2s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+}
+
+@keyframes die-spin {
+  from {
+    background-position-x: calc(7 / 18 * 100%);
+  }
+  to {
+    background-position-x: calc(19 / 18 * 100%);
+  }
+}
+
+@keyframes die-hop {
+  0%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+  }
+  50% {
+    transform: translateY(-0.4rem);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.3);
+  }
+}
+
+@keyframes die-land {
+  from {
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes die-tumble {
+  50% {
+    transform: translateY(-0.4rem) rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

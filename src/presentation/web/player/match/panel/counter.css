@@ -1,0 +1,30 @@
+.counter {
+  display: flex;
+  align-items: center;
+}
+
+.counter button {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: var(--veil-strong);
+  font-size: var(--size-5);
+  line-height: 1;
+}
+
+.counter button:active:not(:disabled) {
+  background: var(--light);
+  color: var(--night);
+}
+
+.counter button:disabled {
+  background: rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.5);
+}
+
+.counter output {
+  min-width: 3.2rem;
+  font-size: var(--size-5);
+  font-weight: var(--weight-display);
+  text-align: center;
+}

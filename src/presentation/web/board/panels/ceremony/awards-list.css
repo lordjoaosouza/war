@@ -1,0 +1,34 @@
+.awards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3rem 2rem;
+  padding: 1.6rem 1.8rem 1.8rem;
+}
+
+.awards li {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  color: var(--light-soft);
+  font-size: var(--size-3);
+  line-height: 1.24;
+}
+
+.awards strong {
+  color: var(--light);
+  font-size: var(--size-4);
+  font-weight: var(--weight-title);
+}
+
+.awards .owner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--light);
+  font-size: var(--size-4);
+  font-weight: var(--weight-support);
+}
+
+.awards .token {
+  --side: 1.3rem;
+}

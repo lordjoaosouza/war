@@ -1,0 +1,16 @@
+.surfaces {
+  grid-column: 7 / -1;
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  padding-bottom: 1.6rem;
+}
+
+.surfaces > * {
+  padding: 1.3rem 1.8rem 1.5rem;
+  border-radius: var(--corner-3);
+}
+
+.surfaces h2 {
+  margin-bottom: 0.3rem;
+}

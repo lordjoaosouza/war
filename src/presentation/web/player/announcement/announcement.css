@@ -1,0 +1,17 @@
+@keyframes phone-appear {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.97);
+  }
+}
+
+.announcement {
+  width: 100%;
+  padding: 1.4rem 1.4rem 1.7rem;
+  border-radius: 2rem;
+  animation: phone-appear 0.4s var(--arrive) backwards;
+}
+
+.announcement .fitted-line + .fitted-line {
+  margin-top: 0.3rem;
+}

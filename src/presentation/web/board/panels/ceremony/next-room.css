@@ -1,0 +1,65 @@
+.ceremony footer {
+  position: absolute;
+  bottom: 2.4rem;
+  left: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 1.1rem 2.4rem 1.1rem 1.1rem;
+  border-radius: 2.2rem;
+  animation: board-appear 0.45s var(--arrive) backwards;
+}
+
+.ceremony footer .invite {
+  width: 11.5rem;
+}
+
+.ceremony footer .qr-code {
+  padding: 0.8rem;
+  border-radius: 1.1rem;
+}
+
+.ceremony footer .address,
+.ceremony footer .link-off {
+  display: none;
+}
+
+.next-room {
+  min-width: 26rem;
+  max-width: 38rem;
+  color: var(--light-soft);
+  font-size: var(--size-4);
+}
+
+.next-room .deadline {
+  margin-bottom: 0.3rem;
+  color: var(--light);
+  font-size: var(--size-6);
+  font-weight: var(--weight-title);
+}
+
+.next-room ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  margin-top: 0.7rem;
+}
+
+.next-room li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--light);
+  font-size: var(--size-4);
+  font-weight: var(--weight-strong);
+}
+
+.next-room .token {
+  --side: 1.4rem;
+}
+
+.next-room small {
+  color: var(--light-soft);
+  font-size: var(--size-3);
+  font-weight: var(--weight-support);
+}

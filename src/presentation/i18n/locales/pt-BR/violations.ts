@@ -1,0 +1,48 @@
+import type { ViolationPhrases } from '../../messages/violation-phrases.ts';
+import { list } from './grammar.ts';
+import { armies, continent, placed, territory } from './world.ts';
+
+export const violations: ViolationPhrases = {
+  playerCount: ({ minimum, maximum }) => `A partida precisa de ${minimum} a ${maximum} jogadores.`,
+  repeatedColor: () => 'Cada jogador precisa de uma cor diferente.',
+  notInMatch: () => 'Você não está nesta partida.',
+  matchOver: () => 'A partida já acabou.',
+  notYourTurn: ({ currentPlayer }, nameOf) => `Agora é a vez de ${nameOf(currentPlayer)}.`,
+  placeArmiesFirst: () => 'Primeiro posicione seus exércitos.',
+  timeToAttack: () => 'Agora é hora de atacar.',
+  occupyFirst: () => 'Primeiro ocupe o território que você conquistou.',
+  attacksAreOver: () => 'Os ataques desta vez já acabaram.',
+  territoryNotYours: (violation) => `${territory(violation.territory)} não é seu.`,
+  territoryAlreadyYours: (violation) => `${territory(violation.territory)} já é seu.`,
+  cardsNotInHand: () => 'Escolha três cartas da sua mão.',
+  invalidSet: () => 'A troca pede três símbolos iguais ou três diferentes.',
+  tradeBeforePlacing: ({ handLimit }) => `Com ${handLimit} cartas na mão, a troca vem antes de posicionar.`,
+  tradeRequired: ({ handLimit }) => `Com ${handLimit} cartas na mão, a troca é obrigatória.`,
+  nothingLeftToPlace: () => 'Você já posicionou todos os exércitos.',
+  onlyInContinents: ({ continents }) => `Os que faltam só entram em: ${list(continents.map(continent))}.`,
+  tooManyToPlace: () => 'Você não tem tantos exércitos para posicionar.',
+  nothingPlacedHere: () => 'Você não posicionou exércitos aí nesta vez.',
+  tooManyToWithdraw: () => 'Só dá para retirar o que você posicionou nesta vez.',
+  armiesLeftToPlace: (violation) =>
+    `${violation.armies === 1 ? 'Falta' : 'Faltam'} posicionar ${armies(violation.armies)}.`,
+  notNeighbors: ({ from, to }) => `${territory(from)} não faz fronteira com ${territory(to)}.`,
+  guardMustStay: (violation) =>
+    `Um exército sempre fica de guarda: ${territory(violation.territory)} não pode atacar.`,
+  invalidDice: () => 'Quantidade de dados inválida.',
+  occupationRange: ({ minimum, maximum }) => `Leve de ${minimum} a ${maximum} exércitos.`,
+  moveOnlyBetweenNeighbors: () => 'Só dá para mover entre territórios vizinhos.',
+  noArmyCanLeave: (violation) => `Nenhum exército pode sair ${placed('de', violation.territory)} agora.`,
+  tooManyToMove: ({ maximum }) => `Daí podem sair no máximo ${maximum}.`,
+  nothingToUndo: () => 'Não há movimento para desfazer.',
+  matchAlreadyStarted: () => 'A partida já começou. Você entra na próxima.',
+  nameRequired: () => 'Escreva seu nome para entrar.',
+  nameTaken: ({ name }) => `Já tem ${name} na sala. Use outro nome.`,
+  roomFull: ({ maximum }) => `A sala está cheia: são no máximo ${maximum} jogadores.`,
+  colorTaken: () => 'Essa cor já tem dono.',
+  seatUnavailable: () => 'Esse lugar não está mais disponível.',
+  playerAlreadyBack: ({ player }, nameOf) => `${nameOf(player)} já voltou para a partida.`,
+  onlyHostStarts: () => 'Só quem criou a sala pode iniciar a partida.',
+  notEnoughPlayers: ({ minimum }) => `A partida precisa de pelo menos ${minimum} jogadores.`,
+  noMatchRunning: () => 'Não há partida em andamento.',
+  waitForBoard: () => 'Espere a jogada terminar no tabuleiro.',
+};

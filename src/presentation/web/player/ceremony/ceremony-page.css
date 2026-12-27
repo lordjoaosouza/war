@@ -1,0 +1,31 @@
+.order {
+  padding: 1rem 1.2rem 1.15rem;
+  font-size: var(--size-2);
+  line-height: 1.4;
+}
+
+.order strong {
+  font-weight: var(--weight-title);
+}
+
+.finish .block {
+  line-height: 1.4;
+}
+
+.finish .block > h2:first-child {
+  font-size: var(--size-4);
+}
+
+.finish .awards li {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.finish .awards strong {
+  font-size: var(--size-2);
+  font-weight: var(--weight-title);
+}
+
+.finish .awards span {
+  color: var(--light-soft);
+}

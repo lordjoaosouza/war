@@ -1,0 +1,41 @@
+.scoreboard {
+  position: absolute;
+  top: 1.3rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 0.35rem;
+  height: 5.6rem;
+  padding: 0.45rem;
+  border-radius: 1.7rem;
+  animation: drop-in 0.5s var(--arrive) backwards;
+}
+
+@keyframes drop-in {
+  from {
+    transform: translateY(-8rem);
+  }
+}
+
+.round {
+  display: grid;
+  align-content: center;
+  padding: 0 1.4rem 0 1.25rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.round strong {
+  font-size: var(--size-4);
+  font-weight: var(--weight-title);
+}
+
+.round span {
+  color: var(--light-soft);
+  font-size: var(--size-3);
+}
+
+.round b {
+  color: var(--light);
+  font-weight: var(--weight-title);
+}

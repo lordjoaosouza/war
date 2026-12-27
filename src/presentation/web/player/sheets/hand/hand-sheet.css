@@ -1,0 +1,39 @@
+.empty-hand {
+  font-size: var(--size-2);
+  line-height: 1.42;
+}
+
+.hand {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr));
+  gap: 0.95rem 0.8rem;
+  padding: 0.6rem 0.2rem 0.3rem;
+}
+
+.hand button {
+  display: grid;
+  padding: 0;
+  border-radius: 1rem;
+}
+
+.hand .card {
+  aspect-ratio: 3 / 4;
+  border-radius: 1rem;
+  font-size: var(--size-1);
+}
+
+.hand button {
+  transition:
+    translate 0.16s var(--arrive),
+    opacity 0.16s;
+}
+
+.hand [aria-pressed='true'] {
+  outline: 0.2rem solid var(--light);
+  outline-offset: 0.16rem;
+  translate: 0 -0.4rem;
+}
+
+.hand:has([aria-pressed='true']) [aria-pressed='false'] {
+  opacity: 0.55;
+}

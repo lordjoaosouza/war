@@ -1,0 +1,15 @@
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.actions .button {
+  flex: 1;
+  min-height: 3.2rem;
+}
+
+.actions .primary {
+  flex: 1.5;
+  font-size: var(--size-3);
+}

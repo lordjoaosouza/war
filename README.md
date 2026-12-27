@@ -1,0 +1,177 @@
+<img src="docs/images/cover.webp" alt="The War logo, whose A is a fighter jet, over a map where Brazil attacks Algeria. A phone beside it shows the same attack" width="100%">
+
+# War
+
+The board game War, by Grow, in the browser, for 3 to 6 friends. The board goes on a big screen or on a live stream and is only for watching. Everyone commands their own armies from a phone, on the same 3D map.
+
+The name, the rules and the division of the territories are War's. The drawing of the map, the logo, the sounds and all the art were made for this project. The game speaks English and Portuguese.
+
+## Play
+
+You need [Node.js](https://nodejs.org) 22.18 or newer and [Tailscale](https://tailscale.com), which opens the link for the phones. The first time:
+
+```bash
+npm install
+```
+
+Every time you play:
+
+```bash
+npm run play
+```
+
+The command builds the screens, starts the game and shows the addresses:
+
+| Screen | Address |
+| --- | --- |
+| Players | `https://your-computer.your-network.ts.net`, the same for everyone. Its QR code is on the board |
+| Board | `http://localhost:4200/board` on this computer. From anywhere else, the players' link with `/board` at the end |
+
+Keep the terminal open. `Ctrl+C` ends the game and closes the link. The match is saved: run the command again within 12 hours and it goes on from where it stopped.
+
+## The board
+
+<img src="docs/images/board.webp" alt="The board in the middle of a match: 42 territories painted in six colors, stacks of armies and a scoreboard with André's turn" width="100%">
+
+This screen is only for watching: it has no commands. A territory takes the color of its owner and keeps its own mountains, rivers and deserts. The scoreboard tells whose turn it is, what they are doing, and how many territories, armies and cards everyone has.
+
+<img src="docs/images/attack.webp" alt="A whole attack: the camera flies to the Atlantic, the dice roll, André wins both pairs and Algeria changes color" width="100%">
+
+In an attack, the camera flies to the border, both territories rise and the dice really roll on the tray. Each pair is compared, highest against highest, and the lost armies jump off the map.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/lobby.webp" alt="The lobby, with the QR code and five players already there" width="100%"></td>
+    <td width="50%"><img src="docs/images/card-trade.webp" alt="André trades the cards of Congo, India and Omsk for ten armies" width="100%"></td>
+  </tr>
+  <tr>
+    <td><strong>Lobby</strong><br>The QR code to join and who has arrived</td>
+    <td><strong>Card trade</strong><br>The three cards and the armies they are worth</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/continent.webp" alt="The announcement that Edu conquers Oceania and earns two more armies every round" width="100%"></td>
+    <td width="50%"><img src="docs/images/ceremony.webp" alt="The ceremony, with André as the winner, his objective, the final standings and the awards" width="100%"></td>
+  </tr>
+  <tr>
+    <td><strong>Continent</strong><br>Who conquered a whole one, and the bonus it gives</td>
+    <td><strong>Ceremony</strong><br>The champion, everyone's objective and the awards</td>
+  </tr>
+</table>
+
+## The phone
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/phone-join.webp" alt="A form with the name and the six colors" width="100%"></td>
+    <td width="33%"><img src="docs/images/phone-reinforcement.webp" alt="The map with Brazil chosen and four armies to place" width="100%"></td>
+    <td width="33%"><img src="docs/images/phone-attack.webp" alt="An arrow from Brazil to Algeria and the choice of one to three dice" width="100%"></td>
+  </tr>
+  <tr>
+    <td><strong>Join</strong><br>A name, a color, and you are in</td>
+    <td><strong>Reinforce</strong><br>Tap a territory and say how many go in</td>
+    <td><strong>Attack</strong><br>From where, to where and with how many dice</td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="docs/images/phone-conquest.webp" alt="The dice at rest and the question of how many armies move into Algeria" width="100%"></td>
+    <td width="33%"><img src="docs/images/phone-cards.webp" alt="Four cards in hand, three of them ready to trade for ten armies" width="100%"></td>
+    <td width="33%"><img src="docs/images/phone-objective.webp" alt="The Atlantic Crossing objective, with the progress in each continent" width="100%"></td>
+  </tr>
+  <tr>
+    <td><strong>Conquer</strong><br>The dice stop, and you choose how many move in</td>
+    <td><strong>Cards</strong><br>Three that match become armies</td>
+    <td><strong>Objective</strong><br>Only you see it, with how much is left</td>
+  </tr>
+</table>
+
+One finger drags the map, two fingers zoom and a tap chooses. What can be tapped stays lit and the rest goes dark. The result of the dice only shows up here once they stop on the board, so nobody spoils the surprise.
+
+A phone that cannot open 3D plays just the same: instead of the map, it lists the territories.
+
+## A turn
+
+| Step | What to do |
+| --- | --- |
+| Reinforce | Place half as many armies as you have territories, at least 3, plus the bonus of each whole continent and the card trades |
+| Attack | Leave a territory of yours that has 2 armies or more for an enemy neighbor, with 1 to 3 dice. Ties go to the defense |
+| Fortify | Move armies to neighboring territories of yours. Each army moves only once |
+| Card | Earn one, if you conquered at least one territory |
+
+The first to accomplish their own secret objective wins. The full rules, their sources and what differs from the tabletop game are in [docs/rules.md](docs/rules.md).
+
+## The room
+
+- **The host** is the first person to join. Their only extra power is to start the match, with 3 people or more. If they lose the connection before that, they lose the post after 20 seconds.
+- **At the end**, the ceremony lasts 1 minute. The first to join the next match, from the phone, hosts the new room.
+- **Lost the connection?** You go back to your own seat automatically. On another device, open the link and tap "Come back as".
+- **Was it their turn?** The table waits 75 seconds and moves on.
+- **Everybody left?** If the game stays open, three hours with nobody connected end the match.
+
+A screen that crashes, or that was left open while the game was updated, reloads by itself and goes on from the same point.
+
+## Streaming
+
+Open `http://localhost:4200/board` in full screen (the `F` key) and capture the window. In OBS, a "Browser" source with that address at 1920 × 1080 also works.
+
+- **Sound**: browsers only allow audio after a click on the page. The `M` key mutes and unmutes. In OBS, tick "Control audio via OBS".
+- **Visible window**: browsers stop drawing a window that is minimized or covered. The match goes on and the board comes back up to date, but the captured image freezes meanwhile. The "Browser" source in OBS does not have this problem.
+- **Delay**: whoever watches the stream sees everything a few seconds later. The phones follow the board here, not the one on the stream.
+
+## Language
+
+Each screen opens in the language of its browser and has a button to change it. Adding `?lang=en` or `?lang=pt` to the address also works, which helps in OBS. The terminal follows the language of the system.
+
+## Public link
+
+`npm run play` opens and closes the Tailscale Funnel by itself. It leaves the other services published on this computer alone: if port 443 is taken, it uses 8443 or 10000.
+
+| Message | What to do |
+| --- | --- |
+| "The Funnel is not enabled in your Tailscale account yet" | Open the link it shows, enable the Funnel and go back to the terminal |
+| "Tailscale only lets the administrator open the Funnel" | Run `sudo tailscale set --operator=$USER` once |
+| The link does not open on the phone | The first time, the address can take up to 10 minutes to work on the internet |
+
+Anyone with the link can join the room. If someone you don't know shows up, close it with `Ctrl+C` and open it again with `--new` when you want to play.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run play` | Opens the game with a public link |
+| `npm run play -- --new` | Discards the saved match and opens an empty room |
+| `npm run play -- --local` | Only on this computer, without a public link |
+| `npm run simulate -- 2 --wait` | Two bots fill the room, and the host starts the match |
+| `npm run simulate -- 4` | Four bots play by themselves, to see the board working |
+| `npm test` | Checks the rules, the room, the server and whole matches between bots |
+| `npm run typecheck` | Checks the types |
+| `npm run guide` | Opens the colors and the pieces of the interface in the browser |
+| `npm run world` | Redraws the map: coastline, territories, relief and sea floor |
+| `npm run logo` | Redraws the logo and the icons |
+
+The bots need the game open in another terminal window.
+
+| Variable | What it changes |
+| --- | --- |
+| `PORT` | The port of the game, which is 4200 |
+| `WAR_LOCALE` | The language of the terminal: `en` or `pt` |
+| `WAR_PUBLIC_URL` | An address of your own for the players, instead of the Funnel |
+| `WAR_DATA_FILE` | Where the match is saved, which is `data/room.json` |
+
+## Inside
+
+| Folder | What is in it |
+| --- | --- |
+| `src/domain` | The rules of War: map, cards, objectives and turns. It depends on nothing |
+| `src/application` | The room, the messages, the pace of the scenes and the bots |
+| `src/infrastructure` | HTTP, WebSocket, files and Tailscale |
+| `src/presentation` | The texts in both languages, the terminal and the screens |
+| `src/main` | Puts the pieces together and starts the game |
+| `tools` | Draws the map and the logo |
+| `tests` | Rules, room, server, screens and architecture |
+
+The server rolls, validates and stores everything. The board only receives what is public: nobody's cards or objective go through it ahead of time.
+
+To change the screens with live reload, leave `npm run server` open and run `npx vite` in another window.
+
+- [Architecture](docs/architecture.md): the layers, the path of an order and where to change each thing
+- [Design](docs/design.md): the colors, the pieces and the reason for each choice
+- [Rules](docs/rules.md): everything the server applies

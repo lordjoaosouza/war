@@ -1,0 +1,13 @@
+.cards {
+  grid-column: 1 / span 5;
+}
+
+.cards > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+.cards .card {
+  aspect-ratio: 3 / 4.1;
+}
