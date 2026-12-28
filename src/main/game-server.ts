@@ -11,6 +11,7 @@ import { secureRandom } from '#infrastructure/system/secure-random.ts';
 import { systemClock } from '#infrastructure/system/system-clock.ts';
 import { systemScheduler } from '#infrastructure/system/system-scheduler.ts';
 import { RoomGateway } from '#infrastructure/websocket/room-gateway.ts';
+import { linkPreview } from '#presentation/sharing/link-preview.ts';
 import { inviteServiceFor } from './invite-service.ts';
 import type { GameServerSettings } from './settings.ts';
 
@@ -68,7 +69,11 @@ export async function startGameServer(settings: GameServerSettings): Promise<Gam
   const site = new StaticSite(settings.screensDirectory);
   const repository = new FileRoomRepository(settings.roomFile);
   const room = new Room(services, settings.startsFresh ? startingFresh(repository) : repository);
-  const requests = new GameRequestHandler({ site, inviteAddress: () => room.invite.address });
+  const requests = new GameRequestHandler({
+    site,
+    inviteAddress: () => room.invite.address,
+    previewTags: (path, origin) => linkPreview(path, settings.publicAddress ?? origin),
+  });
   const server = createServer(requests.listener);
   await listen(server, settings);
   const port = portOf(server);

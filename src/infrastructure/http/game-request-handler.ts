@@ -1,5 +1,6 @@
 import type { IncomingMessage, RequestListener, ServerResponse } from 'node:http';
 import { toString as drawQrCode } from 'qrcode';
+import { requestOrigin } from './request-origin.ts';
 import { applySecurityHeaders } from './security-headers.ts';
 import type { StaticSite } from './static-site.ts';
 import type { StoredFile } from './stored-file.ts';
@@ -10,15 +11,18 @@ const ONE_YEAR_CACHE = 'public, max-age=31536000, immutable';
 export interface GameRequestHandlerOptions {
   readonly site: StaticSite;
   readonly inviteAddress: () => string | null;
+  readonly previewTags: (path: string, origin: string | null) => string;
 }
 
 export class GameRequestHandler {
   private readonly site: StaticSite;
   private readonly inviteAddress: () => string | null;
+  private readonly previewTags: (path: string, origin: string | null) => string;
 
-  constructor({ site, inviteAddress }: GameRequestHandlerOptions) {
+  constructor({ site, inviteAddress, previewTags }: GameRequestHandlerOptions) {
     this.site = site;
     this.inviteAddress = inviteAddress;
+    this.previewTags = previewTags;
   }
 
   readonly listener: RequestListener = (request, response) => {
@@ -35,7 +39,9 @@ export class GameRequestHandler {
     if (method !== 'GET' && method !== 'HEAD') return void response.writeHead(405).end();
     const [path] = url.split('?');
     if (path === INVITE_CODE_PATH) return this.sendInviteCode(response);
-    const file = this.site.find(path);
+    const file = this.site.isScreen(path)
+      ? this.site.screenWith(this.previewTags(path, requestOrigin(request)))
+      : this.site.find(path);
     if (file) return this.sendFile(file, request, response);
     this.sendMissing(response);
   }

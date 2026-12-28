@@ -5,6 +5,7 @@ import { StoredFile } from './stored-file.ts';
 const ENTRY_PAGE = '/index.html';
 const SCREEN_PATHS: ReadonlySet<string> = new Set(['/', '/board', '/play']);
 const FINGERPRINTED_DIRECTORY = '/assets/';
+const END_OF_HEAD = '</head>';
 const ENTRY_SCRIPT = /\/assets\/index-[\w-]+\.js/;
 
 function readFiles(directory: string): Map<string, StoredFile> {
@@ -34,7 +35,16 @@ export class StaticSite {
     return ENTRY_SCRIPT.exec(this.files.get(ENTRY_PAGE)?.text ?? '')?.[0] ?? null;
   }
 
+  isScreen(path: string): boolean {
+    return SCREEN_PATHS.has(path);
+  }
+
+  screenWith(tags: string): StoredFile | undefined {
+    const page = this.files.get(ENTRY_PAGE)?.text.replace(END_OF_HEAD, () => `  ${tags}\n  ${END_OF_HEAD}`);
+    return page === undefined ? undefined : new StoredFile(ENTRY_PAGE, Buffer.from(page), false);
+  }
+
   find(path: string): StoredFile | undefined {
-    return this.files.get(SCREEN_PATHS.has(path) ? ENTRY_PAGE : path);
+    return this.files.get(path);
   }
 }

@@ -170,7 +170,7 @@ Open `http://localhost:4200/board` in full screen (the `F` key) and capture the 
 
 ## Language
 
-Each screen opens in the language of its browser and has a button to change it. Adding `?lang=en` or `?lang=pt` to the address also works, which helps in OBS. The terminal follows the language of the system.
+Each screen opens in the language of its browser and has a button to change it. The preview of a shared link is always in English. Adding `?lang=en` or `?lang=pt` to the address also works, which helps in OBS. The terminal follows the language of the system.
 
 ## Same Wi-Fi
 
@@ -189,6 +189,8 @@ Each screen opens in the language of its browser and has a button to change it. 
 | "The Funnel is not enabled in your Tailscale account yet" | Open the link it shows, enable the Funnel and go back to the terminal |
 | "Tailscale only lets the administrator open the Funnel" | Run `sudo tailscale set --operator=$USER` once |
 | The link does not open on the phone | The first time, the address can take up to 10 minutes to work on the internet |
+
+Shared in a chat, the link shows a picture of the game and what it opens: the room, or the board if it ends in `/board`. The preview always uses the address that was shared, so there is nothing to set up.
 
 Anyone with the address can join the room. If someone you don't know shows up, close it with `Ctrl+C` and open it again with `--new` when you want to play.
 
@@ -216,7 +218,7 @@ The bots join as phones do, and need the game open in another terminal window.
 | --- | --- |
 | `PORT` | The port of the game, which is 4200 |
 | `WAR_LOCALE` | The language of the terminal: `en` or `pt` |
-| `WAR_PUBLIC_URL` | The address on the QR code, when the game should not look for it: one of your own, or the IP, as in `http://192.168.0.10:4200` |
+| `WAR_PUBLIC_URL` | The address on the QR code and in the preview of the link, when the game should not look for it: one of your own, or the IP, as in `http://192.168.0.10:4200` |
 | `WAR_HOST` | Who reaches the server: `0.0.0.0` is the whole network, and `127.0.0.1` is only this computer |
 | `WAR_DATA_FILE` | Where the match is saved, which is `data/room.json` |
 
@@ -229,7 +231,7 @@ With Docker, each variable goes after an `-e`.
 | `src/domain` | The rules of War: map, cards, objectives and turns. It depends on nothing |
 | `src/application` | The room, the messages, the pace of the scenes and the computer player |
 | `src/infrastructure` | HTTP, WebSocket, files, network and Tailscale |
-| `src/presentation` | The texts in both languages, the terminal and the screens |
+| `src/presentation` | The texts in both languages, the terminal, the screens and the preview of the links |
 | `src/main` | Puts the pieces together and starts the game |
 | `tools` | Draws the map and the logo |
 | `tests` | Rules, room, server, screens and architecture |

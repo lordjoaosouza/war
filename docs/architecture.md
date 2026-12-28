@@ -11,7 +11,7 @@ The code has no comments. What a name cannot say is in this document.
 | `src/domain` | The rules of War, as data and pure functions | Nothing |
 | `src/application` | The room and its stages, the messages, the pace of the scenes, the computer player | `domain` |
 | `src/infrastructure` | HTTP, WebSocket, files, network, Tailscale, clock and randomness | `application`, `domain` |
-| `src/presentation` | The texts in both languages, the terminal and the screens | `application`, `domain` |
+| `src/presentation` | The texts in both languages, the terminal, the screens and the preview of the links | `application`, `domain` |
 | `src/main` | How the pieces fit together | Everything |
 
 Dependencies only point inwards. A layer is only entered by its subpath, such as `#domain/board/territories.ts`, and relative imports stay inside a layer, so every crossing is visible.
@@ -112,12 +112,20 @@ On the server, `ComputerTurns` waits for the scenes to end and for a short pause
 - **Public link**: `GamePublisher` knows nothing about Tailscale. It asks a `Tunnel` for obstacles, opens it, waits for the address and reopens it if it drops, up to 6 times. `FunnelTunnel` runs the `tailscale` command, reads its answers and picks a free port among 443, 8443 and 10000. It never resets the configuration, because other services may be published there.
 - **Public link in Docker**: `SelfContainedTunnel` starts a Tailscale of its own, which needs no administrator, shows the link to log in and hands over to `FunnelTunnel`.
 
+### The preview of a link
+
+Chat apps read the Open Graph tags of a page to show its picture, and they need whole addresses. The game has no address of its own, so the tags are written at each visit:
+
+- `requestOrigin`, in `src/infrastructure/http`, finds out which address was opened. The Funnel, like most proxies, tells it in `X-Forwarded-Host` and `X-Forwarded-Proto`. On the same Wi-Fi, the `Host` header is enough. `WAR_PUBLIC_URL`, when set, comes first.
+- `linkPreview`, in `src/presentation/sharing`, writes the tags, always in English. It stays out of `src/presentation/web`, because the Docker image does not take that folder.
+
 ## The Docker image
 
 - The first stage builds the screens. The last one only receives files and runs nothing, so any computer can build the image for ARM too.
 - `.dockerignore` lists what may go in, not what has to stay out. A saved match, which holds the tokens of the seats, never ends up in an image.
 - The server does not run as root. `/data` holds the saved match and the login to Tailscale.
 - `/war/licenses` has the licenses of what goes along: the packages on the screens, the font and the Tailscale client.
+- The overview on Docker Hub is a copy of [docker-hub.md](docker-hub.md), pasted there by hand.
 
 ## The screens
 
@@ -198,7 +206,7 @@ npm test
 - **Domain**: each rule, on small matches with loaded dice.
 - **Application**: the room, with time moved by hand, and whole matches between computers of every level. After every order they check that no card was lost or repeated, that every territory has an owner and an army, and that the turn belongs to someone still in the match. Another test makes sure that each level still beats the one below.
 - **Infrastructure and main**: the real server, with real sockets and files, and a stand-in for the `tailscale` command.
-- **Presentation**: the texts in both languages, the phone session, the music and the sound button, without a browser.
+- **Presentation**: the texts in both languages, the preview of the links, the phone session, the music and the sound button, without a browser.
 - **Architecture**: the rules in this document.
 
 ## Where to change things
@@ -213,5 +221,6 @@ npm test
 | Change the pace | `src/application/pacing/scene-timing.ts` and, among computers, `scene-pace.ts` |
 | Change the music | `src/presentation/web/board/audio/music/scores`, one file per piece, and `soundtrack.ts` for a new one |
 | Change how the computer plays | `src/application/computer/temperament.ts` for the levels, `appraisal.ts` for what it values |
+| Change what a shared link shows | `src/presentation/sharing/link-preview.ts` and the picture, `link-preview.jpg`, in `src/presentation/web/public` |
 | Use another tunnel | A class that implements `Tunnel`, chosen in `src/main/doors.ts` |
 | Add an option to the command | `src/main/command-options.ts`, what it changes in `settings.ts` and its line in the `usage` of each language |

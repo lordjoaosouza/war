@@ -119,6 +119,12 @@ Three letters in white, and the A is a fighter jet seen from above, with its nos
 - Do not paint it with the color of an army, tilt it or outline it.
 - At icon size, use only the jet, which is in `src/presentation/web/public`.
 
+### In a shared link
+
+<img src="../src/presentation/web/public/link-preview.jpg" alt="The logo over the map, with an arrow from Brazil to Algeria and the armies of six colors" width="60%">
+
+Chat apps show this picture small, and some cut it into a square. So the logo and the attack stay in the middle, and there are no words: the app writes the title and the text beside it.
+
 ## Notices
 
 - Each screen has a place reserved for them. None covers a button, the scoreboard or another notice.
