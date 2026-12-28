@@ -1,25 +1,21 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import type { Tunnel, TunnelConnection, TunnelObserver, TunnelObstacle } from '#application/ports/tunnel.ts';
 import { readClientState } from './client-state.ts';
+import { CommandOutput } from './command-output.ts';
 import { describeFailure } from './describe-failure.ts';
 import { findFreeFunnelPort, readServeConfig } from './serve-config.ts';
-
-const AUTHORIZATION_LINK = /https:\/\/login\.tailscale\.com\/\S+/;
 
 class FunnelProcess implements TunnelConnection {
   private readonly process: ChildProcess;
   private readonly observer: TunnelObserver;
-  private output = '';
-  private hasAnnouncedLink = false;
   private hasClosed = false;
 
   constructor(process: ChildProcess, observer: TunnelObserver) {
     this.process = process;
     this.observer = observer;
-    process.stdout?.on('data', (chunk) => this.read(String(chunk)));
-    process.stderr?.on('data', (chunk) => this.read(String(chunk)));
+    const output = new CommandOutput(process, (link) => observer.onAuthorizationNeeded(link));
     process.on('error', (error) => this.reportClosing(error.message));
-    process.on('exit', () => this.reportClosing(this.output.trim()));
+    process.on('exit', () => this.reportClosing(output.text));
   }
 
   get isRunning(): boolean {
@@ -29,14 +25,6 @@ class FunnelProcess implements TunnelConnection {
   close(): void {
     this.hasClosed = true;
     this.process.kill('SIGINT');
-  }
-
-  private read(chunk: string): void {
-    this.output += chunk;
-    const link = AUTHORIZATION_LINK.exec(this.output)?.[0];
-    if (!link || this.hasAnnouncedLink) return;
-    this.hasAnnouncedLink = true;
-    this.observer.onAuthorizationNeeded(link);
   }
 
   private reportClosing(reason: string): void {

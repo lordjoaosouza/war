@@ -23,23 +23,25 @@
     "typecheck": "tsc -p .",
     "guide": "vite --open /guide.html",
     "world": "node tools/world/generate.ts",
-    "logo": "node tools/logo/generate.ts"
+    "logo": "node tools/logo/generate.ts",
+    "image": "docker build --tag lordjoaosouza/war .",
+    "image:publish": "docker build --platform linux/amd64,linux/arm64 --tag lordjoaosouza/war --push ."
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.0",
-    "@preact/signals": "^2.12.0",
-    "cannon-es": "^0.20.0",
-    "preact": "^11.3.0",
     "qrcode": "^1.5.4",
-    "three": "^0.188.0",
     "ws": "^8.23.4"
   },
   "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@preact/signals": "^2.12.0",
     "@types/node": "^26.6.12",
     "@types/qrcode": "^1.5.6",
     "@types/three": "^0.188.0",
     "@types/topojson-client": "^3.1.5",
     "@types/ws": "^8.18.2",
+    "cannon-es": "^0.20.0",
+    "preact": "^11.3.0",
+    "three": "^0.188.0",
     "topojson-client": "^3.1.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",

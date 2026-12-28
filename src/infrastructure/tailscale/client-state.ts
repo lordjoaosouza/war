@@ -16,11 +16,21 @@ function isRunning(status: string): boolean {
 const isCommandMissing = (error: Error | null): boolean =>
   (error as NodeJS.ErrnoException | null)?.code === 'ENOENT';
 
-export const readClientState = (): Promise<ClientState> =>
+interface StatusReport {
+  readonly error: Error | null;
+  readonly output: string;
+}
+
+const askStatus = (): Promise<StatusReport> =>
   new Promise((resolve) => {
     const options = { timeout: TIMEOUT_MS, maxBuffer: LARGEST_STATUS_BYTES };
-    execFile('tailscale', ['status', '--json'], options, (error, output) => {
-      if (isCommandMissing(error)) return resolve('notInstalled');
-      resolve(isRunning(output) ? 'running' : 'disconnected');
-    });
+    execFile('tailscale', ['status', '--json'], options, (error, output) => resolve({ error, output }));
   });
+
+export async function readClientState(): Promise<ClientState> {
+  const { error, output } = await askStatus();
+  if (isCommandMissing(error)) return 'notInstalled';
+  return isRunning(output) ? 'running' : 'disconnected';
+}
+
+export const isDaemonAnswering = async (): Promise<boolean> => (await askStatus()).error === null;

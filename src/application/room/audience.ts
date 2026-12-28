@@ -1,3 +1,4 @@
+import { NO_INVITE, type Invite } from '../contracts/invite.ts';
 import { NO_EVENTS, type PacedEvents } from '../contracts/paced-events.ts';
 import type { SelfView } from '../contracts/room-view.ts';
 import type { StateMessage } from '../contracts/server-message.ts';
@@ -6,7 +7,7 @@ import type { Client } from './client.ts';
 import type { RoomStage } from './stages/room-stage.ts';
 
 export class Audience {
-  invite: string | null = null;
+  invite: Invite = NO_INVITE;
   private readonly clock: Clock;
   private readonly clients = new Set<Client>();
   private leftEmptyAt: number | null;

@@ -1,3 +1,5 @@
+import { copyText } from '../../shared/ui/copy-text.ts';
+
 const wasDismissed = (error: unknown): boolean => error instanceof DOMException && error.name === 'AbortError';
 
 export type InviteOutcome = 'shared' | 'copied' | 'dismissed';
@@ -8,7 +10,7 @@ export async function shareInvite(text: string, url: string): Promise<InviteOutc
       await navigator.share({ title: 'War', text, url });
       return 'shared';
     }
-    await navigator.clipboard.writeText(url);
+    await copyText(url);
     return 'copied';
   } catch (error) {
     if (!wasDismissed(error)) console.error('The invite could not be shared:', error);

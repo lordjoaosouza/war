@@ -63,11 +63,14 @@ test('reloading the page returns to the same seat', () => {
   assert.equal(fixture.board.view.seats.length, 3);
 });
 
-test('everyone learns the public address as soon as it changes', () => {
+test('everyone learns the invite as soon as it changes', () => {
   const { room, board } = new RoomFixture(1);
-  room.updateInvite('https://example.ts.net');
-  assert.equal(board.state.invite, 'https://example.ts.net');
+  assert.deepEqual(board.state.invite, { reach: 'computer', address: null });
+  room.updateInvite({ reach: 'network', address: null });
+  assert.deepEqual(board.state.invite, { reach: 'network', address: null });
+  room.updateInvite({ reach: 'internet', address: 'https://example.ts.net' });
+  assert.deepEqual(board.state.invite, { reach: 'internet', address: 'https://example.ts.net' });
   const received = board.received.length;
-  room.updateInvite('https://example.ts.net');
+  room.updateInvite({ reach: 'internet', address: 'https://example.ts.net' });
   assert.equal(board.received.length, received);
 });

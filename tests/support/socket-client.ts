@@ -8,8 +8,8 @@ export class SocketClient {
   private readonly socket: WebSocket;
   private readonly received: ServerMessage[] = [];
 
-  constructor(port: number, origin?: string) {
-    this.socket = new WebSocket(`ws://127.0.0.1:${port}/ws`, { origin });
+  constructor(port: number, headers: Readonly<Record<string, string>> = {}) {
+    this.socket = new WebSocket(`ws://127.0.0.1:${port}/ws`, { headers });
     this.socket.on('message', (data) => this.received.push(JSON.parse(String(data)) as ServerMessage));
   }
 

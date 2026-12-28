@@ -1,4 +1,5 @@
 import { signal } from '@preact/signals';
+import { NO_INVITE } from '#application/contracts/invite.ts';
 import type { SelfView } from '#application/contracts/room-view.ts';
 import { matchView, type Attendance } from '#application/views/match-view.ts';
 import { secretView } from '#application/views/secret-view.ts';
@@ -27,7 +28,7 @@ export function snapshotFor(
   return {
     room: { stage: 'match', id: 'room', seats: [], match: matchView(match, attendance), absence: null },
     self,
-    invite: null,
+    invite: NO_INVITE,
   };
 }
 

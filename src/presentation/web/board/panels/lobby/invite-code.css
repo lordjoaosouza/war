@@ -15,14 +15,3 @@
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
-
-.invite .link-off {
-  margin-top: 1.1rem;
-  padding: 0.9rem 1.2rem 1rem;
-  border-radius: 1.2rem;
-  background: var(--paper);
-  color: var(--night);
-  font-size: var(--size-4);
-  font-weight: var(--weight-support);
-  line-height: 1.25;
-}

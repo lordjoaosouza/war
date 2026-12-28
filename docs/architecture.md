@@ -10,7 +10,7 @@ The code has no comments. What a name cannot say is in this document.
 | --- | --- | --- |
 | `src/domain` | The rules of War, as data and pure functions | Nothing |
 | `src/application` | The room and its stages, the messages, the pace of the scenes, the computer player | `domain` |
-| `src/infrastructure` | HTTP, WebSocket, files, Tailscale, clock and randomness | `application`, `domain` |
+| `src/infrastructure` | HTTP, WebSocket, files, network, Tailscale, clock and randomness | `application`, `domain` |
 | `src/presentation` | The texts in both languages, the terminal and the screens | `application`, `domain` |
 | `src/main` | How the pieces fit together | Everything |
 
@@ -27,7 +27,8 @@ What the inner layers need from the world is an interface of theirs, and the ada
 | `Identities` | `node:crypto` | Sequential |
 | `RoomRepository` | A file | Memory |
 | `ClientConnection` | A WebSocket | A device that keeps what it receives |
-| `Tunnel`, `InviteLocator` | Tailscale Funnel | Fakes |
+| `Tunnel` | Tailscale Funnel | A fake |
+| `InviteLocator` | The address on the network, the one of the Funnel or a fixed one | A fake |
 | `PublishingReporter` | The terminal | A list |
 
 Instead of a growing `switch`, each family has a registry with one entry per kind: orders, objectives, messages, scenes, durations and texts. The types demand every entry, so the compiler points out what is missing when a new kind appears.
@@ -98,14 +99,25 @@ On the server, `ComputerTurns` waits for the scenes to end and for a short pause
 
 - The board and the visitors receive `self: null`. Cards and objectives travel only in the `self` of their owner, and everyone else gets the number of cards. The objectives are revealed by the ceremony.
 - The dice are rolled on the server, with `node:crypto`. The physics on the board only shows the result.
-- The server listens only on `127.0.0.1`. The Funnel is the only way in from outside.
+- Without `--tailscale`, the server listens on the whole network, and whoever is on the same Wi-Fi can open the game. With it, the server listens only on `127.0.0.1`, and the Funnel is the only way in from outside.
 - The WebSocket only accepts pages from the same address, messages of up to 4 KB, 80 connections, and bursts of 40 messages with 15 more per second. An unknown shape closes the connection.
 - Text files are compressed in memory when the server starts, because the bandwidth of the Funnel is limited.
 - When the page connects, the server tells it which build it serves. A page left open across an update reloads once.
 
-## Publishing
+## Opening the game
 
-`GamePublisher` knows nothing about Tailscale: it asks a `Tunnel` for obstacles, opens it, waits for the address and reopens it if it drops, up to 6 times. `FunnelTunnel` runs the `tailscale` command, reads its answers and picks a free port among 443, 8443 and 10000. It never resets the configuration, because other services may be published there.
+`src/main/play.ts` builds the screens if they are out of date and opens the game. `src/main/server.ts` only opens it, and is what the Docker image runs. The way in is a door, chosen in `src/main/doors.ts`, and the `Invite` tells the board and the phones which address to show.
+
+- **Same Wi-Fi**: `NetworkInviteLocator` looks for the address of this computer. It is the one of the network card that leads to the internet, and the cards of containers, virtual machines and VPNs do not count. From inside a container or a virtual machine, the right address cannot be seen. The game then learns it from the first visit, because every connection says which address was typed.
+- **Public link**: `GamePublisher` knows nothing about Tailscale. It asks a `Tunnel` for obstacles, opens it, waits for the address and reopens it if it drops, up to 6 times. `FunnelTunnel` runs the `tailscale` command, reads its answers and picks a free port among 443, 8443 and 10000. It never resets the configuration, because other services may be published there.
+- **Public link in Docker**: `SelfContainedTunnel` starts a Tailscale of its own, which needs no administrator, shows the link to log in and hands over to `FunnelTunnel`.
+
+## The Docker image
+
+- The first stage builds the screens. The last one only receives files and runs nothing, so any computer can build the image for ARM too.
+- `.dockerignore` lists what may go in, not what has to stay out. A saved match, which holds the tokens of the seats, never ends up in an image.
+- The server does not run as root. `/data` holds the saved match and the login to Tailscale.
+- `/war/licenses` has the licenses of what goes along: the packages on the screens, the font and the Tailscale client.
 
 ## The screens
 
@@ -177,7 +189,7 @@ npm test
 
 - **Domain**: each rule, on small matches with loaded dice.
 - **Application**: the room, with time moved by hand, and whole matches between computers of every level. After every order they check that no card was lost or repeated, that every territory has an owner and an army, and that the turn belongs to someone still in the match. Another test makes sure that each level still beats the one below.
-- **Infrastructure and main**: the real server, with real sockets and files.
+- **Infrastructure and main**: the real server, with real sockets and files, and a stand-in for the `tailscale` command.
 - **Presentation**: the texts in both languages and the phone session, without a browser.
 - **Architecture**: the rules in this document.
 
@@ -192,4 +204,5 @@ npm test
 | Change a border | `src/domain/board/connections.ts`, and then `npm run world` |
 | Change the pace | `src/application/pacing/scene-timing.ts` and, among computers, `scene-pace.ts` |
 | Change how the computer plays | `src/application/computer/temperament.ts` for the levels, `appraisal.ts` for what it values |
-| Use another tunnel | A class that implements `Tunnel`, chosen in `src/main/play.ts` |
+| Use another tunnel | A class that implements `Tunnel`, chosen in `src/main/doors.ts` |
+| Add an option to the command | `src/main/command-options.ts`, what it changes in `settings.ts` and its line in the `usage` of each language |

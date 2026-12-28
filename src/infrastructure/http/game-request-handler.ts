@@ -9,12 +9,12 @@ const ONE_YEAR_CACHE = 'public, max-age=31536000, immutable';
 
 export interface GameRequestHandlerOptions {
   readonly site: StaticSite;
-  readonly inviteAddress: () => string;
+  readonly inviteAddress: () => string | null;
 }
 
 export class GameRequestHandler {
   private readonly site: StaticSite;
-  private readonly inviteAddress: () => string;
+  private readonly inviteAddress: () => string | null;
 
   constructor({ site, inviteAddress }: GameRequestHandlerOptions) {
     this.site = site;
@@ -41,7 +41,9 @@ export class GameRequestHandler {
   }
 
   private async sendInviteCode(response: ServerResponse): Promise<void> {
-    const drawing = await drawQrCode(this.inviteAddress(), { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
+    const address = this.inviteAddress();
+    if (!address) return this.sendMissing(response);
+    const drawing = await drawQrCode(address, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
     response.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' }).end(drawing);
   }
 

@@ -1,3 +1,4 @@
+import type { Invite } from '#application/contracts/invite.ts';
 import type { SeatView } from '#application/contracts/room-view.ts';
 import { messages } from '../../../shared/i18n/i18n.ts';
 import type { ServerClock } from '../../../shared/network/server-clock.ts';
@@ -9,7 +10,7 @@ import './next-room.css';
 
 export interface NextRoomProps {
   readonly seats: readonly SeatView[];
-  readonly invite: string | null;
+  readonly invite: Invite;
   readonly opensAt: number;
   readonly clock: ServerClock;
 }
@@ -19,7 +20,7 @@ export function NextRoom({ seats, invite, opensAt, clock }: NextRoomProps) {
   const { nextRoom } = ceremony;
   return (
     <footer class="glass">
-      <InviteCode address={invite} />
+      {invite.address && <InviteCode address={invite.address} />}
       <div class="next-room">
         <p class="deadline">
           {nextRoom.opensIn}{' '}

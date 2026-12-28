@@ -17,8 +17,13 @@ export const lobby: LobbyMessages = {
 export const boardLobby: BoardLobbyMessages = {
   firstIsHost: 'Whoever joins first is the host.',
   hostCanStart: (host) => `${host} can start the match from the phone now.`,
-  howToJoin: 'Point your camera and join from your phone',
+  pointTheCamera: 'Point your camera and join from your phone',
   codeFor: (address) => `QR code to ${address}`,
+  sameNetwork: 'The phone has to be on the same Wi-Fi as this computer.',
+  joinByPhone: 'Join from your phone',
+  openByAddress: (port) =>
+    `To see the QR code, open this board by the IP of the computer, as in 192.168.0.10:${port}/board.`,
+  addressForPhones: 'Phones on the same Wi-Fi use the same address, without /board.',
   publicLinkOff: 'The public link is off: for now, only this computer can open the game.',
 };
 

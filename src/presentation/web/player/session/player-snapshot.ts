@@ -1,10 +1,11 @@
+import type { Invite } from '#application/contracts/invite.ts';
 import type { RoomView, SelfView } from '#application/contracts/room-view.ts';
 import type { StateMessage } from '#application/contracts/server-message.ts';
 
 export interface PlayerSnapshot {
   readonly room: RoomView;
   readonly self: SelfView;
-  readonly invite: string | null;
+  readonly invite: Invite;
 }
 
 const OUTSIDER: SelfView = { player: null, isHost: false, hasNextSeat: false, secrets: null };

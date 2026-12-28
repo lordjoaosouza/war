@@ -3,22 +3,19 @@ import { withoutProtocol } from '../../../shared/ui/without-protocol.ts';
 import './invite-code.css';
 
 export interface InviteCodeProps {
-  readonly address: string | null;
+  readonly address: string;
 }
 
 export function InviteCode({ address }: InviteCodeProps) {
-  const { boardLobby } = messages.value;
-  const target = address ?? location.origin;
   return (
     <div class="invite">
       <img
-        key={target}
+        key={address}
         class="qr-code"
-        src={`/invite.svg?${encodeURIComponent(target)}`}
-        alt={boardLobby.codeFor(target)}
+        src={`/invite.svg?${encodeURIComponent(address)}`}
+        alt={messages.value.boardLobby.codeFor(address)}
       />
-      <p class="address">{withoutProtocol(target)}</p>
-      {!address && <p class="link-off">{boardLobby.publicLinkOff}</p>}
+      <p class="address">{withoutProtocol(address)}</p>
     </div>
   );
 }

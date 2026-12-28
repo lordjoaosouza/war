@@ -20,8 +20,7 @@ beforeEach(() => mock.timers.enable({ apis: ['setTimeout'] }));
 afterEach(() => mock.timers.reset());
 
 function messageAt(match: Match, round: number, events: readonly RoomEvent[], pace = 1): StateMessage {
-  const { room, self } = snapshotFor({ ...match, round });
-  return { type: 'state', now: 0, room, self, events, pace, invite: null };
+  return { type: 'state', now: 0, events, pace, ...snapshotFor({ ...match, round }) };
 }
 
 function playbackFixture(report: (event: RoomEvent) => void = () => {}) {

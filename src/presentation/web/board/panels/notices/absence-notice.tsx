@@ -16,7 +16,7 @@ export function AbsenceNotice({ view, clock }: AbsenceNoticeProps) {
   const absent = view.players.value.find(({ id }) => id === absence?.player);
   if (!absence || !absent || view.stage.value !== 'match') return null;
   const { absence: texts } = messages.value.board;
-  const invite = view.invite.value;
+  const { address } = view.invite.value;
   return (
     <p key={absent.id} class="paper top-notice">
       <strong>
@@ -27,7 +27,7 @@ export function AbsenceNotice({ view, clock }: AbsenceNoticeProps) {
       <b>
         <Countdown until={absence.passesAt} clock={clock} />
       </b>
-      {invite && <span>{texts.returnAt(withoutProtocol(invite))}</span>}
+      {address && <span>{texts.returnAt(withoutProtocol(address))}</span>}
     </p>
   );
 }

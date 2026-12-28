@@ -17,8 +17,13 @@ export const lobby: LobbyMessages = {
 export const boardLobby: BoardLobbyMessages = {
   firstIsHost: 'Quem entrar primeiro manda na sala.',
   hostCanStart: (host) => `${host} já pode iniciar a partida pelo celular.`,
-  howToJoin: 'Aponte a câmera e entre pelo celular',
+  pointTheCamera: 'Aponte a câmera e entre pelo celular',
   codeFor: (address) => `QR code para ${address}`,
+  sameNetwork: 'O celular precisa estar no mesmo Wi-Fi deste computador.',
+  joinByPhone: 'Entre pelo celular',
+  openByAddress: (port) =>
+    `Para o QR code aparecer, abra este tabuleiro pelo IP do computador, como em 192.168.0.10:${port}/board.`,
+  addressForPhones: 'Os celulares, no mesmo Wi-Fi, usam o mesmo endereço, sem /board.',
   publicLinkOff: 'O link público está desligado: por enquanto, só este computador abre o jogo.',
 };
 

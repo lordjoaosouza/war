@@ -1,4 +1,5 @@
 import type { ClientMessage, HelloMessage } from '../contracts/client-message.ts';
+import { isSameInvite, type Invite } from '../contracts/invite.ts';
 import type { ClientConnection } from '../ports/client-connection.ts';
 import type { Clock } from '../ports/clock.ts';
 import type { RoomRepository } from '../ports/room-repository.ts';
@@ -19,12 +20,12 @@ export class Room {
     this.director = new StageDirector(services, this.audience, repository);
   }
 
-  get invite(): string | null {
+  get invite(): Invite {
     return this.audience.invite;
   }
 
-  updateInvite(invite: string | null): void {
-    if (invite === this.audience.invite) return;
+  updateInvite(invite: Invite): void {
+    if (isSameInvite(invite, this.audience.invite)) return;
     this.audience.invite = invite;
     this.director.broadcast();
   }

@@ -32,8 +32,9 @@ export class GamePublisher {
   }
 
   async publish(): Promise<void> {
-    const currentAddress = await this.invites.check();
-    if (currentAddress) return this.reporter.published(currentAddress);
+    const currentInvite = await this.invites.check();
+    if (currentInvite.address) return this.reporter.opened(currentInvite);
+    this.reporter.connecting();
     const obstacle = await this.tunnel.findObstacle();
     if (obstacle) return this.reporter.blocked(obstacle);
     this.openTunnel();
@@ -54,10 +55,10 @@ export class GamePublisher {
 
   private async announceAddress(): Promise<void> {
     while (!this.isStopped && this.connection?.isRunning) {
-      const address = await this.invites.check();
-      if (address) {
+      const invite = await this.invites.check();
+      if (invite.address) {
         this.wasPublished = true;
-        return this.reporter.published(address);
+        return this.reporter.opened(invite);
       }
       await this.wait(ADDRESS_CHECK_INTERVAL_MS);
     }

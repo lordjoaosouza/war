@@ -84,7 +84,7 @@ function SeatedLobby({ room, own }: SeatedLobbyProps) {
       <section class="glass block">
         <PeopleList seats={room.seats} selfId={own.id} />
         {own.isHost && <StartButton {...room} />}
-        <InviteButton address={snapshot.value?.invite ?? null} />
+        <InviteButton address={snapshot.value?.invite.address ?? null} />
       </section>
       {own.isHost && <ComputerOpponents room={room} />}
       <section class="glass block">

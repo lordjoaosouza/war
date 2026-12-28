@@ -1,5 +1,6 @@
 import { signal } from '@preact/signals';
 import type { CeremonyView } from '#application/contracts/ceremony-view.ts';
+import { NO_INVITE, type Invite } from '#application/contracts/invite.ts';
 import type { PlayerView } from '#application/contracts/match-view.ts';
 import type { RoomStageName, RoomView } from '#application/contracts/room-view.ts';
 import type { ArmyColor } from '#domain/army/army-color.ts';
@@ -80,7 +81,7 @@ export interface Trade {
 export class BoardView {
   readonly stage = signal<RoomStageName | null>(null);
   readonly room = signal<RoomView | null>(null);
-  readonly invite = signal<string | null>(null);
+  readonly invite = signal<Invite>(NO_INVITE);
   readonly players = signal<readonly PlayerView[]>([]);
   readonly turn = signal<TurnInProgress | null>(null);
   readonly round = signal(0);

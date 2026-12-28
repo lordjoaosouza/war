@@ -1,21 +1,23 @@
 import type { TunnelFailure, TunnelObstacle } from '#application/ports/tunnel.ts';
 
-export interface GameAddresses {
-  readonly players: string;
-  readonly board: string;
+export interface GameOnThisComputer {
+  readonly address: string;
+  readonly port: number;
 }
 
 export interface CliMessages {
+  readonly usage: string;
+  unknownOptions(options: readonly string[]): string;
   readonly buildingScreens: string;
   readonly shuttingDown: string;
   serverReady(address: string): string;
   matchResumed(round: number): string;
   portInUse(port: number, alternative: number): string;
-  localAddresses(addresses: GameAddresses): string;
-  publicAddresses(addresses: GameAddresses, localBoard: string): string;
-  noPublicLink(command: string): string;
-  publicLink(address: string): string;
+  openToNetwork(address: string | null, game: GameOnThisComputer): string;
+  openToInternet(address: string, game: GameOnThisComputer): string;
+  readonly tunnelConnecting: string;
   tunnelObstacle(obstacle: TunnelObstacle): string;
+  tunnelLogin(link: string): string;
   tunnelAuthorization(link: string): string;
   tunnelFailure(failure: TunnelFailure): string;
   readonly tunnelReopening: string;

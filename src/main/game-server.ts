@@ -1,7 +1,6 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { InviteWatch } from '#application/hosting/invite-watch.ts';
-import type { InviteLocator } from '#application/ports/invite-locator.ts';
+import type { InviteWatch } from '#application/hosting/invite-watch.ts';
 import type { RoomRepository } from '#application/ports/room-repository.ts';
 import { Room } from '#application/room/room.ts';
 import { GameRequestHandler } from '#infrastructure/http/game-request-handler.ts';
@@ -11,11 +10,10 @@ import { secureIdentities } from '#infrastructure/system/secure-identities.ts';
 import { secureRandom } from '#infrastructure/system/secure-random.ts';
 import { systemClock } from '#infrastructure/system/system-clock.ts';
 import { systemScheduler } from '#infrastructure/system/system-scheduler.ts';
-import { FunnelInviteLocator } from '#infrastructure/tailscale/funnel-invite-locator.ts';
 import { RoomGateway } from '#infrastructure/websocket/room-gateway.ts';
+import { inviteServiceFor } from './invite-service.ts';
 import type { GameServerSettings } from './settings.ts';
 
-const LOCAL_ONLY = '127.0.0.1';
 const REVIEW_INTERVAL_MS = 1000;
 const INVITE_CHECK_INTERVAL_MS = 15_000;
 const CLOSING_GRACE_MS = 300;
@@ -40,9 +38,6 @@ const startingFresh = (repository: RoomRepository): RoomRepository => ({
   save: (snapshot) => repository.save(snapshot),
 });
 
-const inviteLocatorFor = ({ publicAddress, port }: GameServerSettings): InviteLocator =>
-  publicAddress ? { locate: async () => publicAddress } : new FunnelInviteLocator(port);
-
 function reviewRoom(room: Room): void {
   try {
     room.review();
@@ -53,10 +48,10 @@ function reviewRoom(room: Room): void {
 
 const portOf = (server: Server): number => (server.address() as AddressInfo).port;
 
-const listen = (server: Server, port: number): Promise<void> =>
+const listen = (server: Server, { port, host }: GameServerSettings): Promise<void> =>
   new Promise((resolve, reject) => {
     server.once('error', reject);
-    server.listen(port, LOCAL_ONLY, resolve);
+    server.listen(port, host, resolve);
   });
 
 const closeGracefully = (server: Server, gateway: RoomGateway): Promise<void> =>
@@ -73,21 +68,21 @@ export async function startGameServer(settings: GameServerSettings): Promise<Gam
   const site = new StaticSite(settings.screensDirectory);
   const repository = new FileRoomRepository(settings.roomFile);
   const room = new Room(services, settings.startsFresh ? startingFresh(repository) : repository);
-  const invites = new InviteWatch(inviteLocatorFor(settings), room);
-  const localAddress = (): string => `http://localhost:${portOf(server)}`;
-  const requests = new GameRequestHandler({ site, inviteAddress: () => room.invite ?? localAddress() });
+  const requests = new GameRequestHandler({ site, inviteAddress: () => room.invite.address });
   const server = createServer(requests.listener);
-  const gateway = new RoomGateway({ room, clock: systemClock, edition: site.edition });
+  await listen(server, settings);
+  const port = portOf(server);
+  const { invites, onVisit } = inviteServiceFor(settings, port, room);
+  const gateway = new RoomGateway({ room, clock: systemClock, edition: site.edition, onVisit });
   gateway.attachTo(server);
   await invites.check();
-  await listen(server, settings.port);
   const timers = [
     setInterval(() => reviewRoom(room), REVIEW_INTERVAL_MS),
     setInterval(() => void invites.check(), INVITE_CHECK_INTERVAL_MS),
   ];
   return {
-    address: localAddress(),
-    port: portOf(server),
+    address: `http://localhost:${port}`,
+    port,
     room,
     invites,
     async close() {

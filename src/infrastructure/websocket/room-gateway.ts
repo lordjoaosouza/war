@@ -25,12 +25,14 @@ export interface RoomGatewayOptions {
   readonly room: Room;
   readonly clock: Clock;
   readonly edition: string | null;
+  readonly onVisit: (host: string | undefined) => void;
 }
 
 export class RoomGateway {
   private readonly room: Room;
   private readonly clock: Clock;
   private readonly edition: string | null;
+  private readonly onVisit: (host: string | undefined) => void;
   private readonly sockets = new WebSocketServer({
     noServer: true,
     maxPayload: MAXIMUM_MESSAGE_BYTES,
@@ -38,10 +40,11 @@ export class RoomGateway {
   });
   private readonly heartbeat = new Heartbeat(this.sockets.clients);
 
-  constructor({ room, clock, edition }: RoomGatewayOptions) {
+  constructor({ room, clock, edition, onVisit }: RoomGatewayOptions) {
     this.room = room;
     this.clock = clock;
     this.edition = edition;
+    this.onVisit = onVisit;
   }
 
   attachTo(server: Server): void {
@@ -59,8 +62,9 @@ export class RoomGateway {
 
   private upgrade(request: IncomingMessage, stream: Duplex, head: Buffer): void {
     const isFull = this.sockets.clients.size >= MAXIMUM_CONNECTIONS;
-    const isWelcome = request.url === SOCKET_PATH && isSameSite(request, this.room.invite) && !isFull;
+    const isWelcome = request.url === SOCKET_PATH && isSameSite(request, this.room.invite.address) && !isFull;
     if (!isWelcome) return void stream.destroy();
+    this.onVisit(request.headers.host);
     this.sockets.handleUpgrade(request, stream, head, (socket) => this.accept(socket));
   }
 

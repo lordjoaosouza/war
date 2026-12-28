@@ -19,8 +19,7 @@
   border-radius: 1.1rem;
 }
 
-.ceremony footer .address,
-.ceremony footer .link-off {
+.ceremony footer .address {
   display: none;
 }
 
@@ -29,6 +28,10 @@
   max-width: 38rem;
   color: var(--light-soft);
   font-size: var(--size-4);
+}
+
+.next-room:first-child {
+  padding-left: 1.3rem;
 }
 
 .next-room .deadline {

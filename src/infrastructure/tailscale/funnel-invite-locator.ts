@@ -1,3 +1,4 @@
+import { NO_INVITE, type Invite } from '#application/contracts/invite.ts';
 import type { InviteLocator } from '#application/ports/invite-locator.ts';
 import { findPublicAddress, readServeConfig } from './serve-config.ts';
 
@@ -8,7 +9,8 @@ export class FunnelInviteLocator implements InviteLocator {
     this.port = port;
   }
 
-  async locate(): Promise<string | null> {
-    return findPublicAddress(await readServeConfig(), this.port);
+  async locate(): Promise<Invite> {
+    const address = findPublicAddress(await readServeConfig(), this.port);
+    return address ? { reach: 'internet', address } : NO_INVITE;
   }
 }

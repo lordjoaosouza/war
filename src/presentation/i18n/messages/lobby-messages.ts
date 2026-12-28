@@ -8,8 +8,12 @@ export interface LobbyMessages {
 export interface BoardLobbyMessages {
   readonly firstIsHost: string;
   hostCanStart(host: string): string;
-  readonly howToJoin: string;
+  readonly pointTheCamera: string;
   codeFor(address: string): string;
+  readonly sameNetwork: string;
+  readonly joinByPhone: string;
+  openByAddress(port: string): string;
+  readonly addressForPhones: string;
   readonly publicLinkOff: string;
 }
 

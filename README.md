@@ -8,7 +8,40 @@ The name, the rules and the division of the territories are War's. The drawing o
 
 ## Play
 
-You need [Node.js](https://nodejs.org) 22.18 or newer and [Tailscale](https://tailscale.com), which opens the link for the phones. The first time:
+With [Docker](https://docs.docker.com/get-started/get-docker/), one command is all it takes. There is nothing else to install or download:
+
+```bash
+docker run --rm -p 4200:4200 lordjoaosouza/war
+```
+
+1. On the computer, open the board by the computer's IP, as in `http://192.168.0.10:4200/board`. To see the IP, run `hostname -I` on Linux (it is the first one), `ipconfig getifaddr en0` on a Mac or `ipconfig` on Windows.
+2. On the phones, on the same Wi-Fi, point the camera at the QR code on the board.
+3. Whoever joins first starts the match.
+
+Keep the terminal open. `Ctrl+C` ends the game. Some things you can add before the name of the image:
+
+| Add | What it does |
+| --- | --- |
+| `-v war:/data` | Saves the match. Run the command again within 12 hours and it goes on from where it stopped |
+| `-e WAR_LOCALE=pt` | Shows the terminal in Portuguese. The screens follow the language of each browser |
+| `-e PORT=4300 -p 4300:4300` | Uses another port, in place of `-p 4200:4200` |
+| `--network host` | On Linux, in place of `-p 4200:4200`: the game finds the IP by itself |
+
+`docker pull lordjoaosouza/war` brings the newest version.
+
+### With people far away
+
+[Tailscale](https://tailscale.com) gives the game a public link that opens on any phone, on any network. It comes inside the image, and only you need an account:
+
+```bash
+docker run --rm -it -p 4200:4200 -v war:/data lordjoaosouza/war --tailscale
+```
+
+The first time, the terminal shows a link for you to log in. `-v war:/data` remembers the login for the next times.
+
+### With Node.js
+
+Without Docker, or to change the game, you need this repository and [Node.js](https://nodejs.org) 22.18 or newer. The first time:
 
 ```bash
 npm install
@@ -20,14 +53,13 @@ Every time you play:
 npm run play
 ```
 
-The command builds the screens, starts the game and shows the addresses:
+The command builds the screens, finds the IP of the computer and shows the addresses. The QR code is on `http://localhost:4200/board` from the start, for the phones on the same Wi-Fi. The match is always saved.
 
-| Screen | Address |
-| --- | --- |
-| Players | `https://your-computer.your-network.ts.net`, the same for everyone. Its QR code is on the board |
-| Board | `http://localhost:4200/board` on this computer. From anywhere else, the players' link with `/board` at the end |
+For people far away, with Tailscale installed on the computer:
 
-Keep the terminal open. `Ctrl+C` ends the game and closes the link. The match is saved: run the command again within 12 hours and it goes on from where it stopped.
+```bash
+npm run play -- --tailscale
+```
 
 ## The board
 
@@ -138,9 +170,17 @@ Open `http://localhost:4200/board` in full screen (the `F` key) and capture the 
 
 Each screen opens in the language of its browser and has a button to change it. Adding `?lang=en` or `?lang=pt` to the address also works, which helps in OBS. The terminal follows the language of the system.
 
+## Same Wi-Fi
+
+| What happens | What to do |
+| --- | --- |
+| The phone does not open the address | With Node.js or `--network host`, the firewall may be closed. On Ubuntu, `sudo ufw allow 4200/tcp` opens it. On Windows, let the game through when the system asks |
+| It still does not open | Check that both are on the same network. Guest networks usually keep the devices apart |
+| The phone's screen turns off during the match | Browsers only keep the screen on for `https` addresses. Raise the time in the phone's settings, or play with `--tailscale` |
+
 ## Public link
 
-`npm run play` opens and closes the Tailscale Funnel by itself. It leaves the other services published on this computer alone: if port 443 is taken, it uses 8443 or 10000.
+`--tailscale` opens a [Funnel](https://tailscale.com/kb/1223/funnel) and closes it when the game ends. On your computer, it leaves the other services you publish alone: if port 443 is taken, it uses 8443 or 10000. In Docker, the game shows up in your Tailscale network as a machine called `war`.
 
 | Message | What to do |
 | --- | --- |
@@ -148,21 +188,25 @@ Each screen opens in the language of its browser and has a button to change it. 
 | "Tailscale only lets the administrator open the Funnel" | Run `sudo tailscale set --operator=$USER` once |
 | The link does not open on the phone | The first time, the address can take up to 10 minutes to work on the internet |
 
-Anyone with the link can join the room. If someone you don't know shows up, close it with `Ctrl+C` and open it again with `--new` when you want to play.
+Anyone with the address can join the room. If someone you don't know shows up, close it with `Ctrl+C` and open it again with `--new` when you want to play.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm run play` | Opens the game with a public link |
+| `npm run play` | Opens the game for the same Wi-Fi. `npm run play --local` does the same |
+| `npm run play -- --tailscale` | Opens the game with a public link. Up to npm 11, `npm run play --tailscale` works too |
 | `npm run play -- --new` | Discards the saved match and opens an empty room |
-| `npm run play -- --local` | Only on this computer, without a public link |
 | `npm run simulate -- 4 hard` | Four bots play by themselves, to see the board working. The level can also be `easy` or `medium` |
 | `npm test` | Checks the rules, the room, the server and whole matches between computers |
 | `npm run typecheck` | Checks the types |
 | `npm run guide` | Opens the colors and the pieces of the interface in the browser |
 | `npm run world` | Redraws the map: coastline, territories, relief and sea floor |
 | `npm run logo` | Redraws the logo and the icons |
+| `npm run image` | Builds the Docker image on this computer |
+| `npm run image:publish` | Builds the image for Intel and ARM and sends it to Docker Hub |
+
+The options, such as `--new`, also go at the end of the Docker command.
 
 The bots join as phones do, and need the game open in another terminal window.
 
@@ -170,8 +214,11 @@ The bots join as phones do, and need the game open in another terminal window.
 | --- | --- |
 | `PORT` | The port of the game, which is 4200 |
 | `WAR_LOCALE` | The language of the terminal: `en` or `pt` |
-| `WAR_PUBLIC_URL` | An address of your own for the players, instead of the Funnel |
+| `WAR_PUBLIC_URL` | The address on the QR code, when the game should not look for it: one of your own, or the IP, as in `http://192.168.0.10:4200` |
+| `WAR_HOST` | Who reaches the server: `0.0.0.0` is the whole network, and `127.0.0.1` is only this computer |
 | `WAR_DATA_FILE` | Where the match is saved, which is `data/room.json` |
+
+With Docker, each variable goes after an `-e`.
 
 ## Inside
 
@@ -179,7 +226,7 @@ The bots join as phones do, and need the game open in another terminal window.
 | --- | --- |
 | `src/domain` | The rules of War: map, cards, objectives and turns. It depends on nothing |
 | `src/application` | The room, the messages, the pace of the scenes and the computer player |
-| `src/infrastructure` | HTTP, WebSocket, files and Tailscale |
+| `src/infrastructure` | HTTP, WebSocket, files, network and Tailscale |
 | `src/presentation` | The texts in both languages, the terminal and the screens |
 | `src/main` | Puts the pieces together and starts the game |
 | `tools` | Draws the map and the logo |

@@ -1,4 +1,4 @@
-export type TunnelObstacle = 'notInstalled' | 'disconnected' | 'noFreePort';
+export type TunnelObstacle = 'notInstalled' | 'disconnected' | 'loginFailed' | 'noFreePort';
 
 export interface TunnelFailure {
   readonly kind: 'permissionDenied' | 'httpsDisabled' | 'unknown';

@@ -1,0 +1,34 @@
+.join-card {
+  position: absolute;
+  right: 2.4rem;
+  bottom: 2.4rem;
+  width: 31rem;
+  padding: 2.1rem;
+  border-radius: 2.6rem;
+}
+
+.join-card h2 {
+  font-size: 2rem;
+  font-weight: var(--weight-title);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.join-card .invite {
+  margin-top: 1.4rem;
+}
+
+.join-card > p {
+  margin-top: 1.1rem;
+  color: var(--light-soft);
+  font-size: var(--size-4);
+  font-weight: var(--weight-support);
+  line-height: 1.3;
+}
+
+.join-card > .paper {
+  padding: 1rem 1.3rem 1.1rem;
+  border-radius: 1.2rem;
+  color: var(--night);
+}

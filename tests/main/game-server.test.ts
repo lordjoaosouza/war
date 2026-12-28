@@ -23,6 +23,8 @@ async function serve(
   hasScreens = true,
 ): Promise<GameServer> {
   const server = await startGameServer({
+    access: 'local',
+    host: '127.0.0.1',
     port: 0,
     screensDirectory: hasScreens ? buildFakeScreens(directory) : join(directory, 'missing'),
     roomFile: join(directory, 'data/room.json'),
@@ -71,7 +73,7 @@ test('a phone joins by the socket and returns to its seat after a restart', asyn
   phone.send({ type: 'join', name: 'André' });
   const { token } = await phone.next('token');
   const joined = await phone.next('state', ({ self }) => self !== null);
-  assert.equal(joined.invite, PUBLIC_ADDRESS);
+  assert.deepEqual(joined.invite, { reach: 'internet', address: PUBLIC_ADDRESS });
   phone.close();
   await server.close();
 
@@ -85,8 +87,8 @@ test('a phone joins by the socket and returns to its seat after a restart', asyn
 
 test('sockets from other sites are refused, and unreadable messages close them', async (context) => {
   const { port } = await serve(context);
-  assert.match(await new SocketClient(port, 'https://elsewhere.example').refused(), /hang up/);
-  const intruder = await new SocketClient(port, PUBLIC_ADDRESS).opened();
+  assert.match(await new SocketClient(port, { origin: 'https://elsewhere.example' }).refused(), /hang up/);
+  const intruder = await new SocketClient(port, { origin: PUBLIC_ADDRESS }).opened();
   intruder.send('{"type":"unknown"}');
   assert.equal(await intruder.closed(), 1007);
 });
