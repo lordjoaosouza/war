@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.62rem;
-  height: 19.3rem;
-  padding: 1rem 1rem 0.7rem;
+  height: 19.9rem;
+  padding: var(--inset);
   overflow-y: auto;
   scrollbar-width: none;
 }
@@ -41,13 +41,15 @@
 @media (max-height: 719px) {
   .panel {
     height: 16.6rem;
-    gap: 0.5rem;
-    padding-block: 0.85rem 0.6rem;
+    gap: var(--gap);
+    padding-block: 0.85rem;
   }
 }
 
 @media (orientation: landscape) and (max-height: 520px) {
   .panel {
     height: auto;
+    gap: 0.42rem;
+    padding-block: 0.75rem;
   }
 }

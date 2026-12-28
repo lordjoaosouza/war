@@ -1,5 +1,14 @@
-.buttons {
+.guide > .buttons {
   grid-column: 1 / -1;
+  gap: 1.3rem 0;
+  padding-inline: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.buttons h2,
+.buttons ul {
+  padding-inline: var(--inset);
 }
 
 .buttons ul {

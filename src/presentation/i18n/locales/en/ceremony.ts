@@ -33,14 +33,13 @@ export const ceremony: CeremonyMessages = {
   you: 'You',
   howItEnded: 'How it ended',
   awards,
-  nextRoom: {
-    opensIn: 'New room in',
-    alreadyIn: 'Already in the next one:',
+  nextMatch: {
+    startsIn: 'Next match in',
+    alreadyIn: 'Already in:',
     firstIsHost: 'The first to join is the host of the next match.',
+    join: 'Join the next match',
+    youAreHost: 'You joined first: you are the host of the next match.',
+    waitForHost: (host) => `You are in. ${host} is the host of the next match.`,
+    hostAlreadyIn: (host) => `${host} is already in and is the host of the next match.`,
   },
-  nextMatchIn: 'Next match in',
-  joinNextMatch: 'Join the next match',
-  youHostNext: 'You joined first: you start the next match.',
-  nextHost: (host) => `You are in. ${host} is the host of the next room.`,
-  hostAlreadyIn: (host) => `${host} is already in and is the host of the next room.`,
 };

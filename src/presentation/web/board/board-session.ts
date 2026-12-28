@@ -10,7 +10,7 @@ import { Director } from './direction/director.ts';
 import { setStage } from './direction/stage.ts';
 import type { BoardView } from './view/board-view.ts';
 
-const SCOREBOARD_HEIGHT_REM = 5.4;
+const SCOREBOARD_COVER_REM = 5.7;
 const LONGEST_CONTEXT_LOSS_MS = 6000;
 
 export interface BoardCanvases {
@@ -33,7 +33,7 @@ function reloadWhenContextIsLost(canvas: HTMLCanvasElement): void {
 }
 
 function keepScoreboardClear(world: WorldScene): () => void {
-  const cover = (): void => world.cover({ top: SCOREBOARD_HEIGHT_REM * rootFontSize(), right: 0, bottom: 0 });
+  const cover = (): void => world.cover({ top: SCOREBOARD_COVER_REM * rootFontSize(), right: 0, bottom: 0 });
   cover();
   window.addEventListener('resize', cover);
   return () => window.removeEventListener('resize', cover);

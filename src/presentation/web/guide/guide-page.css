@@ -8,6 +8,8 @@ body {
 }
 
 .guide {
+  --inset: 2rem;
+
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 1.2rem;
@@ -29,13 +31,12 @@ body {
   display: grid;
   align-content: start;
   gap: 1.3rem;
-  padding: 1.8rem 2rem 2rem;
-  border-radius: var(--corner-3);
+  padding: 1.8rem var(--inset) var(--inset);
 }
 
 .guide > header {
   grid-column: 1 / span 5;
-  padding: 0 1rem 0 0.6rem;
+  padding: 0 1rem 0 var(--inset);
 }
 
 .guide > header p {

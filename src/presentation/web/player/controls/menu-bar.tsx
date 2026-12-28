@@ -1,7 +1,7 @@
 import { messages } from '../../shared/i18n/i18n.ts';
 import { LanguageToggle } from '../../shared/i18n/language-toggle.tsx';
+import { ButtonBar } from '../../shared/ui/button-bar.tsx';
 import { useSession } from '../session/session-context.ts';
-import { ButtonBar } from './button-bar.tsx';
 
 export interface MenuBarProps {
   readonly class?: string;

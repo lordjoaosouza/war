@@ -4,7 +4,7 @@
   grid-area: 2 / 1;
   display: grid;
   align-items: center;
-  padding: 0 1.4rem;
+  padding: 0 var(--inset);
   pointer-events: none;
 }
 

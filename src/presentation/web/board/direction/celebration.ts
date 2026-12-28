@@ -2,7 +2,7 @@ import type { PlayerView } from '#application/contracts/match-view.ts';
 import type { TerritoryId } from '#domain/board/territories.ts';
 import { ARMY_PALETTE } from '../../shared/theme/army-palette.ts';
 import type { WorldScene } from '../../world/world-scene.ts';
-import type { SoundBoard } from '../audio/sound-board.ts';
+import type { Soundtrack } from '../audio/music/soundtrack.ts';
 
 const WAVE_MS = 2400;
 const WAVE_HEIGHT = 1.7;
@@ -11,12 +11,12 @@ const WHITE = '#FFFFFF';
 
 export class Celebration {
   private readonly world: WorldScene;
-  private readonly sounds: SoundBoard;
+  private readonly music: Soundtrack;
   private party: symbol | null = null;
 
-  constructor(world: WorldScene, sounds: SoundBoard) {
+  constructor(world: WorldScene, music: Soundtrack) {
     this.world = world;
-    this.sounds = sounds;
+    this.music = music;
   }
 
   get isRunning(): boolean {
@@ -26,7 +26,7 @@ export class Celebration {
   start({ color }: PlayerView, territories: readonly TerritoryId[]): void {
     const { paint } = ARMY_PALETTE[color];
     this.world.startConfetti([paint, paint, paint, WHITE, WHITE]);
-    this.sounds.startVictoryMusic();
+    this.music.play('triumph');
     this.party = Symbol('party');
     void this.waveWhile(this.party, territories);
   }
@@ -35,7 +35,7 @@ export class Celebration {
     if (!this.isRunning) return;
     this.party = null;
     this.world.stopConfetti();
-    this.sounds.stopVictoryMusic();
+    this.music.stop();
   }
 
   private async waveWhile(party: symbol, territories: readonly TerritoryId[]): Promise<void> {

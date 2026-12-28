@@ -1,8 +1,12 @@
-.tabs {
-  padding: 0 0.6rem 0.6rem;
-}
-
 .tabs b {
   font-size: var(--size-3);
   font-weight: var(--weight-display);
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .tabs button {
+    min-height: 2.9rem;
+    padding-inline: 0.2rem;
+    font-size: var(--size-1);
+  }
 }

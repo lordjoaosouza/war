@@ -31,7 +31,7 @@ export const joinForm: JoinFormMessages = {
   yourName: 'Your name',
   armyColor: 'Color of your army',
   takenColor: (color, owner) => `${color}, already taken by ${owner}`,
-  roomFull: (maximum) => `The room is full: ${maximum} people at most. If someone leaves, the form comes back.`,
+  roomFull: (maximum) => `The room is full: ${maximum} players at most. If someone leaves, the form comes back.`,
 };
 
 export const playerLobby: PlayerLobbyMessages = {

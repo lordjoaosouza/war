@@ -13,20 +13,20 @@ export interface NextMatchProps {
 
 export function NextMatch({ seats, startsAt }: NextMatchProps) {
   const { connection, snapshot, table } = useSession();
-  const { ceremony } = messages.value;
+  const { nextMatch } = messages.value.ceremony;
   const { hasNextSeat, isHost } = snapshot.value!.self;
   const host = hostOf(seats);
   return (
     <section class="glass block">
       <h2>
-        {ceremony.nextMatchIn} <Countdown until={startsAt} clock={connection.clock} />
+        {nextMatch.startsIn} <Countdown until={startsAt} clock={connection.clock} />
       </h2>
       {hasNextSeat ? (
-        <p>{isHost || !host ? ceremony.youHostNext : ceremony.nextHost(host.name)}</p>
+        <p>{isHost || !host ? nextMatch.youAreHost : nextMatch.waitForHost(host.name)}</p>
       ) : (
         <>
-          <p>{host ? ceremony.hostAlreadyIn(host.name) : ceremony.nextRoom.firstIsHost}</p>
-          <JoinForm seats={seats} submitLabel={ceremony.joinNextMatch} previous={table.self} />
+          <p>{host ? nextMatch.hostAlreadyIn(host.name) : nextMatch.firstIsHost}</p>
+          <JoinForm seats={seats} submitLabel={nextMatch.join} previous={table.self} />
         </>
       )}
       {seats.length > 0 && <PeopleList seats={seats} />}

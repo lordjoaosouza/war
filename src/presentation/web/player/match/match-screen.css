@@ -1,12 +1,11 @@
 .game {
-  --gap: 0.6rem;
   position: fixed;
   inset: 0;
   display: grid;
   grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
-  gap: var(--gap);
+  gap: var(--gutter);
   height: 100dvh;
-  padding: calc(var(--gap) + env(safe-area-inset-top)) calc(var(--gap) + env(safe-area-inset-right)) calc(var(--gap) + env(safe-area-inset-bottom)) calc(var(--gap) + env(safe-area-inset-left));
+  padding: var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left);
   overflow: hidden;
 }
 
@@ -14,7 +13,7 @@
   position: relative;
   grid-area: 3 / 1;
   display: grid;
-  border-radius: 1.9rem;
+  overflow: hidden;
 }
 
 @media (min-width: 860px), (orientation: landscape) and (max-height: 520px) {
@@ -28,16 +27,19 @@
   }
 }
 
-@media (min-width: 860px) {
-  .game {
-    --gap: 1rem;
-  }
-}
-
 @media (orientation: landscape) and (max-height: 520px) {
+  .game {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
   .bottom {
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-area: 2 / 2 / -1;
+    grid-template-rows: minmax(0, 1fr);
     align-self: stretch;
     min-height: 0;
+  }
+
+  .game > .tabs {
+    grid-area: 3 / 1;
   }
 }

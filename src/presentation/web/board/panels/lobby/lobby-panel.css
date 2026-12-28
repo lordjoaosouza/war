@@ -1,4 +1,6 @@
 .lobby {
+  --join-card-width: 31rem;
+
   position: absolute;
   inset: 0;
   background: linear-gradient(100deg, rgb(3 20 36 / 0.5), transparent 46%);
@@ -6,8 +8,8 @@
 
 .lobby header {
   position: absolute;
-  top: 3rem;
-  left: 4.4rem;
+  top: calc(var(--gutter) + var(--inset));
+  left: calc(var(--gutter) + var(--inset));
 }
 
 .lobby h1 {
@@ -15,20 +17,20 @@
 }
 
 .lobby header p {
-  margin: 1.5rem 0 0 0.2rem;
+  margin-top: 1.5rem;
   font-size: 1.9rem;
   font-weight: var(--weight-support);
 }
 
 .seats {
   position: absolute;
-  bottom: 2.4rem;
-  left: 2.4rem;
-  right: 37rem;
+  bottom: var(--gutter);
+  left: var(--gutter);
+  right: calc(var(--join-card-width) + 2 * var(--gutter));
 }
 
 .seats .hint {
-  margin-left: 2rem;
+  margin-left: var(--inset);
   font-size: var(--size-5);
   font-weight: var(--weight-support);
   text-shadow: 0 0 1.2rem rgb(3 20 36 / 0.9);

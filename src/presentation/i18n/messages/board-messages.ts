@@ -60,9 +60,8 @@ export interface BoardAbsenceMessages {
 }
 
 export interface BoardSettingsMessages {
-  readonly clickForSound: string;
-  readonly soundOn: string;
-  readonly soundOff: string;
+  readonly turnSoundOn: string;
+  readonly turnSoundOff: string;
   readonly fullScreen: string;
   readonly exitFullScreen: string;
 }

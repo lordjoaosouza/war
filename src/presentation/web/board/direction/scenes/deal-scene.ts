@@ -14,6 +14,7 @@ export const dealScene: Scene<'territoriesDealt'> = async (stage, { deal }) => {
     await wait(SCENE_TIMING.dealPerCardMs);
   }
   announcer.silence();
+  sounds.music.play('order');
   await announcer.announce(
     {
       color: null,

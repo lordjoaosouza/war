@@ -43,7 +43,7 @@ export function setStage({ world, dice, sounds }: Equipment): Stage {
     landings: new BackgroundTasks(),
     announcer: new Announcer({ view, board, sounds, animator: world.animator }),
     battlefield: new Battlefield({ view, world, camera, movements }),
-    celebration: new Celebration(world, sounds),
+    celebration: new Celebration(world, sounds.music),
     wait: (durationMs) => world.animator.wait(durationMs),
   };
 }

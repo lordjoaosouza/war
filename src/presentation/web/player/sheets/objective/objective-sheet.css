@@ -3,8 +3,8 @@
   align-content: center;
   gap: 0.45rem;
   min-height: 10.5rem;
-  padding: 1.5rem 1.4rem 1.6rem;
-  border-radius: 1.4rem;
+  padding: var(--inset);
+  border-radius: var(--corner-control);
   line-height: 1.38;
   text-align: left;
 }

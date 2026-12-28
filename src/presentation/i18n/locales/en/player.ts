@@ -60,15 +60,16 @@ export const player: PlayerMessages = {
       `Three equal symbols match, and so do three different ones; a joker completes any set. The value goes up with every trade at the table: the next one is worth ${value}.`,
   },
   playersSheet: {
-    title: (round) => `Round ${round}`,
+    title: 'Players',
     territories: 'territories',
     armies: 'armies',
     cards: 'cards',
     deserted: 'Left, only defends',
     absent: 'Offline, may come back',
-    playing: 'Playing now',
+    playing: 'Now playing',
     you: 'You',
-    nextTrade: (value) => `The next card trade is worth ${armies(value)}.`,
+    standing: (round, nextTradeValue) =>
+      `Round ${round}. The next card trade is worth ${armies(nextTradeValue)}.`,
     continentBonus: 'Bonus for a whole continent',
     leaveWarning:
       'Leave for good? Your armies stay on the map, only defending, and you cannot come back to this match.',

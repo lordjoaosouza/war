@@ -1,13 +1,6 @@
 .placement {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.7rem;
-}
-
-.placement strong {
-  flex: 1;
-  min-width: 0;
-  font-size: var(--size-3);
-  font-weight: var(--weight-title);
-  line-height: 1.14;
+  gap: var(--gap);
 }

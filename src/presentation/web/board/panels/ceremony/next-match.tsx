@@ -6,29 +6,29 @@ import { hostOf } from '../../../shared/room/seats.ts';
 import { Countdown } from '../../../shared/ui/countdown.tsx';
 import { Token } from '../../../shared/ui/token.tsx';
 import { InviteCode } from '../lobby/invite-code.tsx';
-import './next-room.css';
+import './next-match.css';
 
-export interface NextRoomProps {
+export interface NextMatchProps {
   readonly seats: readonly SeatView[];
   readonly invite: Invite;
-  readonly opensAt: number;
+  readonly startsAt: number;
   readonly clock: ServerClock;
 }
 
-export function NextRoom({ seats, invite, opensAt, clock }: NextRoomProps) {
+export function NextMatch({ seats, invite, startsAt, clock }: NextMatchProps) {
   const { ceremony, lobby } = messages.value;
-  const { nextRoom } = ceremony;
+  const { nextMatch } = ceremony;
   return (
     <footer class="glass">
       {invite.address && <InviteCode address={invite.address} />}
-      <div class="next-room">
+      <div class="next-match">
         <p class="deadline">
-          {nextRoom.opensIn}{' '}
+          {nextMatch.startsIn}{' '}
           <b>
-            <Countdown until={opensAt} clock={clock} />
+            <Countdown until={startsAt} clock={clock} />
           </b>
         </p>
-        <p>{hostOf(seats) ? nextRoom.alreadyIn : nextRoom.firstIsHost}</p>
+        <p>{hostOf(seats) ? nextMatch.alreadyIn : nextMatch.firstIsHost}</p>
         <ol>
           {seats.map(({ id, name, color, isHost }) => (
             <li key={id}>

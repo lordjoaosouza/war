@@ -4,7 +4,7 @@
   gap: 0.65rem;
   min-height: 2.9rem;
   padding: 0.3rem 0.35rem 0.3rem 1rem;
-  border-radius: 1.05rem;
+  border-radius: var(--corner-control);
   background: var(--paint);
   color: var(--ink);
   font-size: var(--size-2);
@@ -18,7 +18,7 @@
   min-width: 2.2rem;
   height: 2.2rem;
   padding: 0 0.4rem;
-  border-radius: 0.72rem;
+  border-radius: calc(var(--corner-control) - 0.35rem);
   background: var(--light);
   color: var(--night);
   font-size: var(--size-3);

@@ -1,7 +1,7 @@
 .duel {
   position: absolute;
   z-index: 2;
-  bottom: 1.8rem;
+  bottom: var(--gutter);
   left: 50%;
   width: 78rem;
   height: 17rem;
@@ -12,7 +12,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   height: 100%;
-  border-radius: 2.4rem;
   animation: board-appear 0.4s var(--arrive) backwards;
 }
 
@@ -22,16 +21,15 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 1.6rem;
-  padding: 0 14rem 0 2.4rem;
-  border-radius: 2.4rem 0 0 2.4rem;
+  padding: 0 14rem 0 var(--inset);
+  border-radius: var(--corner-surface);
   background: linear-gradient(90deg, var(--paint) 62%, transparent 98%);
   color: var(--ink);
 }
 
 .duel .defense {
   grid-template-columns: minmax(0, 1fr) auto;
-  padding: 0 2.4rem 0 14rem;
-  border-radius: 0 2.4rem 2.4rem 0;
+  padding: 0 var(--inset) 0 14rem;
   background: linear-gradient(270deg, var(--paint) 62%, transparent 98%);
 }
 
@@ -69,7 +67,7 @@
 .duel .loss {
   position: absolute;
   top: -1.4rem;
-  left: 2.2rem;
+  left: var(--inset);
   padding: 0.3rem 1.1rem 0.4rem;
   border-radius: var(--round);
   background: var(--light);
@@ -83,7 +81,7 @@
 
 .duel .defense .loss {
   left: auto;
-  right: 2.2rem;
+  right: var(--inset);
 }
 
 .duel .outcome {

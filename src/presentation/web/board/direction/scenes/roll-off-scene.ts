@@ -23,7 +23,8 @@ const FADE_MS = 260;
 
 const highestOf = (rolls: readonly Roll[]): number => Math.max(...rolls.map(({ value }) => value));
 
-function openMatch({ view, camera }: Stage, match: MatchView): void {
+function openMatch({ view, camera, sounds }: Stage, match: MatchView): void {
+  sounds.music.play('advance');
   view.players.value = match.players.map((player) => ({ ...player, territories: 0, armies: 0, cards: 0 }));
   view.stage.value = 'match';
   view.turn.value = null;

@@ -10,7 +10,7 @@
 .notice p {
   display: grid;
   align-items: center;
-  padding: 0.6rem 1.3rem 0.7rem;
+  padding: 0.6rem var(--inset) 0.7rem;
   background: #fff;
   color: var(--night);
   font-size: var(--size-2);

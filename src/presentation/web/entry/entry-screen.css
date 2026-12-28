@@ -1,10 +1,12 @@
 .entry {
+  --margin: max(5vw, 1.5rem);
+
   position: relative;
   min-height: 100%;
   display: grid;
   align-items: center;
   overflow: hidden;
-  padding: 5vh max(5vw, 1.5rem);
+  padding: var(--margin);
 }
 
 .entry canvas {
@@ -44,21 +46,20 @@
   font-weight: var(--weight-support);
 }
 
-.entry nav {
+.welcome nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
   margin-top: clamp(1.8rem, 5vh, 3.2rem);
 }
 
-.entry nav .button {
+.welcome nav .button {
   min-height: 4rem;
   padding: 0.4rem 2.2rem;
-  border-radius: 1.4rem;
   font-size: var(--size-4);
 }
 
-.entry nav .primary {
+.welcome nav .primary {
   min-width: 12rem;
 }
 
@@ -73,13 +74,12 @@
 .entry .language {
   position: absolute;
   z-index: 1;
-  top: 2.4rem;
-  right: 2.4rem;
-  padding: 0.5rem;
+  top: var(--margin);
+  right: var(--margin);
 }
 
-.entry .language .button {
-  border-radius: 1.05rem;
+.entry .language button {
+  padding-inline: 1.5rem;
 }
 
 @media (max-aspect-ratio: 6 / 5) {

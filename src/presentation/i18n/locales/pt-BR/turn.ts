@@ -6,10 +6,10 @@ import { capitalized, object, plural, subject } from './grammar.ts';
 import { armies, inContinent, placed, theTerritory } from './world.ts';
 
 const DOING: Readonly<Record<Phase, string>> = {
-  reinforcement: 'Está posicionando exércitos',
-  attack: 'Hora do ataque',
+  reinforcement: 'Reforço',
+  attack: 'Ataque',
   occupation: 'Entrando no território conquistado',
-  fortification: 'Está remanejando tropas',
+  fortification: 'Remanejamento',
   finished: 'A partida acabou',
 };
 
@@ -46,8 +46,8 @@ export const turn: TurnMessages = {
   },
   computersOnly: {
     title: 'Só restam computadores',
-    whatNow: 'Seu exército saiu do mapa. Assista até o fim ou comece outra partida agora.',
-    startAnother: 'Começar outra partida',
+    whatNow: 'Seu exército saiu do mapa. Assista até o fim ou inicie outra partida agora.',
+    startAnother: 'Iniciar outra partida',
   },
   reinforcement: {
     tradeFirst: 'Primeiro, troque três cartas',
@@ -64,7 +64,7 @@ export const turn: TurnMessages = {
     removeOne: 'Tirar um',
     addOne: 'Pôr mais um',
     placeAll: 'Pôr todos aqui',
-    all: 'Tudo',
+    all: 'Todos',
     howToPlace: 'Toque num território seu. Cada toque põe um exército.',
     firstRound: 'Na primeira rodada ninguém ataca.',
     tradeCards: (value) => `Trocar cartas: +${value}`,
@@ -78,7 +78,7 @@ export const turn: TurnMessages = {
     fortify: 'Remanejar',
     origin: (territory, count) => `${capitalized(placed('de', territory))}, com ${count}`,
     chooseTarget: 'Quem você ataca?',
-    changeOrigin: 'Trocar origem',
+    changeOrigin: 'Outra origem',
     chooseDice: 'Quantos dados você joga?',
     diceLabel: 'Quantos dados jogar',
     dice: (count) => plural(count, 'dado', 'dados'),
@@ -100,9 +100,10 @@ export const turn: TurnMessages = {
     origin: (territory, maximum) => `${capitalized(placed('de', territory))}, até ${maximum}`,
     chooseDestination: 'Para onde vão?',
     route: (from, to) => `${capitalized(placed('de', from))} ${placed('a', to)}`,
-    armiesToMove: 'Exércitos que vão',
+    armiesToMove: 'Exércitos para remanejar',
     all: 'Todos',
-    back: 'Voltar',
-    move: (count) => `Mover ${count}`,
+    changeOrigin: 'Outra origem',
+    changeDestination: 'Outro destino',
+    move: (count) => `Remanejar ${count}`,
   },
 };

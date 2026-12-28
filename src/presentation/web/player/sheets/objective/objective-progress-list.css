@@ -6,7 +6,7 @@
 .progress li {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0.45rem 1rem;
+  gap: 0.45rem var(--group);
   font-size: var(--size-2);
 }
 

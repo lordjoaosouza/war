@@ -1,13 +1,18 @@
 import { messages } from '../../shared/i18n/i18n.ts';
-import { ButtonBar } from '../bar/button-bar.tsx';
+import { ButtonBar } from '../../shared/ui/button-bar.tsx';
+import { classNames } from '../../shared/ui/class-names.ts';
 import { useSession } from '../session/session-context.ts';
 import './tabs.css';
 
-export function Tabs() {
+export interface TabsProps {
+  readonly class?: string;
+}
+
+export function Tabs({ class: className }: TabsProps) {
   const session = useSession();
   const { tabs } = messages.value.player;
   return (
-    <ButtonBar class="tabs">
+    <ButtonBar class={classNames('tabs', className)}>
       <button type="button" onClick={() => session.openSheet('objective')}>
         {tabs.objective}
       </button>

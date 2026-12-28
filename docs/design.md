@@ -54,7 +54,20 @@ There are three, in `surfaces.css`.
 - **Plate** is the glass painted with the color of an army: whose turn it is, who attacks, who won.
 - **Paper** is white: a refusal, the secret objective once revealed, the name field.
 
-Corners are concentric: a piece inside another has the radius of the outer one minus the gap between them, so both curves share the same center. The pieces that every screen shares use the three radii from `--corner-1` to `--corner-3`.
+There are three radii: `--corner-surface` for the surfaces, `--corner-control` for what is pressed or read inside them, and `--corner-piece` for the dice. Whatever is a single line, such as a notice, is round at both ends. When a piece touches the edge of another, its radius is the outer one minus the gap between them, so both curves share the same center.
+
+## Spacing
+
+Four measures decide the distances. The first two are larger on the board, which is read from afar. The last two are for the phone, where everything is close together.
+
+| Name | Phone | Board | Between |
+| --- | --- | --- | --- |
+| `--gutter` | 0.7 rem | 1.6 rem | A surface and the edge of the screen, or the next surface |
+| `--inset` | 1.1 rem | 2 rem | The edge of a surface and what is inside |
+| `--group` | 1 rem | | Two groups inside a surface |
+| `--gap` | 0.5 rem | | Two pieces of the same group |
+
+Everything inside a surface starts and ends on the same line: titles, plates, buttons and small print. Only two things go from edge to edge, because they belong to the surface itself: the bar at its foot and the row of whoever is playing. What does not fit gets narrower letters or goes on below, but it never crosses that line.
 
 ## Type
 
@@ -77,8 +90,8 @@ A long name gets narrower letters before it gets smaller. All the digits have th
 - **Token**: an army, as a disc of its color. It fades when the person is offline or off the map. There are no icons for people: the color is the identity.
 - **Button**: a veil on the glass. The main action of the moment is white, and there is only one per screen. What has no way back is the color of `--alert`.
 - **Choice**: segments side by side on a veil, to pick one among a few, such as the dice or the level of the computer. The chosen one is lit.
-- **Counter**: a number between a minus and a plus. The one that has nothing left to do goes dark.
-- **Bar**: a row of equal buttons at the foot of the phone, for what is always at hand and is not the action of the moment. Each button has a single word, so it never breaks into two lines. No action is an underlined link.
+- **Counter**: a number between a minus and a plus, with the name of the territory under it. The button that has nothing left to do goes dark.
+- **Bar**: the foot of a surface, split into equal parts by thin lines, for what is always at hand and is not the action of the moment. It has no buttons of its own shape inside it, so it takes the corners of the surface. When the phone lies down, it goes to the foot of the map. No action is an underlined link.
 - **Card**: a piece of the real map in the color of its owner, with the symbol in the corner.
 - **Progress**: one segment for each step, in the turn and in the objective. Nobody has to compare lengths to know how much is left.
 - **Dice**: always in the color of who rolls them. They are the same model on the board and on the phone.
@@ -121,6 +134,6 @@ Three letters in white, and the A is a fighter jet seen from above, with its nos
 
 ## Writing
 
-Plain words, short sentences and a verb on the button: "Start the match", "Go to the attack", "Trade for 10 armies". The button says what happens, and the same action has the same name in the whole game.
+Plain words, short sentences and a verb on the button: "Start the match", "Go to the attack", "Trade for 10 armies". The button says what happens next, never what is already true: "Turn the sound on" becomes "Turn the sound off". The same thing has the same name in the whole game, on the board and on the phone.
 
 Every text exists in English and in Portuguese, in `src/presentation/i18n/locales`. In examples and tests, the players are André, Beto, Caio, Davi, Edu and Fábio. The computers are Ares, Zeus, Thor, Odin, Atlas and Hades.

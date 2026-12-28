@@ -1,7 +1,7 @@
 .targets {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--gap);
   min-height: 2.9rem;
   overflow-y: auto;
   scrollbar-width: none;

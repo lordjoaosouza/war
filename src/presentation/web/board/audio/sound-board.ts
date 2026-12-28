@@ -1,37 +1,28 @@
-import { signal, type Signal } from '@preact/signals';
-import { STORAGE_KEYS, deviceStorage } from '../../shared/storage/browser-storage.ts';
-import { unlockOnGesture } from './audio-unlocking.ts';
+import { effect } from '@preact/signals';
 import { GameSounds, type BattleSide } from './game-sounds.ts';
 import { MasterOutput } from './master-output.ts';
+import { Soundtrack } from './music/soundtrack.ts';
 import { Percussion } from './percussion.ts';
+import { SoundSwitch } from './sound-switch.ts';
 import { Synthesizer } from './synthesizer.ts';
-import { VictoryMusic } from './victory-music.ts';
 
 const SCHEDULING_MARGIN_SECONDS = 0.005;
 
 export class SoundBoard {
-  readonly isOn: Signal<boolean> = signal(false);
-  readonly isMuted: Signal<boolean> = signal(deviceStorage.read(STORAGE_KEYS.soundMuted) === '1');
+  readonly music: Soundtrack;
+  readonly switch: SoundSwitch;
   isSuspended = false;
-  private readonly context: BaseAudioContext;
-  private readonly output: MasterOutput;
+  private readonly context: AudioContext;
   private readonly sounds: GameSounds;
-  private readonly victoryMusic: VictoryMusic;
 
-  constructor(context: BaseAudioContext = new AudioContext()) {
+  constructor(context = new AudioContext()) {
     this.context = context;
-    this.output = new MasterOutput(context, this.isMuted.value);
-    const synthesizer = new Synthesizer(context, this.output.input);
+    this.switch = new SoundSwitch(context);
+    const output = new MasterOutput(context);
+    const synthesizer = new Synthesizer(context, output.input);
     this.sounds = new GameSounds(synthesizer, new Percussion(synthesizer));
-    this.victoryMusic = new VictoryMusic(synthesizer);
-    if (context instanceof AudioContext) unlockOnGesture(context, this.isOn);
-  }
-
-  toggleMute(): void {
-    const isMuted = !this.isMuted.value;
-    this.isMuted.value = isMuted;
-    deviceStorage.write(STORAGE_KEYS.soundMuted, isMuted ? '1' : '0');
-    this.output.mute(isMuted);
+    this.music = new Soundtrack(synthesizer);
+    effect(() => output.mute(this.switch.isMuted.value));
   }
 
   dieHit(strength: number): void {
@@ -80,15 +71,6 @@ export class SoundBoard {
 
   cardTraded(index: number): void {
     this.play((sounds, at) => sounds.cardTraded(at, index));
-  }
-
-  startVictoryMusic(): void {
-    if (this.canPlay) this.victoryMusic.start();
-    else this.victoryMusic.stop();
-  }
-
-  stopVictoryMusic(): void {
-    this.victoryMusic.stop();
   }
 
   private get canPlay(): boolean {

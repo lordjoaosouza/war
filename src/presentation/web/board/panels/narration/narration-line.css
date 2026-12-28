@@ -1,6 +1,6 @@
 .narration {
   position: absolute;
-  bottom: 1.8rem;
+  bottom: var(--gutter);
   left: 50%;
   translate: -50% 0;
   display: flex;
@@ -8,7 +8,7 @@
   gap: 0.9rem;
   width: max-content;
   max-width: 78rem;
-  padding: 0.9rem 2rem 1rem 1.5rem;
+  padding: 0.9rem 1.8rem 1rem;
   border-radius: var(--round);
   font-size: var(--size-5);
   font-weight: var(--weight-support);
@@ -17,6 +17,7 @@
 
 .narration .token {
   --side: 1.5rem;
+  margin-left: -0.5rem;
 }
 
 .narration.leaving {

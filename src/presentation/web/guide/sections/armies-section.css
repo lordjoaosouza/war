@@ -10,16 +10,16 @@
   align-content: end;
   min-height: 9.6rem;
   padding: 1.1rem 1.3rem 1.2rem;
-  border-radius: var(--corner-2);
+  border-radius: var(--corner-control);
 }
 
 .armies .glass {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, auto);
   align-content: center;
-  justify-items: center;
+  justify-content: space-between;
   gap: 0.9rem 0.4rem;
-  padding: 1rem 1.2rem;
+  padding: 1rem var(--inset);
 }
 
 .armies .glass li {

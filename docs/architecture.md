@@ -158,7 +158,15 @@ Each throw is rehearsed with Cannon, up to 24 times, until every die lies flat. 
 
 ### The sound
 
-There are no audio files. `Synthesizer` makes every sound, and the samba of the ceremony is scheduled a few seconds ahead, bar by bar. Browsers only allow sound after a click or a key.
+There are no audio files. `Synthesizer` makes every sound while the board is open, and `GameSounds` says how each event sounds.
+
+The music is written as text, in `board/audio/music/scores`. In a melody, `D4:1.5` is a note and its length in beats. In a rhythm, each character is a sixteenth: `X`, `x` and `o` are strokes from strong to soft, `~` is a roll and `.` is silence. A bar that does not add up is refused, and the tests read every score.
+
+- `Orchestra` turns a score into notes for the brass, the strings and the drums.
+- `Performance` books the notes less than 2 seconds ahead. If the computer sleeps, the missed ones stay silent and the music comes back on the beat.
+- `Soundtrack` changes from one piece to the next on the beat. `assembly` plays in the lobby, `advance` as the match begins, `order` is the strike that ends the deal, and `triumph` plays in the ceremony. After half a minute the last one goes on behind the conversation.
+
+Browsers only allow sound after a click or a key. `SoundSwitch` joins that rule and the choice of the person, so there is a single button and it always tells what the next press does.
 
 ### Browser quirks
 
@@ -190,7 +198,7 @@ npm test
 - **Domain**: each rule, on small matches with loaded dice.
 - **Application**: the room, with time moved by hand, and whole matches between computers of every level. After every order they check that no card was lost or repeated, that every territory has an owner and an army, and that the turn belongs to someone still in the match. Another test makes sure that each level still beats the one below.
 - **Infrastructure and main**: the real server, with real sockets and files, and a stand-in for the `tailscale` command.
-- **Presentation**: the texts in both languages and the phone session, without a browser.
+- **Presentation**: the texts in both languages, the phone session, the music and the sound button, without a browser.
 - **Architecture**: the rules in this document.
 
 ## Where to change things
@@ -203,6 +211,7 @@ npm test
 | Add an event | `src/domain/match/match-event.ts`, its scene on the board and, if it takes time, its duration |
 | Change a border | `src/domain/board/connections.ts`, and then `npm run world` |
 | Change the pace | `src/application/pacing/scene-timing.ts` and, among computers, `scene-pace.ts` |
+| Change the music | `src/presentation/web/board/audio/music/scores`, one file per piece, and `soundtrack.ts` for a new one |
 | Change how the computer plays | `src/application/computer/temperament.ts` for the levels, `appraisal.ts` for what it values |
 | Use another tunnel | A class that implements `Tunnel`, chosen in `src/main/doors.ts` |
 | Add an option to the command | `src/main/command-options.ts`, what it changes in `settings.ts` and its line in the `usage` of each language |

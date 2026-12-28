@@ -1,8 +1,7 @@
 .small-die {
   display: grid;
-  width: 2.45rem;
-  height: 2.45rem;
-  border-radius: 0.6rem;
+  aspect-ratio: 1;
+  border-radius: var(--corner-piece);
   background: var(--paint);
   color: var(--ink);
 }
@@ -37,6 +36,7 @@
 }
 
 .small-die.portrait.rolling {
+  scale: 0.82;
   animation: die-hop 0.56s infinite;
 }
 
@@ -70,18 +70,19 @@
 @keyframes die-hop {
   0%,
   100% {
-    transform: none;
+    transform: translateY(0.2rem);
     animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
   }
   50% {
-    transform: translateY(-0.4rem);
+    transform: translateY(-0.12rem);
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.3);
   }
 }
 
 @keyframes die-land {
   from {
-    transform: translateY(-0.5rem);
+    scale: 0.82;
+    transform: translateY(-0.12rem);
   }
 }
 

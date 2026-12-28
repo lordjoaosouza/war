@@ -4,7 +4,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
-  border-radius: 1.5rem;
 }
 
 .identity > * {
@@ -13,7 +12,7 @@
 
 .self-bar,
 .identity .notice p {
-  padding: 0.62rem 1.15rem 0.7rem;
+  padding: 0.66rem var(--inset) 0.74rem;
 }
 
 .identity .notice {
@@ -23,7 +22,7 @@
 .self-bar {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: var(--group);
 }
 
 .self-bar > div {
@@ -63,5 +62,12 @@
 @media (min-width: 860px), (orientation: landscape) and (max-height: 520px) {
   .identity {
     grid-area: 1 / 2;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .self-bar,
+  .identity .notice p {
+    padding-block: 0.45rem 0.52rem;
   }
 }

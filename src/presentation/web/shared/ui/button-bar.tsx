@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
-import { classNames } from '../../shared/ui/class-names.ts';
 import './button-bar.css';
+import { classNames } from './class-names.ts';
 
 export interface ButtonBarProps {
   readonly class?: string;

@@ -9,6 +9,6 @@ export const STORAGE_KEYS = {
   locale: 'war.locale',
   playerName: 'war.name',
   armyColor: 'war.color',
-  soundMuted: 'war.muted',
+  soundMuted: 'war.sound-off',
   reloadedEdition: 'war.edition',
 } as const;

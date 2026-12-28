@@ -1,13 +1,13 @@
 .scoreboard {
   position: absolute;
-  top: 1.3rem;
+  top: var(--gutter);
   left: 50%;
   translate: -50% 0;
   display: flex;
   gap: 0.35rem;
-  height: 5.6rem;
+  height: var(--scoreboard-height);
   padding: 0.45rem;
-  border-radius: 1.7rem;
+  border-radius: calc(var(--corner-control) + 0.45rem);
   animation: drop-in 0.5s var(--arrive) backwards;
 }
 

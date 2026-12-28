@@ -1,19 +1,20 @@
 .ceremony {
+  --column: 47rem;
+
   position: absolute;
   inset: 0;
 }
 
 .results {
   position: absolute;
-  top: 2.4rem;
-  right: 2.4rem;
+  top: var(--gutter);
+  right: var(--gutter);
   display: grid;
-  gap: 1.2rem;
+  gap: var(--gutter);
   width: 43rem;
 }
 
 .results > * {
-  border-radius: 2.2rem;
   animation: board-appear 0.4s var(--arrive) backwards;
 }
 

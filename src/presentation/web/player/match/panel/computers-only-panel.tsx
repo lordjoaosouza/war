@@ -1,6 +1,6 @@
 import { messages } from '../../../shared/i18n/i18n.ts';
+import { Actions } from '../../controls/actions.tsx';
 import { useSession } from '../../session/session-context.ts';
-import { Actions } from './actions.tsx';
 import { NewsList } from './news-list.tsx';
 
 export function ComputersOnlyPanel() {

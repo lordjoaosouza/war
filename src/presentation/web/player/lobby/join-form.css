@@ -5,12 +5,12 @@
 
 .join-form {
   display: grid;
-  gap: 1rem;
+  gap: var(--group);
 }
 
 .join-form label {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--gap);
   font-size: var(--size-2);
   font-weight: var(--weight-strong);
 }
@@ -18,9 +18,9 @@
 .join-form input {
   width: 100%;
   height: 3.4rem;
-  padding: 0 1.1rem;
+  padding: 0 var(--inset);
   border: 0;
-  border-radius: var(--corner-1);
+  border-radius: var(--corner-control);
   background: var(--paper);
   color: var(--night);
   font-size: var(--size-4);

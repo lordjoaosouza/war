@@ -93,7 +93,8 @@ export interface FortificationMessages {
   route(from: TerritoryId, to: TerritoryId): string;
   readonly armiesToMove: string;
   readonly all: string;
-  readonly back: string;
+  readonly changeOrigin: string;
+  readonly changeDestination: string;
   move(armies: number): string;
 }
 

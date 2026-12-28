@@ -37,9 +37,19 @@
   --paint: var(--veil-strong);
   --ink: #ffffff;
 
-  --corner-1: 1.15rem;
-  --corner-2: 1.55rem;
-  --corner-3: 2.2rem;
+  --gutter: 0.7rem;
+  --inset: 1.1rem;
+  --group: 1rem;
+  --gap: 0.5rem;
+
+  --edge-top: calc(var(--gutter) + env(safe-area-inset-top));
+  --edge-right: calc(var(--gutter) + env(safe-area-inset-right));
+  --edge-bottom: calc(var(--gutter) + env(safe-area-inset-bottom));
+  --edge-left: calc(var(--gutter) + env(safe-area-inset-left));
+
+  --corner-piece: 0.7rem;
+  --corner-control: 1.1rem;
+  --corner-surface: 1.9rem;
   --round: 99rem;
 
   --weight-text: 450;

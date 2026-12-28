@@ -1,6 +1,6 @@
 .news {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--gap);
 }
 
 .news li {
@@ -17,7 +17,7 @@
   bottom: 0.1rem;
   left: 0;
   width: 0.3rem;
-  border-radius: 1rem;
+  border-radius: var(--round);
   background: var(--paint);
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4);
 }

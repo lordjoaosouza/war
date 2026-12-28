@@ -31,7 +31,7 @@ export const joinForm: JoinFormMessages = {
   yourName: 'Seu nome',
   armyColor: 'Cor do seu exército',
   takenColor: (color, owner) => `${color}, já é de ${owner}`,
-  roomFull: (maximum) => `A sala está cheia: são no máximo ${maximum} pessoas. Se alguém sair, o formulário volta.`,
+  roomFull: (maximum) => `A sala está cheia: são no máximo ${maximum} jogadores. Se alguém sair, o formulário volta.`,
 };
 
 export const playerLobby: PlayerLobbyMessages = {
@@ -42,9 +42,9 @@ export const playerLobby: PlayerLobbyMessages = {
   youAreHost: 'Você manda na sala.',
   completeTheTable: (missing) =>
     `${missing === 1 ? 'Falta 1 jogador' : `Faltam ${missing} jogadores`}: convide alguém ou complete com o computador.`,
-  startWhenReady: 'Comece quando quiser.',
+  startWhenReady: 'Inicie quando quiser.',
   waitingForHost: (host) => `Esperando ${host ?? 'alguém'} iniciar a partida.`,
-  startMatch: 'Iniciar partida',
+  startMatch: 'Iniciar a partida',
   yourColor: 'Sua cor',
   invite: 'Convidar alguém',
   linkCopied: 'Link copiado',

@@ -4,7 +4,7 @@
   right: 0;
   display: grid;
   overflow: hidden;
-  border-radius: 1.2rem;
+  border-radius: var(--corner-control);
 }
 
 .zoom button {

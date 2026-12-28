@@ -12,8 +12,7 @@
 
 .announcement > :first-child {
   width: 100%;
-  padding: 2.1rem 3.6rem 2.6rem;
-  border-radius: 3rem;
+  padding: 2rem var(--inset) 2.5rem;
   animation: board-appear 0.42s var(--arrive) backwards;
 }
 
@@ -29,7 +28,7 @@
 
 .announcement .detail {
   max-width: 46rem;
-  padding: 0.85rem 2rem 1rem;
+  padding: 0.85rem var(--inset) 1rem;
   font-size: var(--size-5);
   font-weight: var(--weight-support);
   line-height: 1.25;

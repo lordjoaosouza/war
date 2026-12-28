@@ -1,6 +1,7 @@
 import { useRef } from 'preact/hooks';
 import { messages } from '../shared/i18n/i18n.ts';
 import { LanguageToggle } from '../shared/i18n/language-toggle.tsx';
+import { ButtonBar } from '../shared/ui/button-bar.tsx';
 import { classNames } from '../shared/ui/class-names.ts';
 import { Logo } from '../shared/ui/logo.tsx';
 import { useAsyncResource } from '../shared/ui/use-async-resource.ts';
@@ -14,9 +15,9 @@ export function EntryScreen() {
   return (
     <main class="entry">
       <canvas ref={canvas} class={classNames(world && 'ready')} aria-hidden="true" />
-      <div class="language glass">
-        <LanguageToggle class="button" />
-      </div>
+      <ButtonBar class="language glass">
+        <LanguageToggle />
+      </ButtonBar>
       <div class="welcome">
         <h1>
           <Logo />

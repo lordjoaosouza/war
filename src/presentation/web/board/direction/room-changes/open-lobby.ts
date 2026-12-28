@@ -11,8 +11,9 @@ async function clearTerritory({ world, wait }: Stage, id: TerritoryId, delayMs: 
 }
 
 export function openLobby(stage: Stage, isInstant: boolean): void {
-  const { view, board, battlefield, camera, celebration, movements } = stage;
+  const { view, board, battlefield, camera, celebration, movements, sounds } = stage;
   celebration.stop();
+  sounds.music.play('assembly');
   battlefield.close();
   view.stage.value = 'lobby';
   view.ceremony.value = null;

@@ -22,6 +22,7 @@ export function useMapPlacement(container: ElementRef, freeArea: ElementRef, map
     map.camera.moveTo(map.camera.home(table.ownTerritories));
     const observer = new ResizeObserver(measure);
     observer.observe(element);
+    observer.observe(freeArea.current!);
     return () => {
       observer.disconnect();
       map.camera.stop();

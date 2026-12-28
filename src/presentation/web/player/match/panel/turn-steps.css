@@ -1,7 +1,7 @@
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.4rem;
+  gap: var(--gap);
 }
 
 .steps li {
@@ -15,7 +15,7 @@
   display: block;
   height: 0.27rem;
   margin-bottom: 0.34rem;
-  border-radius: 1rem;
+  border-radius: var(--round);
   background: var(--veil-strong);
 }
 

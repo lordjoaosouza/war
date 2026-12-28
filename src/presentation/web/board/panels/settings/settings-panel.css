@@ -1,31 +1,31 @@
 .settings {
   position: absolute;
   z-index: 9;
-  right: 1.8rem;
-  bottom: 1.8rem;
-  display: flex;
-  gap: 0.6rem;
-  padding: 0.5rem;
-  border-radius: 1.5rem;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  grid-auto-columns: auto;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s;
 }
 
-.settings.visible {
+.settings.visible,
+.settings:has(:focus-visible) {
   opacity: 1;
   pointer-events: auto;
 }
 
-.settings .button {
-  min-height: 2.9rem;
-  padding: 0.3rem 1.4rem;
-  border-radius: 1rem;
+.settings button {
+  padding: 0 1.5rem;
   font-size: var(--size-3);
 }
 
+.settings .primary {
+  background: var(--light);
+  color: var(--night);
+}
+
 .lobby ~ .settings {
-  right: 2.4rem;
   bottom: auto;
-  top: 2.4rem;
+  top: var(--gutter);
 }

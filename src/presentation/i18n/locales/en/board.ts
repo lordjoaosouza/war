@@ -15,17 +15,17 @@ export const board: BoardMessages = {
   documentTitle: 'War: board',
   unsupported:
     'This browser could not open the 3D board. Turn on graphics acceleration in its settings and reload the page.',
-  connectionLost: 'No connection to the server. Trying again.',
+  connectionLost: 'No connection. Trying to reconnect.',
   scoreboard: {
     label: 'Scoreboard',
     round: (round) => `Round ${round}`,
     nextTrade: 'Next trade',
     left: 'left',
     placing: (armiesLeft) => (armiesLeft ? `Reinforcing: ${armiesLeft} to place` : 'Reinforcing: all placed'),
-    attacking: 'Time to attack',
+    attacking: 'Attacking',
     occupying: (territory) => `Moving into ${theTerritory(territory)}`,
-    fortifying: 'Moving troops',
-    won: 'Won the match',
+    fortifying: 'Fortifying',
+    won: 'Won the war',
   },
   rollOff: {
     question: 'Who deals the territories?',
@@ -63,9 +63,8 @@ export const board: BoardMessages = {
     returnAt: (address) => `To come back, open ${address}`,
   },
   settings: {
-    clickForSound: 'Click to turn the sound on',
-    soundOn: 'Turn the sound on',
-    soundOff: 'Turn the sound off',
+    turnSoundOn: 'Turn the sound on',
+    turnSoundOff: 'Turn the sound off',
     fullScreen: 'Full screen',
     exitFullScreen: 'Exit full screen',
   },

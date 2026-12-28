@@ -4,7 +4,7 @@
 
 The board game War, by Grow, in the browser, for 3 to 6 players: friends, the computer or both. The board goes on a big screen or on a live stream and is only for watching. Everyone commands their own armies from a phone, on the same 3D map.
 
-The name, the rules and the division of the territories are War's. The drawing of the map, the logo, the sounds and all the art were made for this project. The game speaks English and Portuguese.
+The name, the rules and the division of the territories are War's. The drawing of the map, the logo, the music, the sounds and all the art were made for this project. The game speaks English and Portuguese.
 
 ## Play
 
@@ -90,6 +90,8 @@ In an attack, the camera flies to the border, both territories rise and the dice
   </tr>
 </table>
 
+The board is also where the sound comes from. War drums and brass play in the lobby, as the match begins and in the ceremony. During the match there is no music, only what happens on the table: the dice on the tray, each army that lands or falls, the drums of a new turn, a conquest, a defense that holds. The phones stay silent. On Android they vibrate when it is your turn and when a battle touches you.
+
 ## The phone
 
 <table>
@@ -115,7 +117,7 @@ In an attack, the camera flies to the border, both territories rise and the dice
   </tr>
 </table>
 
-One finger drags the map, two fingers zoom and a tap chooses. What can be tapped stays lit and the rest goes dark. The result of the dice only shows up here once they stop on the board, so nobody spoils the surprise.
+It works standing or lying down. One finger drags the map, two fingers zoom and a tap chooses. What can be tapped stays lit and the rest goes dark. The result of the dice only shows up here once they stop on the board, so nobody spoils the surprise.
 
 A phone that cannot open 3D plays just the same: instead of the map, it lists the territories.
 
@@ -162,7 +164,7 @@ A screen that crashes, or that was left open while the game was updated, reloads
 
 Open `http://localhost:4200/board` in full screen (the `F` key) and capture the window. In OBS, a "Browser" source with that address at 1920 × 1080 also works.
 
-- **Sound**: browsers only allow audio after a click on the page. The `M` key mutes and unmutes. In OBS, tick "Control audio via OBS".
+- **Sound**: browsers only allow audio after a click, so the board opens with a "Turn the sound on" button. From then on, move the mouse to see the button, or use the `M` key. In OBS, tick "Control audio via OBS".
 - **Visible window**: browsers stop drawing a window that is minimized or covered. The match goes on and the board comes back up to date, but the captured image freezes meanwhile. The "Browser" source in OBS does not have this problem.
 - **Delay**: whoever watches the stream sees everything a few seconds later. The phones follow the board here, not the one on the stream.
 

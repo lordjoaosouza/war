@@ -2,7 +2,7 @@ import type { MatchView, PlayerView } from '#application/contracts/match-view.ts
 import { messages } from '../../shared/i18n/i18n.ts';
 import { sentenceCase } from '../../shared/i18n/sentence-case.ts';
 import { Token } from '../../shared/ui/token.tsx';
-import { MenuBar } from '../bar/menu-bar.tsx';
+import { MenuBar } from '../controls/menu-bar.tsx';
 import { FormNotice } from '../notices/form-notice.tsx';
 import { useSession } from '../session/session-context.ts';
 import './late-arrival-page.css';

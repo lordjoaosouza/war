@@ -1,14 +1,19 @@
+.players-table {
+  margin-inline: calc(-1 * var(--inset));
+}
+
 .players-table .head,
 .players-table .row {
   display: grid;
   align-items: center;
+  padding-inline: var(--inset);
 }
 
 .players-table .head {
   grid-template-columns: repeat(3, 2.7rem);
   justify-content: end;
-  justify-items: center;
-  padding: 0 0.8rem 0.4rem;
+  justify-items: end;
+  padding-bottom: 0.5rem;
   color: var(--light-soft);
 }
 
@@ -19,20 +24,17 @@
 .players-table .row {
   grid-template-columns: auto minmax(0, 1fr) repeat(3, 2.7rem);
   min-height: 3.3rem;
-  padding: 0.3rem 0.8rem;
+  padding-block: 0.3rem;
   border-top: 1px solid var(--rule);
 }
 
-.players-table .current {
-  border-color: transparent;
-  border-radius: 1.1rem;
-  background: var(--paint);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
+.players-table .row:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 
-.players-table .current + .row {
-  border-color: transparent;
+.players-table .current {
+  background: var(--paint);
+  color: var(--ink);
 }
 
 .players-table .out {
@@ -61,5 +63,5 @@
 .players-table b {
   font-size: var(--size-3);
   font-weight: var(--weight-title);
-  text-align: center;
+  text-align: right;
 }

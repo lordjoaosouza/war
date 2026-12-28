@@ -1,4 +1,10 @@
 .board-screen {
+  --gutter: 1.6rem;
+  --inset: 2rem;
+  --corner-control: 1.2rem;
+  --corner-surface: 2.2rem;
+  --scoreboard-height: 5.6rem;
+
   font-size: min(calc(100vw / 120), calc(100vh / 67.5));
 }
 
@@ -27,7 +33,7 @@
   top: 40%;
   width: 48rem;
   margin: auto;
-  padding: 2rem 2.4rem;
+  padding: var(--inset);
   font-size: var(--size-5);
   text-align: center;
 }
@@ -47,7 +53,7 @@
 
 .dice-tray.stowed,
 .dice-tray.in-duel {
-  bottom: 1.8rem;
+  bottom: var(--gutter);
   left: 50%;
   width: 27rem;
   height: 17rem;

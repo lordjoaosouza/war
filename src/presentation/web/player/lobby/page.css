@@ -5,9 +5,9 @@
   grid-template-columns: minmax(0, 27rem);
   align-content: start;
   justify-content: center;
-  gap: 0.7rem;
+  gap: var(--gutter);
   min-height: 100%;
-  padding: calc(1.6rem + env(safe-area-inset-top)) calc(0.7rem + env(safe-area-inset-right)) calc(0.7rem + env(safe-area-inset-bottom)) calc(0.7rem + env(safe-area-inset-left));
+  padding: calc(0.9rem + var(--edge-top)) var(--edge-right) var(--edge-bottom) var(--edge-left);
 }
 
 .page::before {
@@ -39,7 +39,7 @@
 }
 
 .page .lead {
-  padding: 0 1.2rem;
+  padding: 0 var(--inset);
   font-size: var(--size-2);
   font-weight: var(--weight-support);
   line-height: 1.4;
@@ -54,7 +54,6 @@
 
 .block {
   display: grid;
-  gap: 1rem;
-  padding: 1.15rem 1.15rem 1.2rem;
-  border-radius: 1.9rem;
+  gap: var(--group);
+  padding: var(--inset);
 }

@@ -25,7 +25,7 @@ export function BoardPanels({ view, connection, sounds }: BoardPanelsProps) {
       {stage === 'ceremony' && <CeremonyPanel view={view} clock={connection.clock} />}
       <AnnouncementPanel view={view} />
       <TopNotice view={view} connection={connection} />
-      <SettingsPanel sounds={sounds} />
+      <SettingsPanel sound={sounds.switch} />
     </>
   );
 }

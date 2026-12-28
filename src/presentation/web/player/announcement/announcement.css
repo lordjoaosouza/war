@@ -7,8 +7,7 @@
 
 .announcement {
   width: 100%;
-  padding: 1.4rem 1.4rem 1.7rem;
-  border-radius: 2rem;
+  padding: 1.3rem var(--inset) 1.6rem;
   animation: phone-appear 0.4s var(--arrive) backwards;
 }
 

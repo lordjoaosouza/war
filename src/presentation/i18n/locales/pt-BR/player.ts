@@ -14,11 +14,11 @@ const STEP_NAMES: Readonly<Record<Phase, string>> = {
 export const player: PlayerMessages = {
   joining: 'Entrando na sala',
   serverSilent: 'O servidor não respondeu. Tentando de novo.',
-  connectionLost: 'Sem conexão. Tentando voltar sozinho.',
+  connectionLost: 'Sem conexão. Tentando reconectar.',
   yourTurn: 'Sua vez',
   close: 'Fechar',
   status: {
-    matchOver: 'Fim da partida',
+    matchOver: 'A partida acabou',
     yourTurn: (phase) => `Sua vez: ${STEP_NAMES[phase]}`,
   },
   tabs: { objective: 'Objetivo', cards: 'Cartas', players: 'Jogadores' },
@@ -55,13 +55,13 @@ export const player: PlayerMessages = {
     anySymbol: 'Vale por qualquer uma',
     notNow: 'Troque na sua vez, no reforço',
     tradeFor: (value) => `Trocar por ${armies(value)}`,
-    chooseThree: 'Escolha três cartas que combinem',
+    chooseThree: 'Escolha três que combinem',
     alsoReinforces: (territories) => `Além disso, ${list(territories.map((id) => `mais 2 ${placed('em', id)}`))}.`,
     explanation: (value) =>
       `Combinam três símbolos iguais ou três diferentes, e o coringa completa qualquer trio. O valor sobe a cada troca feita na mesa: a próxima vale ${value}.`,
   },
   playersSheet: {
-    title: (round) => `Rodada ${round}`,
+    title: 'Jogadores',
     territories: 'territórios',
     armies: 'exércitos',
     cards: 'cartas',
@@ -69,7 +69,8 @@ export const player: PlayerMessages = {
     absent: 'Caiu, esperando voltar',
     playing: 'Jogando agora',
     you: 'Você',
-    nextTrade: (value) => `A próxima troca de cartas vale ${armies(value)}.`,
+    standing: (round, nextTradeValue) =>
+      `Rodada ${round}. A próxima troca de cartas vale ${armies(nextTradeValue)}.`,
     continentBonus: 'Bônus por continente inteiro',
     leaveWarning:
       'Sair de vez? Seus exércitos ficam no mapa, só na defesa, e não dá para voltar nesta partida.',

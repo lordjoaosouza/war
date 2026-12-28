@@ -11,12 +11,11 @@ export function PlayersSheet() {
   const match = table.match!;
   const canLeave = table.self !== null && !table.self.eliminated && match.phase !== 'finished';
   return (
-    <Sheet title={playersSheet.title(match.round)}>
+    <Sheet title={playersSheet.title} footer={<MatchMenu canLeave={canLeave} />}>
       <PlayersTable match={match} />
-      <p class="small-print">{playersSheet.nextTrade(match.nextTradeValue)}</p>
+      <p class="small-print">{playersSheet.standing(match.round, match.nextTradeValue)}</p>
       <h3>{playersSheet.continentBonus}</h3>
       <ContinentBonusList />
-      <MatchMenu canLeave={canLeave} />
     </Sheet>
   );
 }

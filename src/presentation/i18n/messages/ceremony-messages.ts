@@ -7,10 +7,14 @@ export interface AwardMessages {
   detail(award: Award): string;
 }
 
-export interface NextRoomMessages {
-  readonly opensIn: string;
+export interface NextMatchMessages {
+  readonly startsIn: string;
   readonly alreadyIn: string;
   readonly firstIsHost: string;
+  readonly join: string;
+  readonly youAreHost: string;
+  waitForHost(host: string): string;
+  hostAlreadyIn(host: string): string;
 }
 
 export interface CeremonyMessages {
@@ -21,10 +25,5 @@ export interface CeremonyMessages {
   readonly you: string;
   readonly howItEnded: string;
   readonly awards: AwardMessages;
-  readonly nextRoom: NextRoomMessages;
-  readonly nextMatchIn: string;
-  readonly joinNextMatch: string;
-  readonly youHostNext: string;
-  nextHost(host: string): string;
-  hostAlreadyIn(host: string): string;
+  readonly nextMatch: NextMatchMessages;
 }

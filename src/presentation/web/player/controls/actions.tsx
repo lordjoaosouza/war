@@ -1,8 +1,10 @@
+import { classNames } from '../../shared/ui/class-names.ts';
 import './actions.css';
 
 export interface Action {
   readonly label: string;
   readonly isDisabled?: boolean;
+  readonly hasNoWayBack?: boolean;
   readonly onPress: () => void;
 }
 
@@ -20,7 +22,12 @@ export function Actions({ primary, others = [] }: ActionsProps) {
         </button>
       ))}
       {primary && (
-        <button type="button" class="button primary" disabled={primary.isDisabled} onClick={primary.onPress}>
+        <button
+          type="button"
+          class={classNames('button main', primary.hasNoWayBack ? 'danger' : 'primary')}
+          disabled={primary.isDisabled}
+          onClick={primary.onPress}
+        >
           {primary.label}
         </button>
       )}

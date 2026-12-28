@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { MenuBar } from '../../bar/menu-bar.tsx';
+import { MenuBar } from '../../controls/menu-bar.tsx';
 import { Departure } from './departure.tsx';
 
 export interface MatchMenuProps {

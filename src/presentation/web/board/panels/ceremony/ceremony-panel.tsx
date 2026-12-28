@@ -3,7 +3,7 @@ import type { BoardView } from '../../view/board-view.ts';
 import { AwardsList } from './awards-list.tsx';
 import './ceremony-panel.css';
 import { ChampionPlate } from './champion-plate.tsx';
-import { NextRoom } from './next-room.tsx';
+import { NextMatch } from './next-match.tsx';
 import { StandingsList } from './standings-list.tsx';
 import { useAct } from './use-act.ts';
 
@@ -30,7 +30,7 @@ export function CeremonyPanel({ view, clock }: CeremonyPanelProps) {
         {act >= AWARDS_ACT && awards.length > 0 && <AwardsList awards={awards} players={players} />}
       </div>
       {act >= OBJECTIVE_ACT && (
-        <NextRoom seats={view.room.value?.seats ?? []} invite={view.invite.value} opensAt={endsAt} clock={clock} />
+        <NextMatch seats={view.room.value?.seats ?? []} invite={view.invite.value} startsAt={endsAt} clock={clock} />
       )}
     </div>
   );

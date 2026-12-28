@@ -45,17 +45,6 @@ export class Percussion {
     this.synthesizer.playTone(at, { wave: 'triangle', fromHz: 230, toHz: 170, seconds: 0.06, volume: volume * 0.7 });
   }
 
-  shaker(at: number, volume: number): void {
-    this.synthesizer.playNoise(at, {
-      filter: 'highpass',
-      fromHz: 6200,
-      resonance: 0.7,
-      seconds: 0.05,
-      volume,
-      attackSeconds: 0.008,
-    });
-  }
-
   highBell(at: number, volume: number): void {
     this.bell(at, HIGH_BELL_HZ, volume);
   }

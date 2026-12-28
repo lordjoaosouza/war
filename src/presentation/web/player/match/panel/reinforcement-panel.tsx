@@ -3,9 +3,9 @@ import type { ContinentId } from '#domain/board/continents.ts';
 import type { TerritoryId } from '#domain/board/territories.ts';
 import { bestTradableSet } from '#domain/cards/card-set.ts';
 import { messages } from '../../../shared/i18n/i18n.ts';
+import { Actions } from '../../controls/actions.tsx';
 import { Counter } from '../../controls/counter.tsx';
 import { useSession } from '../../session/session-context.ts';
-import { Actions } from './actions.tsx';
 import './placement.css';
 
 export interface ReinforcementPanelProps {
@@ -38,9 +38,9 @@ function PlacementRow({ territory }: { readonly territory: TerritoryId }) {
   const room = table.roomFor(territory);
   return (
     <div class="placement">
-      <strong>{world.territory(territory)}</strong>
       <Counter
         label={armiesIn(territory)}
+        caption={world.territory(territory)}
         value={table.armiesOn(territory)}
         decrease={{
           label: removeOne,

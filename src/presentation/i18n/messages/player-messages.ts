@@ -55,7 +55,7 @@ export interface HandSheetMessages {
 }
 
 export interface PlayersSheetMessages {
-  title(round: number): string;
+  readonly title: string;
   readonly territories: string;
   readonly armies: string;
   readonly cards: string;
@@ -63,7 +63,7 @@ export interface PlayersSheetMessages {
   readonly absent: string;
   readonly playing: string;
   readonly you: string;
-  nextTrade(armies: number): string;
+  standing(round: number, nextTradeValue: number): string;
   readonly continentBonus: string;
   readonly leaveWarning: string;
   readonly keepPlaying: string;

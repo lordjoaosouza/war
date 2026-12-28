@@ -31,8 +31,14 @@
   color: var(--light-soft);
 }
 
-@media (min-width: 860px), (orientation: landscape) and (max-height: 520px) {
+@media (min-width: 860px) {
   .free-area {
     grid-area: 1 / 1 / -1;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .free-area {
+    grid-area: 1 / 1 / 3;
   }
 }

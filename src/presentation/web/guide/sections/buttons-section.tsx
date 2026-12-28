@@ -1,3 +1,4 @@
+import { ButtonBar } from '../../shared/ui/button-bar.tsx';
 import { classNames } from '../../shared/ui/class-names.ts';
 import './buttons-section.css';
 
@@ -16,6 +17,8 @@ const SAMPLES: readonly ButtonSample[] = [
   { label: 'Leave the match', meaning: 'There is no way back', variant: 'danger' },
 ];
 
+const PLACES = ['Objective', 'Cards', 'Players'] as const;
+
 export function ButtonsSection() {
   return (
     <section class="glass buttons">
@@ -30,6 +33,13 @@ export function ButtonsSection() {
           </li>
         ))}
       </ul>
+      <ButtonBar>
+        {PLACES.map((place) => (
+          <button key={place} type="button">
+            {place}
+          </button>
+        ))}
+      </ButtonBar>
     </section>
   );
 }

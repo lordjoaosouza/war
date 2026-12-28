@@ -4,7 +4,7 @@ import { MAXIMUM_PLAYERS, MINIMUM_PLAYERS } from '#domain/match/match-limits.ts'
 import type { WebMessages } from '../../../i18n/messages/web-messages.ts';
 import { messages } from '../../shared/i18n/i18n.ts';
 import { computersIn, hostOf, peopleIn } from '../../shared/room/seats.ts';
-import { MenuBar } from '../bar/menu-bar.tsx';
+import { MenuBar } from '../controls/menu-bar.tsx';
 import { FormNotice } from '../notices/form-notice.tsx';
 import { useSession } from '../session/session-context.ts';
 import { ColorPicker } from './color-picker.tsx';

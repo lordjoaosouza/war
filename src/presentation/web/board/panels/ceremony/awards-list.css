@@ -1,8 +1,8 @@
 .awards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.3rem 2rem;
-  padding: 1.6rem 1.8rem 1.8rem;
+  gap: 1.3rem var(--inset);
+  padding: 1.6rem var(--inset) 1.8rem;
 }
 
 .awards li {

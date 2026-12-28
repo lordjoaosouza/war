@@ -1,0 +1,40 @@
+.button-bar {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  overflow: hidden;
+}
+
+.button-bar:not(.glass) {
+  border-top: 1px solid var(--rule);
+}
+
+.button-bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3.3rem;
+  padding: 0 0.4rem;
+  font-size: var(--size-2);
+  font-weight: var(--weight-strong);
+  transition: background 0.12s;
+}
+
+.button-bar button + button {
+  border-left: 1px solid var(--rule);
+}
+
+.button-bar button:active {
+  background: var(--veil-strong);
+}
+
+.button-bar button:focus-visible {
+  outline-offset: -5px;
+}
+
+@media (hover: hover) {
+  .button-bar button:hover {
+    background: var(--veil);
+  }
+}

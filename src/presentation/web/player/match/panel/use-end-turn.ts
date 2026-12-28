@@ -1,6 +1,6 @@
 import { messages } from '../../../shared/i18n/i18n.ts';
+import type { Action } from '../../controls/actions.tsx';
 import { useSession } from '../../session/session-context.ts';
-import type { Action } from './actions.tsx';
 
 export function useEndTurn(): Action {
   const session = useSession();

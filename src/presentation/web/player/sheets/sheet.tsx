@@ -8,6 +8,7 @@ import './sheet.css';
 
 export interface SheetProps {
   readonly title: string;
+  readonly footer?: ComponentChildren;
   readonly children: ComponentChildren;
 }
 
@@ -28,7 +29,7 @@ function useDialogFocus(close: () => void): RefObject<HTMLDivElement | null> {
   return dialog;
 }
 
-export function Sheet({ title, children }: SheetProps) {
+export function Sheet({ title, footer, children }: SheetProps) {
   const session = useSession();
   const close = (): void => session.closeSheet();
   const dialog = useDialogFocus(close);
@@ -47,6 +48,7 @@ export function Sheet({ title, children }: SheetProps) {
         </header>
         <MatchNotice />
         <div class="sheet-body">{children}</div>
+        {footer && <footer>{footer}</footer>}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 .reclaim {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--gap);
 }
 
 .reclaim .button {

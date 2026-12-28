@@ -7,10 +7,10 @@ import { does, object, plural, possessive, subject, verb } from './grammar.ts';
 import { armies, continent, theTerritory } from './world.ts';
 
 const DOING: Readonly<Record<Phase, string>> = {
-  reinforcement: 'Placing armies',
-  attack: 'Time to attack',
+  reinforcement: 'Reinforcing',
+  attack: 'Attacking',
   occupation: 'Moving into the conquered territory',
-  fortification: 'Moving troops',
+  fortification: 'Fortifying',
   finished: 'The match is over',
 };
 
@@ -81,7 +81,7 @@ export const turn: TurnMessages = {
     fortify: 'Fortify',
     origin: (territory, count) => `From ${theTerritory(territory)}, with ${count}`,
     chooseTarget: 'Who do you attack?',
-    changeOrigin: 'Change origin',
+    changeOrigin: 'Other origin',
     chooseDice: 'How many dice do you roll?',
     diceLabel: 'How many dice to roll',
     dice: (count) => plural(count, 'die', 'dice'),
@@ -105,7 +105,8 @@ export const turn: TurnMessages = {
     route: (from, to) => `From ${theTerritory(from)} to ${theTerritory(to)}`,
     armiesToMove: 'Armies to move',
     all: 'All',
-    back: 'Back',
+    changeOrigin: 'Other origin',
+    changeDestination: 'Other destination',
     move: (count) => `Move ${count}`,
   },
 };
